@@ -131,7 +131,7 @@ section = st.sidebar.radio("Navigation", NAV_ITEMS)
 
 if section == "Home & Overview":
     render_image_safe(
-        "NG logo.jpeg",
+        "app banner.jpeg",
         "NG Advisory Co. | Guma Adolf, Founder & Lead Data Architect",
     )
     st.markdown(
@@ -339,7 +339,7 @@ if section == "Home & Overview":
 
     with col_p4:
         render_image_safe(
-            "Guma_Passport_Photo.JPG",
+            "Corporate headshot.png",
             "Guma Adolf | Founder & Lead Data Architect, NG Advisory Co.",
         )
         st.markdown("**Vision & Leadership:** Directing enterprise digital transformation, bridging heavy operational logistics with modern predictive data science.")
