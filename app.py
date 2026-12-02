@@ -62,12 +62,28 @@ GITHUB_NETZERO_SUMMARY_URL = (
 GITHUB_TRAFFIC_REPO_URL = "https://github.com/gumaadolfda-blip/dubai-traffic-incidents-analysis"
 GITHUB_NETZERO_REPO_URL = "https://github.com/gumaadolfda-blip/uae-netzero-freight-ai"
 
+GITHUB_UAE55_REPO_URL = "https://github.com/gumaadolfda-blip/uae-55-economic-trajectory"
+GITHUB_UAE55_CHART_URL = (
+    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-55-economic-trajectory/main/"
+    "55_UAE_Data_Story.png"
+)
+GITHUB_UAE55_SUMMARY_URL = (
+    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-55-economic-trajectory/main/"
+    "UAE_55_Executive_Summary.png"
+)
 
-def render_image_safe(path: str, caption: str):
+
+def render_image_safe(path: str, caption: str, fallback_path: str | None = None):
     """Render an image cleanly without crashing if a local or remote asset is missing."""
     try:
         st.image(path, use_container_width=True, caption=caption)
     except Exception:
+        if fallback_path:
+            try:
+                st.image(fallback_path, use_container_width=True, caption=caption)
+                return
+            except Exception:
+                pass
         st.warning(f"Image asset not found: `{path}` — verify filename, URL, and casing in the repository.")
 
 
@@ -108,6 +124,7 @@ st.sidebar.markdown("### NG Advisory Co.")
 
 NAV_ITEMS = [
     "Home & Overview",
+    "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
     "UAE NetZero Freight AI (Maritime)",
     "Commercial & Apparel Supply Chain BI",
@@ -175,6 +192,32 @@ if section == "Home & Overview":
             """,
             unsafe_allow_html=True,
         )
+
+    st.markdown("---")
+    st.markdown("### Eid Al Etihad 55 Spotlight: UAE Economic Trajectory (1971–2026)")
+    st.markdown(
+        "55 years of non-linear macroeconomic expansion from **USD 1.2B** (1971) to a projected **USD 575.0B+** (2026)—a **479.2x** multiple and **11.88%** annualized CAGR."
+    )
+    e1, e2, e3, e4 = st.columns(4)
+    e1.metric("1971 → 2026 GDP", "USD 1.2B → USD 575.0B+")
+    e2.metric("55-Year Expansion", "479.2x")
+    e3.metric("Annualized CAGR", "11.88%")
+    e4.metric("1971–1980 Peak CAGR", "49.06%")
+
+    col_u55_1, col_u55_2 = st.columns(2)
+    with col_u55_1:
+        render_image_safe(
+            "55_UAE_Data_Story.png",
+            "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)",
+            fallback_path=GITHUB_UAE55_CHART_URL,
+        )
+    with col_u55_2:
+        render_image_safe(
+            "UAE_55_Executive_Summary.png",
+            "UAE 55-Year Economic Trajectory — Executive Summary",
+            fallback_path=GITHUB_UAE55_SUMMARY_URL,
+        )
+    st.markdown(f"[Open UAE 55-Year Economic Trajectory on GitHub]({GITHUB_UAE55_REPO_URL})")
 
     st.markdown("---")
     st.markdown("### Flagship ML & Geospatial Intelligence Comparison")
@@ -298,15 +341,15 @@ if section == "Home & Overview":
         if ai_focus in ("All AI Highlights", "Dubai Traffic AI (RF v2 & K-Means)"):
             st.markdown(
                 """
-                - **Dubai Traffic Severity AI (`RF v2`):** Feature engineering (rush/night flags, distance to center, `geo_cluster`, incident groups) lifted **ROC-AUC from `0.5861` to `0.6881`** across **23,472** records.
-                - **Spatial & Threshold Intelligence:** K-Means (`k=3`) flagged **Cluster 2 (Hatta corridor)** at **18.84% severe** (`>3×` citywide), and threshold `0.55` cut alerts from **2,443 to 1,172** (`-52%`) at **43.87% recall**.
+- **Dubai Traffic Severity AI (`RF v2`):** Feature engineering (rush/night flags, distance to center, `geo_cluster`, incident groups) lifted **ROC-AUC from `0.5861` to `0.6881`** across **23,472** records.
+- **Spatial & Threshold Intelligence:** K-Means (`k=3`) flagged **Cluster 2 (Hatta corridor)** at **18.84% severe** (`>3×` citywide), and threshold `0.55` cut alerts from **2,443 to 1,172** (`-52%`) at **43.87% recall**.
                 """
             )
 
         if ai_focus in ("All AI Highlights", "UAE NetZero Freight AI (Port & Surge ML)"):
             st.markdown(
                 """
-                - **UAE NetZero Freight ML:** Chronological `RandomForestRegressor` and **81.1%** Congestion Surge Classifier across **43,020** port-day records (`15` UAE ports) model **9,287 tons CO₂ abated** and **AED 6.49M** annual fuel ROI.
+- **UAE NetZero Freight ML:** Chronological `RandomForestRegressor` and **81.1%** Congestion Surge Classifier across **43,020** port-day records (`15` UAE ports) model **9,287 tons CO₂ abated** and **AED 6.49M** annual fuel ROI.
                 """
             )
 
@@ -350,6 +393,115 @@ if section == "Home & Overview":
     st.progress(86)
     st.text("SOP Compliance & Governance")
     st.progress(92)
+
+elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
+    st.markdown(
+        '<div class="hero-title">55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="hero-subtitle">Eid Al Etihad 55 Macroeconomic Modeling, CAGR Benchmarking & Innovation Milestones | Python (pandas, numpy, scipy) & NG Advisory Co.</div>',
+        unsafe_allow_html=True,
+    )
+
+    gdp_df = pd.DataFrame(
+        {
+            "Phase": [
+                "Phase 1: Union & Early Infrastructure",
+                "Phase 2: Consolidation & Diversification",
+                "Phase 3: Global Hub & Infrastructure Scaling",
+                "Phase 4: Knowledge, Space & AI Pivot",
+                "Phase 5: AI-Driven Year 55 Trajectory",
+            ],
+            "Start Year": [1971, 1980, 1990, 2008, 2020],
+            "End Year": [1980, 1990, 2008, 2020, 2026],
+            "Start GDP (USD B)": [1.2, 43.6, 50.0, 315.5, 349.5],
+            "End GDP (USD B)": [43.6, 50.0, 315.5, 349.5, 575.0],
+            "Interval CAGR (%)": [49.06, 1.38, 10.78, 0.85, 8.65],
+            "Key Milestone": [
+                "1971: 7 Emirates Unified (~USD 1.2B)",
+                "1990: Regional & Trade Consolidation",
+                "2000s: Infrastructure & Global Hub Scaling",
+                "2017: World's First Minister of AI | 2021: Hope Mars Probe",
+                "2026 (Year 55): ~USD 575B+ AI-Driven Economy",
+            ],
+        }
+    )
+
+    st.markdown("### Interactive Phase & Horizon Slicers")
+    s_col1, s_col2 = st.columns(2)
+    selected_phases = s_col1.multiselect(
+        "Filter Economic Phases",
+        options=gdp_df["Phase"].tolist(),
+        default=gdp_df["Phase"].tolist(),
+    )
+    year_range = s_col2.slider(
+        "Select Year Window",
+        min_value=1971,
+        max_value=2026,
+        value=(1971, 2026),
+        step=1,
+    )
+
+    filtered_gdp_df = gdp_df[
+        gdp_df["Phase"].isin(selected_phases)
+        & (gdp_df["End Year"] >= year_range[0])
+        & (gdp_df["Start Year"] <= year_range[1])
+    ]
+
+    if not filtered_gdp_df.empty:
+        win_start_gdp = float(filtered_gdp_df["Start GDP (USD B)"].iloc[0])
+        win_end_gdp = float(filtered_gdp_df["End GDP (USD B)"].iloc[-1])
+        win_start_yr = int(filtered_gdp_df["Start Year"].iloc[0])
+        win_end_yr = int(filtered_gdp_df["End Year"].iloc[-1])
+        span_years = max(1, win_end_yr - win_start_yr)
+        win_multiple = win_end_gdp / win_start_gdp
+        win_cagr = ((win_end_gdp / win_start_gdp) ** (1.0 / span_years) - 1.0) * 100.0
+    else:
+        win_start_gdp, win_end_gdp = 1.2, 575.0
+        win_multiple, win_cagr = 479.17, 11.88
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(
+        f'<div class="metric-card"><div class="metric-label">Selected Nominal GDP</div><div class="metric-value">USD {win_end_gdp:,.1f}B</div></div>',
+        unsafe_allow_html=True,
+    )
+    k2.markdown(
+        f'<div class="metric-card"><div class="metric-label">Selected Expansion Multiple</div><div class="metric-value">{win_multiple:,.1f}x</div></div>',
+        unsafe_allow_html=True,
+    )
+    k3.markdown(
+        f'<div class="metric-card"><div class="metric-label">Selected Annualized CAGR</div><div class="metric-value">{win_cagr:.2f}%</div></div>',
+        unsafe_allow_html=True,
+    )
+    k4.markdown(
+        '<div class="metric-card"><div class="metric-label">55-Yr Full Benchmark (1971–2026)</div><div class="metric-value">479.2x | 11.88%</div></div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("---")
+    st.subheader("Filtered Macroeconomic Phase Table")
+    st.dataframe(filtered_gdp_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Project Visual Assets (300-DPI Chart & Executive Summary)")
+    v_col1, v_col2 = st.columns(2)
+    with v_col1:
+        render_image_safe(
+            "55_UAE_Data_Story.png",
+            "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)",
+            fallback_path=GITHUB_UAE55_CHART_URL,
+        )
+    with v_col2:
+        render_image_safe(
+            "UAE_55_Executive_Summary.png",
+            "UAE 55-Year Economic Trajectory — Executive Summary",
+            fallback_path=GITHUB_UAE55_SUMMARY_URL,
+        )
+
+    st.markdown(
+        f"* **Sources:** World Bank & UAE Federal Competitiveness and Statistics Centre (FCSC) | **Notebook:** `uae_55_economic_trajectory.ipynb` | [GitHub Repository]({GITHUB_UAE55_REPO_URL})"
+    )
 
 elif section == "Dubai Traffic & Corridor Risk AI":
     st.markdown(
