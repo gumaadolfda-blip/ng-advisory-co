@@ -140,6 +140,15 @@ CONTACT_PHONE_DISPLAY = "+971 56 123 3978"
 CONTACT_PHONE_WA = "971561233978"
 LINKEDIN_URL = "https://www.linkedin.com/in/gumadolf"
 
+SLA_TEMPLATE_FILENAME = "Shipment_Delivery_SLA_Tracker_Template.xlsx"
+GITHUB_SLA_REPO_URL = "https://github.com/gumaadolfda-blip/shipment-delivery-sla-tracker"
+GITHUB_SLA_RAW_BASE = "https://raw.githubusercontent.com/gumaadolfda-blip/shipment-delivery-sla-tracker/main"
+GITHUB_SLA_FILE_URL = f"{GITHUB_SLA_REPO_URL}/blob/main/{quote(SLA_TEMPLATE_FILENAME)}"
+GITHUB_SLA_DASHBOARD1_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard1.png"
+GITHUB_SLA_DASHBOARD2_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard2.png"
+GITHUB_SLA_STARTHERE_URL = f"{GITHUB_SLA_RAW_BASE}/starthere.png"
+GITHUB_SLA_SETTING_URL = f"{GITHUB_SLA_RAW_BASE}/setting.png"
+
 GITHUB_TRAFFIC_SUMMARY_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/dubai-traffic-incidents-analysis/main/"
     "Dubai_Traffic_Incident_Executive_Summary.jpeg"
@@ -223,7 +232,7 @@ def render_faq_block():
         )
     with st.expander("Can you tailor templates or dashboards to our existing spreadsheets and workflows?"):
         st.write(
-            "Yes. Ready-to-use templates such as the 5-tab Supply Chain & Inventory Command Center can be adapted to your SKU structure, supplier list, categories, and reporting cadence."
+            "Yes. Ready-to-use templates such as the **Shipment & Delivery SLA Tracker Template** and the 5-tab Supply Chain & Inventory Command Center can be adapted to your shipment logs, SKU structure, carriers, and reporting cadence."
         )
     with st.expander("How is client information or sample data handled?"):
         st.write(
@@ -264,6 +273,7 @@ NAV_ITEMS = [
     "Home & Overview",
     "Offerings & Scope Builder",
     "User Guide & Terms",
+    "Shipment & Delivery SLA Tracker (Excel BI)",
     "Inventory Command Center (Excel BI)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
@@ -378,7 +388,7 @@ if section == "Home & Overview":
             <div class="offer-card">
                 <div class="offer-title">1. Plug-and-Play KPI Templates</div>
                 <div class="offer-meta">Structured Excel & BI Workbooks</div>
-                <p style="color:#cbd5e1; font-size:0.93rem;">Replace scattered manual sheets with clear trackers—including our 5-tab Supply Chain & Inventory Command Center with stock health alerts, valuation, and reorder quantities.</p>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Replace scattered manual sheets with clear trackers—including our Shipment & Delivery SLA Tracker Template and 5-tab Supply Chain & Inventory Command Center.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -410,28 +420,33 @@ if section == "Home & Overview":
     render_section_header(
         "Featured Flagship Proof",
         "Highlighted Templates, Macroeconomic & ML Systems",
-        "Direct proof from your Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+        "Direct proof from your Shipment & Delivery SLA Tracker Template, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
-    # Spotlight 1: Inventory Command Center
-    st.subheader("A. Supply Chain & Inventory Command Center (Excel BI)")
-    inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
-    inv_m1.metric("Sample Inventory Value", "$12,010.00")
-    inv_m2.metric("Active SKUs Tracked", "8 SKUs")
-    inv_m3.metric("Reorder / Out-of-Stock", "3 Alerts / 1 OOS")
-    inv_m4.metric("Recommended Order Units", "122 Units")
+    # Spotlight 1: Shipment & Delivery SLA Tracker Template
+    st.subheader("A. Shipment & Delivery SLA Command Center (Excel BI)")
+    sla_m1, sla_m2, sla_m3, sla_m4 = st.columns(4)
+    sla_m1.metric("Sample Shipments Logged", "16")
+    sla_m2.metric("Overall On-Time Delivery", "62.5%")
+    sla_m3.metric("Delayed / At-Risk", "6 Shipments (0.8d Avg Delay)")
+    sla_m4.metric("Total Freight Spend", "241,350 AED")
 
-    col_inv_h1, col_inv_h2 = st.columns(2)
-    with col_inv_h1:
+    col_sla_h1, col_sla_h2 = st.columns(2)
+    with col_sla_h1:
         render_image_safe(
             "dashboard1.png",
-            "Supply Chain & Inventory Command Center — Executive KPIs & Category/Status Charts",
+            "Shipment & Delivery SLA Command Center — Executive KPIs, Transport Mode & SLA Status",
+            fallback_path=GITHUB_SLA_DASHBOARD1_URL,
         )
-    with col_inv_h2:
+    with col_sla_h2:
         render_image_safe(
             "dashboard2.png",
-            "Supply Chain & Inventory Command Center — Valuation & Reorder Exposure Breakdown",
+            "Shipment & Delivery SLA Command Center — Delay Root Causes & Visual Charts",
+            fallback_path=GITHUB_SLA_DASHBOARD2_URL,
         )
+    st.markdown(
+        f"**Workbook:** `{SLA_TEMPLATE_FILENAME}` • [GitHub Repository]({GITHUB_SLA_REPO_URL}) • [Direct Workbook Link]({GITHUB_SLA_FILE_URL})"
+    )
 
     st.markdown("---")
     # Spotlight 2: UAE 55-Year Economic Trajectory
@@ -516,9 +531,9 @@ if section == "Home & Overview":
         st.markdown(
             """
             **Commercial Revenue, Brand Mix & Fulfillment Performance:**
-            * Tracks **$77M in total sales** (+2.1% vs. previous period) and **$6.49M in returns** (+1.5% across **4K return records**), led by **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M).
-            * Breaks down brand performance across **Pharaoh Denim ($20.8M)**, **Luxor Co. ($19.2M)**, **Nile Wear ($16.0M)**, **Sphinx Kids ($7.1M)**, **Cairo Style ($6.4M)**, **Alex Trend ($4.8M)**, and **Delta Fashion ($2.6M)**, alongside regional sales led by **North America ($28.7M, +8.2%)** and **Middle East ($19.6M, +4.1%)**.
-            * Monitors operational execution via **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost ratio**, with transport spend split across **Road ($45.2M / 58.7%)**, **Sea ($18.6M / 24.1%)**, **Air ($8.9M / 11.6%)**, and **Rail ($4.1M / 5.3%)**.
+- Tracks **$77M in total sales** (+2.1% vs. previous period) and **$6.49M in returns** (+1.5% across **4K return records**), led by **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M).
+- Breaks down brand performance across **Pharaoh Denim ($20.8M)**, **Luxor Co. ($19.2M)**, **Nile Wear ($16.0M)**, **Sphinx Kids ($7.1M)**, **Cairo Style ($6.4M)**, **Alex Trend ($4.8M)**, and **Delta Fashion ($2.6M)**, alongside regional sales led by **North America ($28.7M, +8.2%)** and **Middle East ($19.6M, +4.1%)**.
+- Monitors operational execution via **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost ratio**, with transport spend split across **Road ($45.2M / 58.7%)**, **Sea ($18.6M / 24.1%)**, **Air ($8.9M / 11.6%)**, and **Rail ($4.1M / 5.3%)**.
             """
         )
 
@@ -530,9 +545,9 @@ if section == "Home & Overview":
         st.markdown(
             """
             **Global Freight Flow, Route SLAs & Carbon Emissions:**
-            * Tracks **18.4K total shipments** (+12.5%), **$5.2M total logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%) from Jan–Jun 2024.
-            * Maps regional shipment volumes across **Asia (6.1K)**, **North America (4.8K)**, **Europe (3.9K)**, **South America (1.8K)**, **Africa (1.2K)**, and **Oceania (0.6K)**, paired with end-to-end flow metrics across **Suppliers** (98% on-time), **Warehouses** (96% in-stock), **Transportation** (92% on-time), and **Customers** (94% on-time).
-            * Evaluates category inventory levels (**Apparel 8.2M**, **Electronics 6.5M**, **Home & Living 5.1M**, **Beauty & Care 3.4M**, **Sports 2.8M**, **Toys 2.1M**), top suppliers such as **Pharaoh Denim** (4,812 orders, 96.4% on-time, 5-day lead time), major shipping corridors (**Shanghai → Los Angeles**, **Hamburg → New York**, **Dubai → London**, **Singapore → Sydney**, **Mumbai → Dubai**), and transport cost share (**Road 40%**, **Sea 28%**, **Air 20%**, **Rail 8%**, **Other 4%**).
+- Tracks **18.4K total shipments** (+12.5%), **$5.2M total logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%) from Jan–Jun 2024.
+- Maps regional shipment volumes across **Asia (6.1K)**, **North America (4.8K)**, **Europe (3.9K)**, **South America (1.8K)**, **Africa (1.2K)**, and **Oceania (0.6K)**, paired with end-to-end flow metrics across **Suppliers** (98% on-time), **Warehouses** (96% in-stock), **Transportation** (92% on-time), and **Customers** (94% on-time).
+- Evaluates category inventory levels (**Apparel 8.2M**, **Electronics 6.5M**, **Home & Living 5.1M**, **Beauty & Care 3.4M**, **Sports 2.8M**, **Toys 2.1M**), top suppliers such as **Pharaoh Denim** (4,812 orders, 96.4% on-time, 5-day lead time), major shipping corridors (**Shanghai → Los Angeles**, **Hamburg → New York**, **Dubai → London**, **Singapore → Sydney**, **Mumbai → Dubai**), and transport cost share (**Road 40%**, **Sea 28%**, **Air 20%**, **Rail 8%**, **Other 4%**).
             """
         )
 
@@ -545,9 +560,9 @@ if section == "Home & Overview":
         st.markdown(
             """
             **UAE Regional Operations, Tooling Impact & Automation Diagnostics:**
-            * Highlights **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy** with interactive filters for **Sector**, **Emirate**, and **KPI Type**.
-            * Compares 12-month operational transaction growth against process accuracy trends and benchmarks delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
-            * Summarizes measurable portfolio outcomes—**Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI)—alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and manual vs. automated workflow bottlenecks.
+- Highlights **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy** with interactive filters for **Sector**, **Emirate**, and **KPI Type**.
+- Compares 12-month operational transaction growth against process accuracy trends and benchmarks delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
+- Summarizes measurable portfolio outcomes—**Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI)—alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and manual vs. automated workflow bottlenecks.
             """
         )
 
@@ -559,9 +574,9 @@ if section == "Home & Overview":
         st.markdown(
             """
             **12-Month Stock Accuracy vs. Turnaround Time Compression:**
-            * Tracks **stock accuracy climbing steadily from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time decreases from 5 days to 1.9 days (optimized)**.
-            * Illustrates how tighter inventory controls and faster dispatch/turnaround cycles compound over a 12-month horizon.
-            * Anchors four core operational outcomes: **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
+- Tracks **stock accuracy climbing steadily from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time decreases from 5 days to 1.9 days (optimized)**.
+- Illustrates how tighter inventory controls and faster dispatch/turnaround cycles compound over a 12-month horizon.
+- Anchors four core operational outcomes: **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
             """
         )
 
@@ -627,7 +642,7 @@ elif section == "Offerings & Scope Builder":
                 "1-on-1 Applied Analytics Coaching Sprint",
             ],
             "Ideal For": [
-                "Small/mid-size ops teams needing fast stock, movement & reorder tracking",
+                "Small/mid-size ops teams needing fast SLA, shipment, stock & reorder tracking",
                 "Teams losing hours to manual spreadsheets, stockouts, or slow reporting",
                 "Logistics, mobility, or sustainability teams needing risk/delay forecasting",
                 "Analysts, ops staff & learners building real-world portfolios & SQL/Python/BI skills",
@@ -646,7 +661,7 @@ elif section == "Offerings & Scope Builder":
     st.subheader("Interactive Scope Brief Generator")
     b1, b2, b3 = st.columns(3)
     client_name = b1.text_input("Your Name", placeholder="e.g., Tariq / Operations Lead")
-    company_or_goal = b2.text_input("Company or Personal Goal", placeholder="e.g., Warehouse Stock Control / Analytics Role")
+    company_or_goal = b2.text_input("Company or Personal Goal", placeholder="e.g., Shipment SLA / Warehouse Control")
     track_choice = b3.selectbox(
         "Select Engagement Track",
         offers_df["Engagement Track"].tolist(),
@@ -664,7 +679,7 @@ elif section == "Offerings & Scope Builder":
 
     problem_notes = st.text_area(
         "What operational problem, dataset, or skill milestone are you focusing on?",
-        placeholder="Example: We track inventory across multiple SKUs in manual sheets and want clear reorder alerts and valuation visibility...",
+        placeholder="Example: We track shipments and delivery ETAs in manual sheets and want clear SLA status tracking, delay root causes, and AED freight spend visibility...",
     )
 
     brief_text = (
@@ -707,10 +722,10 @@ elif section == "User Guide & Terms":
         st.subheader("How to Use This Application (4-Step Guide)")
         st.markdown(
             """
-            1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
-            2. **Explore Case Studies & Interactive Simulators:** Open any project section or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
-            3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
-            4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
+1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
+2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Shipment & Delivery SLA Tracker (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
+3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
+4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
             """
         )
 
@@ -720,6 +735,7 @@ elif section == "User Guide & Terms":
             {
                 "If You Are Looking For...": [
                     "A fast overview & proof of work",
+                    "Shipment SLA, delay & freight cost tracking (AED)",
                     "Ready-to-use Excel inventory tracking",
                     "ML, traffic risk, maritime or macro case studies",
                     "A project scope brief or coaching inquiry",
@@ -727,6 +743,7 @@ elif section == "User Guide & Terms":
                 ],
                 "Go To Section": [
                     "Home & Overview",
+                    "Shipment & Delivery SLA Tracker (Excel BI)",
                     "Inventory Command Center (Excel BI)",
                     "UAE 55-Year Economic Trajectory / Dubai Traffic / UAE NetZero Freight AI",
                     "Offerings & Scope Builder",
@@ -741,17 +758,125 @@ elif section == "User Guide & Terms":
         st.caption("Effective Year: 2026 • Entity: NG Advisory Co. (Founded & Led by Guma Adolf)")
         st.markdown(
             """
-            1. **Purpose of Application:** This Streamlit application serves as the portfolio, interactive showcase, and client/coaching inquiry hub for **NG Advisory Co.** Sample datasets, interactive calculators, and demo portal views are provided for demonstration, evaluation, and illustrative purposes.
-            2. **Scope of Advisory, Templates & Coaching:** Specific deliverables, timelines, revision boundaries, and commercial terms for custom templates, operational audits, dashboards, or 1-on-1 coaching sprints are governed by the agreed scope or engagement terms confirmed prior to work commencement. Coaching and analytics guidance support practical skill development and decision support; final operational and business decisions remain the responsibility of the client or organization.
-            3. **Intellectual Property:** All original layouts, custom dashboards, code structures, documentation, and NG Advisory Co. branding presented in this application belong to **NG Advisory Co.** or their respective rightful owners where third-party public data sources or platforms are referenced. Unauthorized commercial resale or redistribution of proprietary templates or materials outside agreed licensing terms is prohibited.
-            4. **Confidentiality & Data Responsibility:** NG Advisory Co. respects the confidentiality of information shared during project scoping, advisory work, and 1-on-1 coaching sessions. Users must not submit confidential production credentials, passwords, or sensitive personal/financial records into public demo inputs or unencrypted channels.
-            5. **No Warranties / Limitation of Liability:** Interactive simulations and illustrative metrics are provided "as is" for informational and planning support. To the fullest extent permitted by applicable law, NG Advisory Co. is not liable for indirect, incidental, or consequential losses arising from reliance on demo simulations or general informational content prior to formal scope verification.
-            6. **Updates & Contact:** NG Advisory Co. may update features, case studies, or these terms periodically. For formal inquiries, licensing, or coaching requests, contact **Guma Adolf** at **`guma.adolf.da@gmail.com`** or **`+971 56 123 3978`**.
+1. **Purpose of Application:** This Streamlit application serves as the portfolio, interactive showcase, and client/coaching inquiry hub for **NG Advisory Co.** Sample datasets, interactive calculators, and demo portal views are provided for demonstration, evaluation, and illustrative purposes.
+2. **Scope of Advisory, Templates & Coaching:** Specific deliverables, timelines, revision boundaries, and commercial terms for custom templates, operational audits, dashboards, or 1-on-1 coaching sprints are governed by the agreed scope or engagement terms confirmed prior to work commencement. Coaching and analytics guidance support practical skill development and decision support; final operational and business decisions remain the responsibility of the client or organization.
+3. **Intellectual Property:** All original layouts, custom dashboards, code structures, documentation, and NG Advisory Co. branding presented in this application belong to **NG Advisory Co.** or their respective rightful owners where third-party public data sources or platforms are referenced. Unauthorized commercial resale or redistribution of proprietary templates or materials outside agreed licensing terms is prohibited.
+4. **Confidentiality & Data Responsibility:** NG Advisory Co. respects the confidentiality of information shared during project scoping, advisory work, and 1-on-1 coaching sessions. Users must not submit confidential production credentials, passwords, or sensitive personal/financial records into public demo inputs or unencrypted channels.
+5. **No Warranties / Limitation of Liability:** Interactive simulations and illustrative metrics are provided "as is" for informational and planning support. To the fullest extent permitted by applicable law, NG Advisory Co. is not liable for indirect, incidental, or consequential losses arising from reliance on demo simulations or general informational content prior to formal scope verification.
+6. **Updates & Contact:** NG Advisory Co. may update features, case studies, or these terms periodically. For formal inquiries, licensing, or coaching requests, contact **Guma Adolf** at **`guma.adolf.da@gmail.com`** or **`+971 56 123 3978`**.
             """
         )
 
     st.markdown("---")
     render_cta_buttons("reviewing terms or starting a scoped engagement")
+
+# ==============================================================================
+# 3B. SHIPMENT & DELIVERY SLA TRACKER (EXCEL BI)
+# ==============================================================================
+elif section == "Shipment & Delivery SLA Tracker (Excel BI)":
+    render_section_header(
+        "Excel BI & SLA Governance",
+        "Shipment & Delivery SLA Tracker Command Center",
+        f"5-tab Excel workbook (`{SLA_TEMPLATE_FILENAME}`) built for up to 500 shipments across Dashboard, Start_Here, Shipments_Log, Carriers_&_Routes, and Settings_&_KPIs.",
+    )
+
+    st.markdown(f"[Open Repository on GitHub]({GITHUB_SLA_REPO_URL}) • [View `{SLA_TEMPLATE_FILENAME}` on GitHub]({GITHUB_SLA_FILE_URL})")
+
+    s_k1, s_k2, s_k3, s_k4 = st.columns(4)
+    s_k1.metric("Total Shipments Logged", "16")
+    s_k2.metric("On-Time Delivery (OTD %)", "62.5% (Target: 92.0%)")
+    s_k3.metric("Delayed / At-Risk", "6 Shipments (0.8d Avg Delay)")
+    s_k4.metric("Total Freight Spend", "241,350 AED")
+
+    st.markdown("---")
+    st.subheader("Executive Dashboard KPIs, Tables & Visual Analytics")
+    col_sl_v1, col_sl_v2 = st.columns(2)
+    with col_sl_v1:
+        render_image_safe(
+            "dashboard1.png",
+            "Dashboard Top View — Executive KPIs, Transport Mode & SLA Status Breakdown",
+            fallback_path=GITHUB_SLA_DASHBOARD1_URL,
+        )
+    with col_sl_v2:
+        render_image_safe(
+            "dashboard2.png",
+            "Dashboard Bottom View — Delay Root Cause Breakdown & Column Charts",
+            fallback_path=GITHUB_SLA_DASHBOARD2_URL,
+        )
+
+    st.markdown("---")
+    st.subheader("Transport Mode & SLA Status Performance (Sample Log)")
+    mode_sla_df = pd.DataFrame(
+        {
+            "Transport Mode": ["Road", "Sea", "Air", "Rail", "Total / Overall"],
+            "Shipments": [6, 5, 3, 2, 16],
+            "On-Time %": ["83.3%", "40.0%", "100.0%", "0.0%", "62.5%"],
+            "Avg Delay (d)": [0.2, 1.6, 0.0, 2.0, 0.8],
+            "Freight Cost (AED)": ["44,250", "120,000", "59,400", "17,700", "241,350"],
+        }
+    )
+    status_sla_df = pd.DataFrame(
+        {
+            "SLA Status": ["ON TIME", "AT RISK", "DELAYED", "CANCELLED", "Total"],
+            "Count": [10, 3, 3, 0, 16],
+            "Share (%)": ["62.5%", "18.8%", "18.8%", "0.0%", "100.0%"],
+            "Freight Cost (AED)": ["157,300", "28,050", "56,000", "0", "241,350"],
+        }
+    )
+
+    t_m1, t_m2 = st.columns(2)
+    with t_m1:
+        st.markdown("**Performance by Transport Mode**")
+        st.dataframe(mode_sla_df, use_container_width=True, hide_index=True)
+    with t_m2:
+        st.markdown("**Performance by SLA Status**")
+        st.dataframe(status_sla_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Delay Root Cause Breakdown (6 Delayed / At-Risk Shipments)")
+    root_cause_df = pd.DataFrame(
+        {
+            "Delay Root Cause": [
+                "Port / Terminal Congestion",
+                "Customs & Clearance",
+                "Weather / Route Disruption",
+                "Carrier / Fleet Delay",
+                "Documentation / Dispatch",
+            ],
+            "Shipments": [2, 1, 1, 1, 1],
+            "Total Delay (d)": [7, 1, 3, 1, 0],
+            "Freight Affected (AED)": ["40,400", "14,200", "15,600", "4,750", "11,200"],
+        }
+    )
+    st.dataframe(root_cause_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("User Guide (`Start_Here`) & SLA Settings (`Settings_&_KPIs`)")
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        render_image_safe(
+            "starthere.png",
+            "Start_Here Tab — Color-Coding Rules & 5-Tab Workbook Directory",
+            fallback_path=GITHUB_SLA_STARTHERE_URL,
+        )
+    with col_g2:
+        render_image_safe(
+            "setting.png",
+            "Settings_&_KPIs Tab — Grace Buffer, At-Risk Window, Target SLA & Dropdown Lists",
+            fallback_path=GITHUB_SLA_SETTING_URL,
+        )
+
+    st.markdown(
+        """
+        ### Workbook Structure & Guardrails
+- **5 Integrated Tabs:** `Dashboard`, `Start_Here`, `Shipments_Log` (pre-wired for `Rows 6–505`), `Carriers_&_Routes`, and `Settings_&_KPIs`.
+- **Safe Editing Rules:** Blue shaded cells with blue text capture manual inputs; formula columns calculate transit days, ETA variance, delay days, and SLA status automatically without overwriting with static text.
+- **Configurable Thresholds:** Defaults to `0` days on-time grace buffer, `1` day at-risk warning window, `92.0%` target OTD SLA, `500` row capacity, and `AED` reporting currency.
+        """
+    )
+
+    st.markdown("---")
+    render_cta_buttons("customizing or licensing the Shipment & Delivery SLA Tracker Template")
 
 # ==============================================================================
 # 4. INVENTORY COMMAND CENTER (EXCEL BI)
@@ -776,11 +901,13 @@ elif section == "Inventory Command Center (Excel BI)":
         render_image_safe(
             "dashboard1.png",
             "Dashboard Top View — KPI Summary, Category Valuation & Stock Health Charts",
+            fallback_path=GITHUB_SLA_DASHBOARD1_URL,
         )
     with col_ic_v2:
         render_image_safe(
             "dashboard2.png",
             "Dashboard Bottom View — Valuation by Category & Reorder Exposure Table",
+            fallback_path=GITHUB_SLA_DASHBOARD2_URL,
         )
 
     st.markdown("---")
@@ -806,9 +933,9 @@ elif section == "Inventory Command Center (Excel BI)":
         st.markdown(
             """
             ### Workbook Architecture & Guardrails
-            * **5 Integrated Tabs:** `Start_Here`, `Dashboard`, `Inventory_Master`, `Stock_Movements`, and `Suppliers_&_Settings`.
-            * **Safe Editing Rules:** Soft blue cells capture user inputs; formula cells calculate stock balances, `HEALTHY` / `REORDER NOW` / `OUT OF STOCK` status badges, valuation, and recommended order units (`122` total units in sample data).
-            * **Dropdown Validation:** Supplier IDs (`SUP-01` to `SUP-05`), categories, and movement types (`Inbound`, `Outbound`, `Adjustment`) stay consistent across sheets.
+- **5 Integrated Tabs:** `Start_Here`, `Dashboard`, `Inventory_Master`, `Stock_Movements`, and `Suppliers_&_Settings`.
+- **Safe Editing Rules:** Soft blue cells capture user inputs; formula cells calculate stock balances, `HEALTHY` / `REORDER NOW` / `OUT OF STOCK` status badges, valuation, and recommended order units (`122` total units in sample data).
+- **Dropdown Validation:** Supplier IDs (`SUP-01` to `SUP-05`), categories, and movement types (`Inbound`, `Outbound`, `Adjustment`) stay consistent across sheets.
             """
         )
 
@@ -1107,9 +1234,9 @@ elif section == "Commercial & Apparel Supply Chain BI":
     st.markdown(
         """
         ### In-Depth Project Breakdown
-        * **Revenue & Returns Scale:** Tracks **$77M in total sales** (+2.1% MoM) and **$6.49M in returns** (+1.5% MoM across **4K returns**), with **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M) leading sub-categories.
-        * **Brand & Regional Performance:** Highlights top brands including **Pharaoh Denim** ($20.8M), **Luxor Co.** ($19.2M), and **Nile Wear** ($16.0M), with strongest regional revenue in **North America** ($28.7M, +8.2%) and the **Middle East** ($19.6M, +4.1%).
-        * **Fulfillment & Transport Mix:** Delivers **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost share**, across **Road ($45.2M)**, **Sea ($18.6M)**, **Air ($8.9M)**, and **Rail ($4.1M)**.
+- **Revenue & Returns Scale:** Tracks **$77M in total sales** (+2.1% MoM) and **$6.49M in returns** (+1.5% MoM across **4K returns**), with **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M) leading sub-categories.
+- **Brand & Regional Performance:** Highlights top brands including **Pharaoh Denim** ($20.8M), **Luxor Co.** ($19.2M), and **Nile Wear** ($16.0M), with strongest regional revenue in **North America** ($28.7M, +8.2%) and the **Middle East** ($19.6M, +4.1%).
+- **Fulfillment & Transport Mix:** Delivers **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost share**, across **Road ($45.2M)**, **Sea ($18.6M)**, **Air ($8.9M)**, and **Rail ($4.1M)**.
         """
     )
 
@@ -1126,9 +1253,9 @@ elif section == "Global Freight & Carbon Operations":
     st.markdown(
         """
         ### In-Depth Project Breakdown
-        * **Core Metrics:** Covers **18.4K shipments** (+12.5%), **$5.2M logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%).
-        * **Supply Chain Flow & Status:** Connects **Suppliers** (98% on-time supply), **Warehouses** (96% in-stock rate), **Transportation** (92% on-time transit), and **Customers** (94% on-time delivery), with **72.3% delivered**, **18.1% in transit**, **5.4% pending**, **2.9% delayed**, and **1.3% cancelled**.
-        * **Regions, Inventory & Corridors:** Shows shipment volume across **Asia (6.1K)**, **North America (4.8K)**, and **Europe (3.9K)**, inventory levels led by **Apparel (8.2M)** and **Electronics (6.5M)**, major trade lanes such as **Shanghai → Los Angeles** and **Mumbai → Dubai**, and transport cost shares led by **Road (40%)** and **Sea (28%)**.
+- **Core Metrics:** Covers **18.4K shipments** (+12.5%), **$5.2M logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%).
+- **Supply Chain Flow & Status:** Connects **Suppliers** (98% on-time supply), **Warehouses** (96% in-stock rate), **Transportation** (92% on-time transit), and **Customers** (94% on-time delivery), with **72.3% delivered**, **18.1% in transit**, **5.4% pending**, **2.9% delayed**, and **1.3% cancelled**.
+- **Regions, Inventory & Corridors:** Shows shipment volume across **Asia (6.1K)**, **North America (4.8K)**, and **Europe (3.9K)**, inventory levels led by **Apparel (8.2M)** and **Electronics (6.5M)**, major trade lanes such as **Shanghai → Los Angeles** and **Mumbai → Dubai**, and transport cost shares led by **Road (40%)** and **Sea (28%)**.
         """
     )
 
@@ -1145,9 +1272,9 @@ elif section == "UAE Logistics & Operations Capabilities":
     st.markdown(
         """
         ### In-Depth Project Breakdown
-        * **Operational KPIs:** Captures **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy**, with filters for **Sector**, **Emirate**, and **KPI Type**.
-        * **Trends & Emirate Comparison:** Tracks 12-month operational transaction growth alongside process accuracy and compares delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
-        * **Portfolio Impact & Automation:** Details outcomes across **Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI), alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and workflow bottleneck diagnostics.
+- **Operational KPIs:** Captures **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy**, with filters for **Sector**, **Emirate**, and **KPI Type**.
+- **Trends & Emirate Comparison:** Tracks 12-month operational transaction growth alongside process accuracy and compares delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
+- **Portfolio Impact & Automation:** Details outcomes across **Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI), alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and workflow bottleneck diagnostics.
         """
     )
 
@@ -1164,9 +1291,9 @@ elif section == "Warehouse & Lead-Time Optimization":
     st.markdown(
         """
         ### In-Depth Project Breakdown
-        * **Accuracy vs. Turnaround Curve:** Tracks **stock accuracy rising from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time compresses from 5 days to 1.9 days (optimized)**.
-        * **Operational Takeaways:** Demonstrates how continuous stock accuracy gains and streamlined dispatch/turnaround cycles reinforce one another across a full 12-month cycle.
-        * **Key Outcomes:** Highlights **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
+- **Accuracy vs. Turnaround Curve:** Tracks **stock accuracy rising from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time compresses from 5 days to 1.9 days (optimized)**.
+- **Operational Takeaways:** Demonstrates how continuous stock accuracy gains and streamlined dispatch/turnaround cycles reinforce one another across a full 12-month cycle.
+- **Key Outcomes:** Highlights **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
         """
     )
 
@@ -1249,7 +1376,6 @@ elif section == "UAE Energy & Carbon Monoxide Engineering":
         "Energy Commodities & Carbon Monoxide Analytics",
         "Python Data Engineering & Power BI Executive Dashboard Suite examining energy commodities and historical Carbon Monoxide (CO) concentration trends.",
     )
-
     st.subheader("1. Power BI Executive Dashboards")
     col_e1, col_e2 = st.columns(2)
     with col_e1:
@@ -1488,8 +1614,12 @@ elif section == "Client Portal & Feedback":
                         st.rerun()
 
     with tab_portal2:
-        st.subheader("Sample Analytics Checklists & Notes")
-        st.write("Download starter checklists and study notes prepared for analytics workflows and coaching sessions.")
+        st.subheader("Sample Analytics Checklists, Templates & Notes")
+        st.write("Download starter checklists and study notes prepared for analytics workflows and coaching sessions, or open the Excel SLA tracker template on GitHub.")
+
+        st.markdown(
+            f"- **Excel Workbook Template:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL}) ([Repository]({GITHUB_SLA_REPO_URL}))"
+        )
 
         sample_csv = "Metric,Target,Status\nInventory Accuracy,>85%,Optimal\nSOP Compliance,92%,Compliant\nLate Delivery Risk,<5%,Controlled"
         st.download_button(
@@ -1536,11 +1666,11 @@ elif section == "Client Portal & Feedback":
         st.write("Reach out for analytics portfolio inquiries, dashboard walkthroughs, or 1-on-1 data & logistics coaching:")
         st.markdown(
             f"""
-            * **Founder & Lead Data Architect:** {CONTACT_NAME}
-            * **Location:** UAE
-            * **Direct Mobile / WhatsApp:** {CONTACT_PHONE_DISPLAY}
-            * **Email:** {CONTACT_EMAIL}
-            * **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
+- **Founder & Lead Data Architect:** {CONTACT_NAME}
+- **Location:** UAE
+- **Direct Mobile / WhatsApp:** {CONTACT_PHONE_DISPLAY}
+- **Email:** {CONTACT_EMAIL}
+- **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
             """
         )
         render_cta_buttons("1-on-1 analytics coaching or a project walkthrough")
@@ -1554,20 +1684,20 @@ elif section == "Advisory Framework & Contact":
     )
     st.markdown(
         """
-        * **Diagnostic Analytics & Bottleneck Identification:** Uncovering friction points in stock tracking, reporting delays, and operational workflows.
-        * **Experimental Design & Validation:** Applying structured hypothesis testing, variance checks, and SciPy statistical validation (`ttest_ind`, Welch's adjustment) rather than guesswork.
-        * **Automation & Control Dashboards:** Building repeatable Excel, SQL, Python, and BI views that reduce manual spreadsheet errors and improve decision speed.
-        * **Frontline-First Design:** Grounded in six years of welfare supervision and frontline logistics context in the UAE so tools work for real operators under pressure.
+- **Diagnostic Analytics & Bottleneck Identification:** Uncovering friction points in stock tracking, reporting delays, and operational workflows.
+- **Experimental Design & Validation:** Applying structured hypothesis testing, variance checks, and SciPy statistical validation (`ttest_ind`, Welch's adjustment) rather than guesswork.
+- **Automation & Control Dashboards:** Building repeatable Excel, SQL, Python, and BI views that reduce manual spreadsheet errors and improve decision speed.
+- **Frontline-First Design:** Grounded in six years of welfare supervision and frontline logistics context in the UAE so tools work for real operators under pressure.
         """
     )
     st.markdown("---")
     st.subheader("Start a Conversation")
     st.markdown(
         f"""
-        * **Founder & Lead Data Architect:** {CONTACT_NAME}
-        * **Email:** {CONTACT_EMAIL}
-        * **Phone / WhatsApp:** {CONTACT_PHONE_DISPLAY}
-        * **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
+- **Founder & Lead Data Architect:** {CONTACT_NAME}
+- **Email:** {CONTACT_EMAIL}
+- **Phone / WhatsApp:** {CONTACT_PHONE_DISPLAY}
+- **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
         """
     )
     render_cta_buttons("a new project, template, or 1-on-1 coaching session")
