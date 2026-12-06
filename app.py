@@ -10,7 +10,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# --- CUSTOM EXECUTIVE DARK SAAS STYLING ---
+# --- CORPORATE DARK SAAS STYLING ---
 st.markdown(
     """
     <style>
@@ -27,18 +27,18 @@ st.markdown(
         margin-bottom: 8px;
     }
     .hero-title {
-        font-size: 2.55rem;
+        font-size: 2.5rem;
         font-weight: 800;
         color: #ffffff;
         line-height: 1.16;
         margin-bottom: 14px;
     }
     .hero-subtitle {
-        font-size: 1.06rem;
+        font-size: 1.05rem;
         color: #cbd5e1;
-        line-height: 1.6;
+        line-height: 1.62;
         margin-bottom: 20px;
-        max-width: 940px;
+        max-width: 960px;
     }
     .section-tag {
         display: inline-block;
@@ -62,7 +62,7 @@ st.markdown(
         height: 100%;
     }
     .metric-value {
-        font-size: 1.65rem;
+        font-size: 1.6rem;
         font-weight: 700;
         color: #38bdf8;
         line-height: 1.25;
@@ -82,6 +82,7 @@ st.markdown(
         padding: 20px;
         border-radius: 12px;
         margin-bottom: 12px;
+        height: 100%;
     }
     .offer-title {
         font-size: 1.15rem;
@@ -131,9 +132,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- CONTACT & REPOSITORY CONSTANTS ---
+# --- CORPORATE CONTACT & REPOSITORY CONSTANTS ---
 CONTACT_NAME = "Guma Adolf"
-CONTACT_ROLE = "Data Scientist & Founder, NG Advisory Co."
+CONTACT_ROLE = "Founder & Lead Data Architect, NG Advisory Co."
 CONTACT_EMAIL = "guma.adolf.da@gmail.com"
 CONTACT_PHONE_DISPLAY = "+971 56 123 3978"
 CONTACT_PHONE_WA = "971561233978"
@@ -202,11 +203,32 @@ def render_image_safe(path: str, caption: str, fallback_path: str | None = None)
 
 
 def render_section_header(tag: str, title: str, subtitle: str | None = None):
-    """Render a consistent executive section header."""
+    """Render a consistent corporate section header."""
     st.markdown(f'<div class="section-tag">{tag}</div>', unsafe_allow_html=True)
     st.header(title)
     if subtitle:
         st.markdown(f'<div class="hero-subtitle">{subtitle}</div>', unsafe_allow_html=True)
+
+
+def render_faq_block():
+    """Render common client & coaching questions cleanly."""
+    st.subheader("Frequently Asked Questions (FAQ)")
+    with st.expander("How do I start a dashboard, KPI template, or 1-on-1 coaching engagement?"):
+        st.write(
+            "Open **Offerings & Scope Builder**, choose your engagement track, fill in your goals or timeline, and send the generated brief directly via WhatsApp or Email. We confirm scope and deliverables before any work begins."
+        )
+    with st.expander("What is included in 1-on-1 Applied Analytics Coaching?"):
+        st.write(
+            "Coaching sessions focus on practical problem-solving: structuring messy operational or logistics data, writing clean SQL/Python logic, designing clear Excel or BI views, and turning real analysis into strong portfolio case studies."
+        )
+    with st.expander("Can you tailor templates or dashboards to our existing spreadsheets and workflows?"):
+        st.write(
+            "Yes. Ready-to-use templates such as the 5-tab Supply Chain & Inventory Command Center can be adapted to your SKU structure, supplier list, categories, and reporting cadence."
+        )
+    with st.expander("How is client information or sample data handled?"):
+        st.write(
+            "Client discussions and shared sample files are treated with strict confidentiality and used solely to scope, build, or coach on the agreed work. Please avoid sharing live passwords or sensitive personal/financial IDs in public demos."
+        )
 
 
 # --- SESSION STATE INITIALIZATION ---
@@ -241,6 +263,7 @@ st.sidebar.markdown("---")
 NAV_ITEMS = [
     "Home & Overview",
     "Offerings & Scope Builder",
+    "User Guide & Terms",
     "Inventory Command Center (Excel BI)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
@@ -270,7 +293,9 @@ st.sidebar.markdown(f"**{CONTACT_NAME}**")
 st.sidebar.caption(CONTACT_ROLE)
 st.sidebar.markdown(f"📧 `{CONTACT_EMAIL}`")
 st.sidebar.markdown(f"📱 `{CONTACT_PHONE_DISPLAY}`")
-st.sidebar.markdown(f"[WhatsApp Direct]({make_whatsapp_url('Hi Guma, I came across your portfolio and would like to connect.')}) • [LinkedIn]({LINKEDIN_URL})")
+st.sidebar.markdown(
+    f"[WhatsApp Direct]({make_whatsapp_url('Hi Guma, I came across NG Advisory Co. and would like to connect.')}) • [LinkedIn]({LINKEDIN_URL})"
+)
 
 # ==============================================================================
 # 1. HOME & OVERVIEW
@@ -281,7 +306,7 @@ if section == "Home & Overview":
         "NG Advisory Co. | Guma Adolf — From Messy Operational Data to Automated Decisions",
     )
     st.markdown(
-        '<div class="hero-eyebrow">NG Advisory Co. • Supply Chain & Operations Analytics</div>',
+        '<div class="hero-eyebrow">NG Advisory Co. • Operational Analytics, KPI Systems & 1-on-1 Coaching</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
@@ -289,20 +314,20 @@ if section == "Home & Overview":
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="hero-subtitle">Most analytics projects stall inside a notebook because nobody connects the model to a daily operational decision. Backed by six years of frontline people and welfare supervision alongside logistics operations in the UAE, I build operational KPI templates, BI dashboards, predictive & geospatial analytics, and run hands-on 1-on-1 coaching sprints.</div>',
+        '<div class="hero-subtitle">Most analytics projects stall inside a notebook because nobody connects the model to a daily operational decision. Backed by six years of people and welfare supervision alongside frontline logistics operations in the UAE, NG Advisory Co. delivers structured KPI templates, operational dashboards, predictive & geospatial analytics, and hands-on 1-on-1 coaching sprints.</div>',
         unsafe_allow_html=True,
     )
 
     render_cta_buttons("a dashboard, KPI template, or 1-on-1 coaching sprint")
     st.markdown("")
 
-    # Executive Proof Metrics
+    # Corporate Proof Metrics
     col1, col2, col3, col4 = st.columns(4)
     with col1:
         st.markdown(
             """
             <div class="metric-card">
-                <div class="metric-label">Frontline & Ops Background</div>
+                <div class="metric-label">Frontline & Ops Foundation</div>
                 <div class="metric-value">6 Yrs Welfare</div>
             </div>
             """,
@@ -332,8 +357,8 @@ if section == "Home & Overview":
         st.markdown(
             """
             <div class="metric-card">
-                <div class="metric-label">Core Stack</div>
-                <div class="metric-value" style="font-size: 1.25rem;">Excel • SQL • Python • BI</div>
+                <div class="metric-label">Primary Stack</div>
+                <div class="metric-value" style="font-size: 1.2rem;">Excel • SQL • Python • BI</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -341,9 +366,9 @@ if section == "Home & Overview":
 
     st.markdown("---")
     render_section_header(
-        "How We Can Work Together",
-        "Three Practical Ways to Partner With NG Advisory Co.",
-        "Whether you need a ready-to-use stock tracker, a custom operational dashboard, or structured 1-on-1 project coaching.",
+        "Core Capabilities",
+        "Three Ways NG Advisory Co. Creates Value",
+        "Clear scopes, practical deliverables, and direct execution across operations templates, analytics builds, and 1-on-1 coaching.",
     )
 
     o1, o2, o3 = st.columns(3)
@@ -352,8 +377,8 @@ if section == "Home & Overview":
             """
             <div class="offer-card">
                 <div class="offer-title">1. Plug-and-Play KPI Templates</div>
-                <div class="offer-meta">Fast Setup • Excel & BI Ready</div>
-                <p style="color:#cbd5e1; font-size:0.93rem;">Replace fragile manual sheets with structured trackers—such as the 5-tab Supply Chain & Inventory Command Center with automated stock alerts, valuation, and reorder quantities.</p>
+                <div class="offer-meta">Structured Excel & BI Workbooks</div>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Replace scattered manual sheets with clear trackers—including our 5-tab Supply Chain & Inventory Command Center with stock health alerts, valuation, and reorder quantities.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -363,8 +388,8 @@ if section == "Home & Overview":
             """
             <div class="offer-card">
                 <div class="offer-title">2. Operational Audits & Dashboards</div>
-                <div class="offer-meta">Custom Workflows • SQL, Python & Power BI</div>
-                <p style="color:#cbd5e1; font-size:0.93rem;">Audit messy operational logs, diagnose bottlenecks and lead-time risks, and deliver clear executive KPI dashboards and decision workflows.</p>
+                <div class="offer-meta">Custom Diagnostics • SQL, Python & Power BI</div>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Audit messy operational logs, pinpoint lead-time and stock bottlenecks, and deliver clean executive dashboards and decision workflows.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -374,8 +399,8 @@ if section == "Home & Overview":
             """
             <div class="offer-card">
                 <div class="offer-title">3. 1-on-1 Applied Analytics Coaching</div>
-                <div class="offer-meta">Guided Sprints • Portfolio & Job Readiness</div>
-                <p style="color:#cbd5e1; font-size:0.93rem;">Hands-on 1-on-1 coaching sprints helping logistics and analytics learners turn raw domain data into clean SQL/Python analysis, dashboards, and real portfolio projects.</p>
+                <div class="offer-meta">Structured Sprints • Portfolio & Skill Mastery</div>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Guided 1-on-1 coaching sprints helping logistics professionals and aspiring analysts turn raw domain data into clean analysis, dashboards, and real portfolio projects.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -385,7 +410,7 @@ if section == "Home & Overview":
     render_section_header(
         "Featured Flagship Proof",
         "Highlighted Templates, Macroeconomic & ML Systems",
-        "Interactive previews from your Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+        "Direct proof from your Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
     # Spotlight 1: Inventory Command Center
@@ -578,17 +603,19 @@ if section == "Home & Overview":
         st.markdown('<div class="caption-note"><strong>Leadership & Craft:</strong> Google Data Analytics Professional Certificate graduate and ongoing data science & ML learner building practical analytical systems.</div>', unsafe_allow_html=True)
 
     st.markdown("---")
+    render_faq_block()
+    st.markdown("---")
     st.subheader("Ready to Start a Project or Coaching Sprint?")
     render_cta_buttons("starting a new analytics project or 1-on-1 coaching sprint")
 
 # ==============================================================================
-# 2. OFFERINGS & SCOPE BUILDER (MONETIZATION ENGINE)
+# 2. OFFERINGS & SCOPE BUILDER
 # ==============================================================================
 elif section == "Offerings & Scope Builder":
     render_section_header(
         "Services & Engagement",
         "NG Advisory Co. Offerings & Interactive Scope Builder",
-        "Select what you need to generate a clear scope brief and send it directly via WhatsApp or Email.",
+        "Choose an engagement track, generate a structured scope summary, and send it directly via WhatsApp or Email.",
     )
 
     offers_df = pd.DataFrame(
@@ -661,8 +688,73 @@ elif section == "Offerings & Scope Builder":
         unsafe_allow_html=True,
     )
 
+    st.markdown("---")
+    render_faq_block()
+
 # ==============================================================================
-# 3. INVENTORY COMMAND CENTER (EXCEL BI)
+# 3. USER GUIDE & TERMS AND CONDITIONS
+# ==============================================================================
+elif section == "User Guide & Terms":
+    render_section_header(
+        "Corporate Documentation",
+        "NG Advisory Co. — User Guide & Terms and Conditions",
+        "How to navigate this application effectively, alongside clear corporate terms governing portfolio previews, templates, advisory services, and coaching.",
+    )
+
+    guide_tab, terms_tab = st.tabs(["User Guide", "Terms & Conditions"])
+
+    with guide_tab:
+        st.subheader("How to Use This Application (4-Step Guide)")
+        st.markdown(
+            """
+            1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
+            2. **Explore Case Studies & Interactive Simulators:** Open any project section or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
+            3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
+            4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
+            """
+        )
+
+        st.markdown("---")
+        st.subheader("Quick Navigation Map by Visitor Goal")
+        nav_guide_df = pd.DataFrame(
+            {
+                "If You Are Looking For...": [
+                    "A fast overview & proof of work",
+                    "Ready-to-use Excel inventory tracking",
+                    "ML, traffic risk, maritime or macro case studies",
+                    "A project scope brief or coaching inquiry",
+                    "Sample checklists, feedback or demo portal view",
+                ],
+                "Go To Section": [
+                    "Home & Overview",
+                    "Inventory Command Center (Excel BI)",
+                    "UAE 55-Year Economic Trajectory / Dubai Traffic / UAE NetZero Freight AI",
+                    "Offerings & Scope Builder",
+                    "Client Portal & Feedback",
+                ],
+            }
+        )
+        st.dataframe(nav_guide_df, use_container_width=True, hide_index=True)
+
+    with terms_tab:
+        st.subheader("Terms & Conditions of Use")
+        st.caption("Effective Year: 2026 • Entity: NG Advisory Co. (Founded & Led by Guma Adolf)")
+        st.markdown(
+            """
+            1. **Purpose of Application:** This Streamlit application serves as the portfolio, interactive showcase, and client/coaching inquiry hub for **NG Advisory Co.** Sample datasets, interactive calculators, and demo portal views are provided for demonstration, evaluation, and illustrative purposes.
+            2. **Scope of Advisory, Templates & Coaching:** Specific deliverables, timelines, revision boundaries, and commercial terms for custom templates, operational audits, dashboards, or 1-on-1 coaching sprints are governed by the agreed scope or engagement terms confirmed prior to work commencement. Coaching and analytics guidance support practical skill development and decision support; final operational and business decisions remain the responsibility of the client or organization.
+            3. **Intellectual Property:** All original layouts, custom dashboards, code structures, documentation, and NG Advisory Co. branding presented in this application belong to **NG Advisory Co.** or their respective rightful owners where third-party public data sources or platforms are referenced. Unauthorized commercial resale or redistribution of proprietary templates or materials outside agreed licensing terms is prohibited.
+            4. **Confidentiality & Data Responsibility:** NG Advisory Co. respects the confidentiality of information shared during project scoping, advisory work, and 1-on-1 coaching sessions. Users must not submit confidential production credentials, passwords, or sensitive personal/financial records into public demo inputs or unencrypted channels.
+            5. **No Warranties / Limitation of Liability:** Interactive simulations and illustrative metrics are provided "as is" for informational and planning support. To the fullest extent permitted by applicable law, NG Advisory Co. is not liable for indirect, incidental, or consequential losses arising from reliance on demo simulations or general informational content prior to formal scope verification.
+            6. **Updates & Contact:** NG Advisory Co. may update features, case studies, or these terms periodically. For formal inquiries, licensing, or coaching requests, contact **Guma Adolf** at **`guma.adolf.da@gmail.com`** or **`+971 56 123 3978`**.
+            """
+        )
+
+    st.markdown("---")
+    render_cta_buttons("reviewing terms or starting a scoped engagement")
+
+# ==============================================================================
+# 4. INVENTORY COMMAND CENTER (EXCEL BI)
 # ==============================================================================
 elif section == "Inventory Command Center (Excel BI)":
     render_section_header(
@@ -724,7 +816,7 @@ elif section == "Inventory Command Center (Excel BI)":
     render_cta_buttons("customizing or licensing the Supply Chain & Inventory Command Center template")
 
 # ==============================================================================
-# 4. UAE 55-YEAR ECONOMIC TRAJECTORY
+# 5. UAE 55-YEAR ECONOMIC TRAJECTORY
 # ==============================================================================
 elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
     render_section_header(
@@ -833,7 +925,7 @@ elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
     )
 
 # ==============================================================================
-# 5. DUBAI TRAFFIC & CORRIDOR RISK AI
+# 6. DUBAI TRAFFIC & CORRIDOR RISK AI
 # ==============================================================================
 elif section == "Dubai Traffic & Corridor Risk AI":
     render_section_header(
@@ -944,7 +1036,7 @@ elif section == "Dubai Traffic & Corridor Risk AI":
     st.markdown(f"* **Full Code, Notebook & Reproducibility Guide:** [View on GitHub (`gumaadolfda-blip/dubai-traffic-incidents-analysis`)]({GITHUB_TRAFFIC_REPO_URL})")
 
 # ==============================================================================
-# 6. UAE NETZERO FREIGHT AI (MARITIME)
+# 7. UAE NETZERO FREIGHT AI (MARITIME)
 # ==============================================================================
 elif section == "UAE NetZero Freight AI (Maritime)":
     render_section_header(
@@ -1000,7 +1092,7 @@ elif section == "UAE NetZero Freight AI (Maritime)":
     st.markdown(f"* **Full Code & Jupyter Notebook:** [View on GitHub (`gumaadolfda-blip/uae-netzero-freight-ai`)]({GITHUB_NETZERO_REPO_URL})")
 
 # ==============================================================================
-# 7–10. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
+# 8–11. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
 # ==============================================================================
 elif section == "Commercial & Apparel Supply Chain BI":
     render_section_header(
@@ -1079,7 +1171,7 @@ elif section == "Warehouse & Lead-Time Optimization":
     )
 
 # ==============================================================================
-# 11–18. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
+# 12–19. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
 # ==============================================================================
 elif section == "Superstore Supply Chain & Profitability":
     render_section_header(
@@ -1303,7 +1395,7 @@ elif section == "Foundational BI Suite (Pharmacy & Retail)":
         )
 
 # ==============================================================================
-# 19–21. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
+# 20–22. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
