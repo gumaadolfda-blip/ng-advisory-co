@@ -144,10 +144,10 @@ SLA_TEMPLATE_FILENAME = "Shipment_Delivery_SLA_Tracker_Template.xlsx"
 GITHUB_SLA_REPO_URL = "https://github.com/gumaadolfda-blip/shipment-delivery-sla-tracker"
 GITHUB_SLA_RAW_BASE = "https://raw.githubusercontent.com/gumaadolfda-blip/shipment-delivery-sla-tracker/main"
 GITHUB_SLA_FILE_URL = f"{GITHUB_SLA_REPO_URL}/blob/main/{quote(SLA_TEMPLATE_FILENAME)}"
-GITHUB_SLA_DASHBOARD1_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard1.png"
-GITHUB_SLA_DASHBOARD2_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard2.png"
-GITHUB_SLA_STARTHERE_URL = f"{GITHUB_SLA_RAW_BASE}/starthere.png"
-GITHUB_SLA_SETTING_URL = f"{GITHUB_SLA_RAW_BASE}/setting.png"
+GITHUB_SLA_DASHBOARD5_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard5.png"
+GITHUB_SLA_DASHBOARD6_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard6.png"
+GITHUB_SLA_STARTHERE7_URL = f"{GITHUB_SLA_RAW_BASE}/starthere7.png"
+GITHUB_SLA_SETTING4_URL = f"{GITHUB_SLA_RAW_BASE}/setting4.png"
 
 GITHUB_TRAFFIC_SUMMARY_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/dubai-traffic-incidents-analysis/main/"
@@ -434,15 +434,15 @@ if section == "Home & Overview":
     col_sla_h1, col_sla_h2 = st.columns(2)
     with col_sla_h1:
         render_image_safe(
-            "dashboard1.png",
+            "dashboard5.png",
             "Shipment & Delivery SLA Command Center — Executive KPIs, Transport Mode & SLA Status",
-            fallback_path=GITHUB_SLA_DASHBOARD1_URL,
+            fallback_path=GITHUB_SLA_DASHBOARD5_URL,
         )
     with col_sla_h2:
         render_image_safe(
-            "dashboard2.png",
+            "dashboard6.png",
             "Shipment & Delivery SLA Command Center — Delay Root Causes & Visual Charts",
-            fallback_path=GITHUB_SLA_DASHBOARD2_URL,
+            fallback_path=GITHUB_SLA_DASHBOARD6_URL,
         )
     st.markdown(
         f"**Workbook:** `{SLA_TEMPLATE_FILENAME}` • [GitHub Repository]({GITHUB_SLA_REPO_URL}) • [Direct Workbook Link]({GITHUB_SLA_FILE_URL})"
@@ -793,15 +793,15 @@ elif section == "Shipment & Delivery SLA Tracker (Excel BI)":
     col_sl_v1, col_sl_v2 = st.columns(2)
     with col_sl_v1:
         render_image_safe(
-            "dashboard1.png",
+            "dashboard5.png",
             "Dashboard Top View — Executive KPIs, Transport Mode & SLA Status Breakdown",
-            fallback_path=GITHUB_SLA_DASHBOARD1_URL,
+            fallback_path=GITHUB_SLA_DASHBOARD5_URL,
         )
     with col_sl_v2:
         render_image_safe(
-            "dashboard2.png",
+            "dashboard6.png",
             "Dashboard Bottom View — Delay Root Cause Breakdown & Column Charts",
-            fallback_path=GITHUB_SLA_DASHBOARD2_URL,
+            fallback_path=GITHUB_SLA_DASHBOARD6_URL,
         )
 
     st.markdown("---")
@@ -855,15 +855,15 @@ elif section == "Shipment & Delivery SLA Tracker (Excel BI)":
     col_g1, col_g2 = st.columns(2)
     with col_g1:
         render_image_safe(
-            "starthere.png",
+            "starthere7.png",
             "Start_Here Tab — Color-Coding Rules & 5-Tab Workbook Directory",
-            fallback_path=GITHUB_SLA_STARTHERE_URL,
+            fallback_path=GITHUB_SLA_STARTHERE7_URL,
         )
     with col_g2:
         render_image_safe(
-            "setting.png",
+            "setting4.png",
             "Settings_&_KPIs Tab — Grace Buffer, At-Risk Window, Target SLA & Dropdown Lists",
-            fallback_path=GITHUB_SLA_SETTING_URL,
+            fallback_path=GITHUB_SLA_SETTING4_URL,
         )
 
     st.markdown(
@@ -901,13 +901,11 @@ elif section == "Inventory Command Center (Excel BI)":
         render_image_safe(
             "dashboard1.png",
             "Dashboard Top View — KPI Summary, Category Valuation & Stock Health Charts",
-            fallback_path=GITHUB_SLA_DASHBOARD1_URL,
         )
     with col_ic_v2:
         render_image_safe(
             "dashboard2.png",
             "Dashboard Bottom View — Valuation by Category & Reorder Exposure Table",
-            fallback_path=GITHUB_SLA_DASHBOARD2_URL,
         )
 
     st.markdown("---")
