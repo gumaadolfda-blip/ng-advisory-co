@@ -420,11 +420,11 @@ if section == "Home & Overview":
     render_section_header(
         "Featured Flagship Proof",
         "Highlighted Templates, Macroeconomic & ML Systems",
-        "Direct proof from your Shipment & Delivery SLA Tracker Template, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+        "Direct proof from your Shipment & Delivery SLA Tracker Template, Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
-    # Spotlight 1: Shipment & Delivery SLA Tracker Template
-    st.subheader("A. Shipment & Delivery SLA Command Center (Excel BI)")
+    # Spotlight 1A: Shipment & Delivery SLA Tracker Template
+    st.subheader("A1. Shipment & Delivery SLA Command Center (Excel BI)")
     sla_m1, sla_m2, sla_m3, sla_m4 = st.columns(4)
     sla_m1.metric("Sample Shipments Logged", "16")
     sla_m2.metric("Overall On-Time Delivery", "62.5%")
@@ -447,6 +447,27 @@ if section == "Home & Overview":
     st.markdown(
         f"**Workbook:** `{SLA_TEMPLATE_FILENAME}` • [GitHub Repository]({GITHUB_SLA_REPO_URL}) • [Direct Workbook Link]({GITHUB_SLA_FILE_URL})"
     )
+
+    st.markdown("---")
+    # Spotlight 1B: Supply Chain & Inventory Command Center (Excel BI)
+    st.subheader("A2. Supply Chain & Inventory Command Center (Excel BI)")
+    inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
+    inv_m1.metric("Sample Inventory Value", "$12,010.00")
+    inv_m2.metric("Active SKUs Tracked", "8 SKUs")
+    inv_m3.metric("Reorder / Out-of-Stock", "3 Alerts / 1 OOS")
+    inv_m4.metric("Recommended Order Units", "122 Units")
+
+    col_inv_h1, col_inv_h2 = st.columns(2)
+    with col_inv_h1:
+        render_image_safe(
+            "dashboard1.png",
+            "Supply Chain & Inventory Command Center — Executive KPIs & Category/Status Charts",
+        )
+    with col_inv_h2:
+        render_image_safe(
+            "dashboard2.png",
+            "Supply Chain & Inventory Command Center — Valuation & Reorder Exposure Breakdown",
+        )
 
     st.markdown("---")
     # Spotlight 2: UAE 55-Year Economic Trajectory
@@ -723,7 +744,7 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
-2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Shipment & Delivery SLA Tracker (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
+2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Shipment & Delivery SLA Tracker (Excel BI)** and **Inventory Command Center (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
 3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
 4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
             """
