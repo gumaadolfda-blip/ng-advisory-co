@@ -1,7 +1,8 @@
+from urllib.parse import quote
 import pandas as pd
 import streamlit as st
 
-# Page Configuration
+# --- PAGE CONFIGURATION ---
 st.set_page_config(
     page_title="NG Advisory Co. | Guma Adolf",
     page_icon="NG2.jpg",
@@ -9,7 +10,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom CSS for Executive Dark SaaS Theme Styling
+# --- CUSTOM EXECUTIVE DARK SAAS STYLING ---
 st.markdown(
     """
     <style>
@@ -26,18 +27,18 @@ st.markdown(
         margin-bottom: 8px;
     }
     .hero-title {
-        font-size: 2.65rem;
+        font-size: 2.55rem;
         font-weight: 800;
         color: #ffffff;
-        line-height: 1.18;
-        margin-bottom: 16px;
+        line-height: 1.16;
+        margin-bottom: 14px;
     }
     .hero-subtitle {
-        font-size: 1.08rem;
+        font-size: 1.06rem;
         color: #cbd5e1;
         line-height: 1.6;
-        margin-bottom: 24px;
-        max-width: 920px;
+        margin-bottom: 20px;
+        max-width: 940px;
     }
     .section-tag {
         display: inline-block;
@@ -55,23 +56,44 @@ st.markdown(
     .metric-card {
         background-color: #111827;
         border: 1px solid #1f2937;
-        padding: 20px 22px;
+        padding: 18px 20px;
         border-radius: 12px;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        height: 100%;
     }
     .metric-value {
-        font-size: 1.75rem;
+        font-size: 1.65rem;
         font-weight: 700;
         color: #38bdf8;
         line-height: 1.25;
         margin-top: 4px;
     }
     .metric-label {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 600;
         color: #9ca3af;
         text-transform: uppercase;
         letter-spacing: 0.06em;
+    }
+    .offer-card {
+        background-color: #111827;
+        border: 1px solid #1f2937;
+        border-top: 3px solid #38bdf8;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+    .offer-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+    }
+    .offer-meta {
+        font-size: 0.85rem;
+        color: #38bdf8;
+        font-weight: 600;
+        margin-bottom: 10px;
     }
     .caption-note {
         font-size: 0.92rem;
@@ -79,10 +101,43 @@ st.markdown(
         margin-top: 6px;
         line-height: 1.5;
     }
+    .cta-link {
+        display: inline-block;
+        background-color: #0284c7;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 8px;
+        margin-right: 10px;
+        margin-bottom: 8px;
+        font-size: 0.92rem;
+    }
+    .cta-secondary {
+        display: inline-block;
+        background-color: #111827;
+        color: #e2e8f0 !important;
+        border: 1px solid #334155;
+        text-decoration: none !important;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 8px;
+        margin-right: 10px;
+        margin-bottom: 8px;
+        font-size: 0.92rem;
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+# --- CONTACT & REPOSITORY CONSTANTS ---
+CONTACT_NAME = "Guma Adolf"
+CONTACT_ROLE = "Data Scientist & Founder, NG Advisory Co."
+CONTACT_EMAIL = "guma.adolf.da@gmail.com"
+CONTACT_PHONE_DISPLAY = "+971 56 123 3978"
+CONTACT_PHONE_WA = "971561233978"
+LINKEDIN_URL = "https://www.linkedin.com/in/gumadolf"
 
 GITHUB_TRAFFIC_SUMMARY_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/dubai-traffic-incidents-analysis/main/"
@@ -94,7 +149,6 @@ GITHUB_NETZERO_SUMMARY_URL = (
 )
 GITHUB_TRAFFIC_REPO_URL = "https://github.com/gumaadolfda-blip/dubai-traffic-incidents-analysis"
 GITHUB_NETZERO_REPO_URL = "https://github.com/gumaadolfda-blip/uae-netzero-freight-ai"
-
 GITHUB_UAE55_REPO_URL = "https://github.com/gumaadolfda-blip/uae-55-economic-trajectory"
 GITHUB_UAE55_CHART_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/uae-55-economic-trajectory/main/"
@@ -104,6 +158,33 @@ GITHUB_UAE55_SUMMARY_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/uae-55-economic-trajectory/main/"
     "UAE_55_Executive_Summary.png"
 )
+
+
+def make_whatsapp_url(message: str) -> str:
+    return f"https://wa.me/{CONTACT_PHONE_WA}?text={quote(message)}"
+
+
+def make_mailto_url(subject: str, body: str) -> str:
+    return f"mailto:{CONTACT_EMAIL}?subject={quote(subject)}&body={quote(body)}"
+
+
+def render_cta_buttons(default_topic: str = "analytics & dashboard support"):
+    wa_msg = (
+        f"Hello Guma, I visited NG Advisory Co. and would like to discuss {default_topic}."
+    )
+    mail_body = (
+        f"Hi Guma,\n\nI reviewed your portfolio at NG Advisory Co. and would like to connect regarding {default_topic}.\n\nBest regards,"
+    )
+    st.markdown(
+        f"""
+        <div>
+            <a class="cta-link" href="{make_whatsapp_url(wa_msg)}" target="_blank">Message on WhatsApp</a>
+            <a class="cta-secondary" href="{make_mailto_url(f'NG Advisory Co. Inquiry: {default_topic.title()}', mail_body)}">Send Email Inquiry</a>
+            <a class="cta-secondary" href="{LINKEDIN_URL}" target="_blank">Connect on LinkedIn</a>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_image_safe(path: str, caption: str, fallback_path: str | None = None):
@@ -117,7 +198,7 @@ def render_image_safe(path: str, caption: str, fallback_path: str | None = None)
                 return
             except Exception:
                 pass
-        st.warning(f"Image asset not found: `{path}` — verify filename, URL, and casing in the repository.")
+        st.info(f"Preview visual queued (`{path}`) — upload or verify file path in the repo.")
 
 
 def render_section_header(tag: str, title: str, subtitle: str | None = None):
@@ -152,20 +233,14 @@ if "registered_accounts" not in st.session_state:
 if "user_email" not in st.session_state:
     st.session_state.user_email = ""
 
-# --- SIDEBAR CONTACT & NAVIGATION ---
+# --- SIDEBAR NAVIGATION & QUICK CONTACT ---
 st.sidebar.markdown("### NG Advisory Co.")
-st.sidebar.caption("Analytics, Workflow Automation & Operational Portfolio • UAE")
-st.sidebar.markdown("---")
-st.sidebar.subheader("Contact & Portfolio")
-st.sidebar.markdown("**Guma Adolf**")
-st.sidebar.markdown("*Founder & Lead Data Architect*")
-st.sidebar.markdown("guma.adolf.da@gmail.com")
-st.sidebar.markdown("+971 56 123 3978")
-st.sidebar.markdown("[LinkedIn Profile](https://www.linkedin.com/in/gumadolf)")
+st.sidebar.caption("Decision Systems, KPI Templates & 1-on-1 Coaching • UAE")
 st.sidebar.markdown("---")
 
 NAV_ITEMS = [
     "Home & Overview",
+    "Offerings & Scope Builder",
     "Inventory Command Center (Excel BI)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
@@ -184,10 +259,18 @@ NAV_ITEMS = [
     "Foundational BI Suite (Pharmacy & Retail)",
     "Data Products & Risk Simulation",
     "Client Portal & Feedback",
-    "Advisory Framework",
+    "Advisory Framework & Contact",
 ]
 
 section = st.sidebar.radio("Navigation", NAV_ITEMS)
+
+st.sidebar.markdown("---")
+st.sidebar.subheader("Direct Contact")
+st.sidebar.markdown(f"**{CONTACT_NAME}**")
+st.sidebar.caption(CONTACT_ROLE)
+st.sidebar.markdown(f"📧 `{CONTACT_EMAIL}`")
+st.sidebar.markdown(f"📱 `{CONTACT_PHONE_DISPLAY}`")
+st.sidebar.markdown(f"[WhatsApp Direct]({make_whatsapp_url('Hi Guma, I came across your portfolio and would like to connect.')}) • [LinkedIn]({LINKEDIN_URL})")
 
 # ==============================================================================
 # 1. HOME & OVERVIEW
@@ -195,20 +278,37 @@ section = st.sidebar.radio("Navigation", NAV_ITEMS)
 if section == "Home & Overview":
     render_image_safe(
         "app banner.jpeg",
-        "NG Advisory Co. | Guma Adolf, Founder & Lead Data Architect",
+        "NG Advisory Co. | Guma Adolf — From Messy Operational Data to Automated Decisions",
     )
-    st.markdown('<div class="hero-eyebrow">NG Advisory Co. • Data & Operational Intelligence</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="hero-title">Build better business control without overcomplicating operations.</div>',
+        '<div class="hero-eyebrow">NG Advisory Co. • Supply Chain & Operations Analytics</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="hero-subtitle">Practical reporting automation, BI dashboards, geospatial & predictive analytics, and structured workflows built to turn complex operational data into clear decisions. Architected by Guma Adolf.</div>',
+        '<div class="hero-title">Turn messy operational data into practical tools teams actually use.</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="hero-subtitle">Most analytics projects stall inside a notebook because nobody connects the model to a daily operational decision. Backed by six years of frontline people and welfare supervision alongside logistics operations in the UAE, I build operational KPI templates, BI dashboards, predictive & geospatial analytics, and run hands-on 1-on-1 coaching sprints.</div>',
         unsafe_allow_html=True,
     )
 
-    col1, col2, col3 = st.columns(3)
+    render_cta_buttons("a dashboard, KPI template, or 1-on-1 coaching sprint")
+    st.markdown("")
+
+    # Executive Proof Metrics
+    col1, col2, col3, col4 = st.columns(4)
     with col1:
+        st.markdown(
+            """
+            <div class="metric-card">
+                <div class="metric-label">Frontline & Ops Background</div>
+                <div class="metric-value">6 Yrs Welfare</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with col2:
         st.markdown(
             """
             <div class="metric-card">
@@ -218,7 +318,7 @@ if section == "Home & Overview":
             """,
             unsafe_allow_html=True,
         )
-    with col2:
+    with col3:
         st.markdown(
             """
             <div class="metric-card">
@@ -228,12 +328,12 @@ if section == "Home & Overview":
             """,
             unsafe_allow_html=True,
         )
-    with col3:
+    with col4:
         st.markdown(
             """
             <div class="metric-card">
-                <div class="metric-label">Core Technical Stack</div>
-                <div class="metric-value" style="font-size: 1.3rem;">Python • SQL • BI • AI</div>
+                <div class="metric-label">Core Stack</div>
+                <div class="metric-value" style="font-size: 1.25rem;">Excel • SQL • Python • BI</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -241,10 +341,55 @@ if section == "Home & Overview":
 
     st.markdown("---")
     render_section_header(
-        "Excel Operational Template",
-        "Supply Chain & Inventory Command Center",
-        "Structured 5-tab Excel workbook (up to 500 SKUs and 500 stock movements) automating inventory valuation, stock health alerts, and reorder quantities.",
+        "How We Can Work Together",
+        "Three Practical Ways to Partner With NG Advisory Co.",
+        "Whether you need a ready-to-use stock tracker, a custom operational dashboard, or structured 1-on-1 project coaching.",
     )
+
+    o1, o2, o3 = st.columns(3)
+    with o1:
+        st.markdown(
+            """
+            <div class="offer-card">
+                <div class="offer-title">1. Plug-and-Play KPI Templates</div>
+                <div class="offer-meta">Fast Setup • Excel & BI Ready</div>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Replace fragile manual sheets with structured trackers—such as the 5-tab Supply Chain & Inventory Command Center with automated stock alerts, valuation, and reorder quantities.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with o2:
+        st.markdown(
+            """
+            <div class="offer-card">
+                <div class="offer-title">2. Operational Audits & Dashboards</div>
+                <div class="offer-meta">Custom Workflows • SQL, Python & Power BI</div>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Audit messy operational logs, diagnose bottlenecks and lead-time risks, and deliver clear executive KPI dashboards and decision workflows.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with o3:
+        st.markdown(
+            """
+            <div class="offer-card">
+                <div class="offer-title">3. 1-on-1 Applied Analytics Coaching</div>
+                <div class="offer-meta">Guided Sprints • Portfolio & Job Readiness</div>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Hands-on 1-on-1 coaching sprints helping logistics and analytics learners turn raw domain data into clean SQL/Python analysis, dashboards, and real portfolio projects.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("---")
+    render_section_header(
+        "Featured Flagship Proof",
+        "Highlighted Templates, Macroeconomic & ML Systems",
+        "Interactive previews from your Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+    )
+
+    # Spotlight 1: Inventory Command Center
+    st.subheader("A. Supply Chain & Inventory Command Center (Excel BI)")
     inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
     inv_m1.metric("Sample Inventory Value", "$12,010.00")
     inv_m2.metric("Active SKUs Tracked", "8 SKUs")
@@ -264,11 +409,8 @@ if section == "Home & Overview":
         )
 
     st.markdown("---")
-    render_section_header(
-        "Flagship Spotlight",
-        "Eid Al Etihad 55: UAE Economic Trajectory (1971–2026)",
-        "55 years of non-linear macroeconomic expansion from USD 1.2B (1971) to a projected USD 575.0B+ (2026)—a 479.2x multiple and 11.88% annualized CAGR.",
-    )
+    # Spotlight 2: UAE 55-Year Economic Trajectory
+    st.subheader("B. Eid Al Etihad 55: UAE Economic Trajectory (1971–2026)")
     e1, e2, e3, e4 = st.columns(4)
     e1.metric("1971 → 2026 GDP", "USD 1.2B → USD 575.0B+")
     e2.metric("55-Year Expansion", "479.2x")
@@ -291,12 +433,8 @@ if section == "Home & Overview":
     st.markdown(f"[Open UAE 55-Year Economic Trajectory on GitHub]({GITHUB_UAE55_REPO_URL})")
 
     st.markdown("---")
-    render_section_header(
-        "Machine Learning & Geospatial Engines",
-        "Flagship ML & Corridor Intelligence Comparison",
-        "Side-by-side comparison of the Dubai Traffic Incidents and UAE NetZero Freight models.",
-    )
-
+    # Spotlight 3: ML & Corridor Intelligence
+    st.subheader("C. Flagship ML & Corridor Intelligence Comparison")
     flagship_df = pd.DataFrame(
         {
             "Project": [
@@ -323,7 +461,6 @@ if section == "Home & Overview":
     )
     st.dataframe(flagship_df, use_container_width=True, hide_index=True)
 
-    st.markdown("#### Executive Summary Briefings (GitHub Assets)")
     col_exec1, col_exec2 = st.columns(2)
     with col_exec1:
         render_image_safe(
@@ -338,37 +475,11 @@ if section == "Home & Overview":
         )
         st.markdown(f"[Open UAE NetZero Freight Repository on GitHub]({GITHUB_NETZERO_REPO_URL})")
 
-    st.markdown("#### AI & Machine Learning Intelligence Filter")
-    ai_focus = st.selectbox(
-        "Select AI Model Spotlight",
-        [
-            "All AI Highlights",
-            "Dubai Traffic AI (RF v2 & K-Means)",
-            "UAE NetZero Freight AI (Port & Surge ML)",
-        ],
-        key="home_ai_spotlight_filter",
-    )
-
-    if ai_focus in ("All AI Highlights", "Dubai Traffic AI (RF v2 & K-Means)"):
-        st.markdown(
-            """
-            * **Dubai Traffic Severity AI (`RF v2`):** Feature engineering (rush/night flags, distance to center, `geo_cluster`, incident groups) lifted **ROC-AUC from `0.5861` to `0.6881`** across **23,472** records.
-            * **Spatial & Threshold Intelligence:** K-Means (`k=3`) flagged **Cluster 2 (Hatta corridor)** at **18.84% severe** (`>3x` citywide), and threshold `0.55` cut alerts from **2,443 to 1,172** (`-52%`) at **43.87%** recall.
-            """
-        )
-
-    if ai_focus in ("All AI Highlights", "UAE NetZero Freight AI (Port & Surge ML)"):
-        st.markdown(
-            """
-            * **UAE NetZero Freight ML:** Chronological `RandomForestRegressor` and **81.1%** Congestion Surge Classifier across **43,020** port-day records (`15` UAE ports) model **9,287 tons CO₂ abated** and **AED 6.49M** annual fuel ROI.
-            """
-        )
-
     st.markdown("---")
     render_section_header(
         "Featured Dashboard Suite",
         "Supply Chain, Logistics & UAE Operations Dashboards",
-        "Detailed visual breakdowns across four core logistics, freight, and operational performance dashboards.",
+        "Four core logistics, freight, and operational performance dashboards demonstrating practical KPI design.",
     )
 
     col_n1, col_n2 = st.columns(2)
@@ -423,7 +534,7 @@ if section == "Home & Overview":
         st.markdown(
             """
             **12-Month Stock Accuracy vs. Turnaround Time Compression:**
-            * Tracks **stock accuracy climbing steadily from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time decreases from 5 days down to 1.9 days (optimized)**.
+            * Tracks **stock accuracy climbing steadily from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time decreases from 5 days to 1.9 days (optimized)**.
             * Illustrates how tighter inventory controls and faster dispatch/turnaround cycles compound over a 12-month horizon.
             * Anchors four core operational outcomes: **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
             """
@@ -431,9 +542,9 @@ if section == "Home & Overview":
 
     st.markdown("---")
     render_section_header(
-        "Portfolio & Workspace Gallery",
-        "NG Advisory Co. Brand & Analytical Showcase",
-        "Visual highlights from the portfolio, analytical workspaces, and leadership profile.",
+        "Brand & Workspace Showcase",
+        "NG Advisory Co. Identity & Analytical Setup",
+        "Visual highlights from NG Advisory Co., analytical review workspaces, and leadership profile.",
     )
 
     col_p1, col_p2 = st.columns(2)
@@ -467,14 +578,91 @@ if section == "Home & Overview":
         st.markdown('<div class="caption-note"><strong>Leadership & Craft:</strong> Google Data Analytics Professional Certificate graduate and ongoing data science & ML learner building practical analytical systems.</div>', unsafe_allow_html=True)
 
     st.markdown("---")
-    st.markdown("### Live Operational Control Preview")
-    st.text("Inventory Accuracy Benchmark (Target: >85%)")
-    st.progress(86)
-    st.text("SOP Compliance & Governance Benchmark")
-    st.progress(92)
+    st.subheader("Ready to Start a Project or Coaching Sprint?")
+    render_cta_buttons("starting a new analytics project or 1-on-1 coaching sprint")
 
 # ==============================================================================
-# 2. INVENTORY COMMAND CENTER (EXCEL BI)
+# 2. OFFERINGS & SCOPE BUILDER (MONETIZATION ENGINE)
+# ==============================================================================
+elif section == "Offerings & Scope Builder":
+    render_section_header(
+        "Services & Engagement",
+        "NG Advisory Co. Offerings & Interactive Scope Builder",
+        "Select what you need to generate a clear scope brief and send it directly via WhatsApp or Email.",
+    )
+
+    offers_df = pd.DataFrame(
+        {
+            "Engagement Track": [
+                "Ready-to-Use Excel KPI Templates",
+                "Operational Bottleneck Audit & KPI Dashboard",
+                "Custom Predictive / Geospatial Analytics",
+                "1-on-1 Applied Analytics Coaching Sprint",
+            ],
+            "Ideal For": [
+                "Small/mid-size ops teams needing fast stock, movement & reorder tracking",
+                "Teams losing hours to manual spreadsheets, stockouts, or slow reporting",
+                "Logistics, mobility, or sustainability teams needing risk/delay forecasting",
+                "Analysts, ops staff & learners building real-world portfolios & SQL/Python/BI skills",
+            ],
+            "Core Deliverables": [
+                "Structured Excel workbook, automated formulas, status alerts & quick-start guide",
+                "Data audit findings, KPI definitions, clean Power BI / Excel / Streamlit view",
+                "Exploratory analysis, ML/clustering/time-series model, risk simulator & summary brief",
+                "Structured session plan, hands-on code/dashboard reviews, project feedback & study notes",
+            ],
+        }
+    )
+    st.dataframe(offers_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Interactive Scope Brief Generator")
+    b1, b2, b3 = st.columns(3)
+    client_name = b1.text_input("Your Name", placeholder="e.g., Tariq / Operations Lead")
+    company_or_goal = b2.text_input("Company or Personal Goal", placeholder="e.g., Warehouse Stock Control / Analytics Role")
+    track_choice = b3.selectbox(
+        "Select Engagement Track",
+        offers_df["Engagement Track"].tolist(),
+    )
+
+    t1, t2 = st.columns(2)
+    primary_tool = t1.selectbox(
+        "Preferred Tooling",
+        ["Excel", "Power BI", "Python & SQL", "Streamlit App", "Flexible / Recommend Best Fit"],
+    )
+    urgency_choice = t2.selectbox(
+        "Target Timeline",
+        ["Immediate (This Week)", "Within 2–3 Weeks", "Flexible / Exploring"],
+    )
+
+    problem_notes = st.text_area(
+        "What operational problem, dataset, or skill milestone are you focusing on?",
+        placeholder="Example: We track inventory across multiple SKUs in manual sheets and want clear reorder alerts and valuation visibility...",
+    )
+
+    brief_text = (
+        f"Hi Guma,\n"
+        f"Name: {client_name or 'Visitor'}\n"
+        f"Organization / Goal: {company_or_goal or 'Not specified'}\n"
+        f"Track: {track_choice}\n"
+        f"Preferred Tooling: {primary_tool}\n"
+        f"Timeline: {urgency_choice}\n"
+        f"Details: {problem_notes or 'Would like to discuss next steps.'}"
+    )
+
+    st.code(brief_text, language="text")
+    st.markdown(
+        f"""
+        <div>
+            <a class="cta-link" href="{make_whatsapp_url(brief_text)}" target="_blank">Send Scope Brief on WhatsApp</a>
+            <a class="cta-secondary" href="{make_mailto_url(f'Scope Inquiry: {track_choice}', brief_text)}">Send Scope Brief via Email</a>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+# ==============================================================================
+# 3. INVENTORY COMMAND CENTER (EXCEL BI)
 # ==============================================================================
 elif section == "Inventory Command Center (Excel BI)":
     render_section_header(
@@ -532,8 +720,11 @@ elif section == "Inventory Command Center (Excel BI)":
             """
         )
 
+    st.markdown("---")
+    render_cta_buttons("customizing or licensing the Supply Chain & Inventory Command Center template")
+
 # ==============================================================================
-# 3. UAE 55-YEAR ECONOMIC TRAJECTORY
+# 4. UAE 55-YEAR ECONOMIC TRAJECTORY
 # ==============================================================================
 elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
     render_section_header(
@@ -642,7 +833,7 @@ elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
     )
 
 # ==============================================================================
-# 4. DUBAI TRAFFIC & CORRIDOR RISK AI
+# 5. DUBAI TRAFFIC & CORRIDOR RISK AI
 # ==============================================================================
 elif section == "Dubai Traffic & Corridor Risk AI":
     render_section_header(
@@ -753,7 +944,7 @@ elif section == "Dubai Traffic & Corridor Risk AI":
     st.markdown(f"* **Full Code, Notebook & Reproducibility Guide:** [View on GitHub (`gumaadolfda-blip/dubai-traffic-incidents-analysis`)]({GITHUB_TRAFFIC_REPO_URL})")
 
 # ==============================================================================
-# 5. UAE NETZERO FREIGHT AI (MARITIME)
+# 6. UAE NETZERO FREIGHT AI (MARITIME)
 # ==============================================================================
 elif section == "UAE NetZero Freight AI (Maritime)":
     render_section_header(
@@ -809,7 +1000,7 @@ elif section == "UAE NetZero Freight AI (Maritime)":
     st.markdown(f"* **Full Code & Jupyter Notebook:** [View on GitHub (`gumaadolfda-blip/uae-netzero-freight-ai`)]({GITHUB_NETZERO_REPO_URL})")
 
 # ==============================================================================
-# 6–9. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
+# 7–10. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
 # ==============================================================================
 elif section == "Commercial & Apparel Supply Chain BI":
     render_section_header(
@@ -888,7 +1079,7 @@ elif section == "Warehouse & Lead-Time Optimization":
     )
 
 # ==============================================================================
-# 10–17. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
+# 11–18. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
 # ==============================================================================
 elif section == "Superstore Supply Chain & Profitability":
     render_section_header(
@@ -1112,7 +1303,7 @@ elif section == "Foundational BI Suite (Pharmacy & Retail)":
         )
 
 # ==============================================================================
-# 18–20. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK
+# 19–21. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
@@ -1138,26 +1329,29 @@ elif section == "Data Products & Risk Simulation":
             f"✅ Optimal Risk Threshold ({risk_slider:.2f}): Fulfillment operations running smoothly within target thresholds."
         )
 
+    st.markdown("---")
+    render_cta_buttons("building a custom risk simulation or KPI tracker")
+
 elif section == "Client Portal & Feedback":
     render_section_header(
         "Portal & Resources",
         "NG Advisory Co. | Client Portal, Resource Center & Feedback",
-        "Explore sample templates and checklists, review feedback, or get in touch regarding analytics projects and 1-on-1 coaching.",
+        "Preview the demo portal workspace, download starter templates/checklists, read session feedback, or reach out directly.",
     )
 
     tab_portal1, tab_portal2, tab_portal3, tab_portal4 = st.tabs([
-        "Portal Access & Demo Login",
+        "Demo Portal Access",
         "Downloadable Assets",
         "Reviews & Testimonials",
-        "Contact & Coaching",
+        "Direct Contact",
     ])
 
     with tab_portal1:
-        st.subheader("Interactive Portal Preview")
+        st.subheader("Interactive Demo Portal Preview")
         st.caption("Demo portal interface for testing sample client views and session state.")
-        auth_mode = st.radio("Select Action", ["Log In to Existing Account", "Create New Account"], horizontal=True)
+        auth_mode = st.radio("Select Action", ["Log In to Demo Account", "Create Demo Account"], horizontal=True)
 
-        if auth_mode == "Log In to Existing Account":
+        if auth_mode == "Log In to Demo Account":
             if not st.session_state.client_logged_in:
                 with st.form("login_form"):
                     login_email = st.text_input("Email Address")
@@ -1168,13 +1362,13 @@ elif section == "Client Portal & Feedback":
                         if login_email in st.session_state.registered_accounts and st.session_state.registered_accounts[login_email] == login_pass:
                             st.session_state.client_logged_in = True
                             st.session_state.user_email = login_email
-                            st.success("Successfully authenticated! Welcome back to the portal preview.")
+                            st.success("Successfully authenticated! Welcome back to the demo portal preview.")
                             st.rerun()
                         else:
-                            st.error("Invalid email or passcode. Please check your credentials or create an account.")
+                            st.error("Invalid email or passcode. Please check your credentials or create a demo account.")
             else:
                 st.success(f"🟢 Logged in as: **{st.session_state.user_email}**")
-                st.info("🔓 **Workspace Preview Active:** Sample analytics templates and coaching resources are available under Downloadable Assets.")
+                st.info("🔓 **Demo Workspace Active:** Sample analytics templates and coaching resources are available under Downloadable Assets.")
                 if st.button("Log Out"):
                     st.session_state.client_logged_in = False
                     st.session_state.user_email = ""
@@ -1185,7 +1379,7 @@ elif section == "Client Portal & Feedback":
                 new_email = st.text_input("Enter Email Address")
                 new_pass = st.text_input("Create Passcode", type="password")
                 confirm_pass = st.text_input("Confirm Passcode", type="password")
-                submit_signup = st.form_submit_button("Create Account")
+                submit_signup = st.form_submit_button("Create Demo Account")
 
                 if submit_signup:
                     if not new_email or not new_pass:
@@ -1198,7 +1392,7 @@ elif section == "Client Portal & Feedback":
                         st.session_state.registered_accounts[new_email] = new_pass
                         st.session_state.client_logged_in = True
                         st.session_state.user_email = new_email
-                        st.success("Account created successfully! You are now logged in.")
+                        st.success("Demo account created successfully! You are now logged in.")
                         st.rerun()
 
     with tab_portal2:
@@ -1249,33 +1443,46 @@ elif section == "Client Portal & Feedback":
         st.subheader("Direct Contact & 1-on-1 Analytics Coaching")
         st.write("Reach out for analytics portfolio inquiries, dashboard walkthroughs, or 1-on-1 data & logistics coaching:")
         st.markdown(
-            """
-            * **Founder & Lead Data Architect:** Guma Adolf
+            f"""
+            * **Founder & Lead Data Architect:** {CONTACT_NAME}
             * **Location:** UAE
-            * **Direct Mobile / WhatsApp:** +971 56 123 3978
-            * **Email:** guma.adolf.da@gmail.com
-            * **LinkedIn:** [linkedin.com/in/gumadolf](https://www.linkedin.com/in/gumadolf)
+            * **Direct Mobile / WhatsApp:** {CONTACT_PHONE_DISPLAY}
+            * **Email:** {CONTACT_EMAIL}
+            * **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
             """
         )
+        render_cta_buttons("1-on-1 analytics coaching or a project walkthrough")
         st.info("Typically responds within 24 hours.")
 
-elif section == "Advisory Framework":
+elif section == "Advisory Framework & Contact":
     render_section_header(
-        "Methodology",
+        "Methodology & Contact",
         "Practical Systems & Analytical Control",
-        "How NG Advisory Co. structures data cleaning, statistical validation, and operational reporting.",
+        "How NG Advisory Co. turns messy operational data into repeatable reporting, decision tools, and guided coaching.",
     )
     st.markdown(
         """
         * **Diagnostic Analytics & Bottleneck Identification:** Uncovering friction points in stock tracking, reporting delays, and operational workflows.
         * **Experimental Design & Validation:** Applying structured hypothesis testing, variance checks, and SciPy statistical validation (`ttest_ind`, Welch's adjustment) rather than guesswork.
-        * **Automation & Control Dashboards:** Building repeatable Python, SQL, Excel, and BI views that reduce manual spreadsheet errors and improve decision speed.
+        * **Automation & Control Dashboards:** Building repeatable Excel, SQL, Python, and BI views that reduce manual spreadsheet errors and improve decision speed.
+        * **Frontline-First Design:** Grounded in six years of welfare supervision and frontline logistics context in the UAE so tools work for real operators under pressure.
         """
     )
+    st.markdown("---")
+    st.subheader("Start a Conversation")
+    st.markdown(
+        f"""
+        * **Founder & Lead Data Architect:** {CONTACT_NAME}
+        * **Email:** {CONTACT_EMAIL}
+        * **Phone / WhatsApp:** {CONTACT_PHONE_DISPLAY}
+        * **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
+        """
+    )
+    render_cta_buttons("a new project, template, or 1-on-1 coaching session")
 
-# Footer
+# --- FOOTER ---
 st.markdown("---")
 st.markdown(
-    "<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>© 2026 NG Advisory Co. | Guma Adolf | UAE | +971 56 123 3978 | guma.adolf.da@gmail.com</div>",
+    f"<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>© 2026 NG Advisory Co. | {CONTACT_NAME} | UAE | {CONTACT_PHONE_DISPLAY} | {CONTACT_EMAIL}</div>",
     unsafe_allow_html=True,
 )
