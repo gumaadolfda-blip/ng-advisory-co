@@ -166,6 +166,7 @@ st.sidebar.markdown("---")
 
 NAV_ITEMS = [
     "Home & Overview",
+    "Inventory Command Center (Excel BI)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
     "UAE NetZero Freight AI (Maritime)",
@@ -236,6 +237,30 @@ if section == "Home & Overview":
             </div>
             """,
             unsafe_allow_html=True,
+        )
+
+    st.markdown("---")
+    render_section_header(
+        "Excel Operational Template",
+        "Supply Chain & Inventory Command Center",
+        "Structured 5-tab Excel workbook (up to 500 SKUs and 500 stock movements) automating inventory valuation, stock health alerts, and reorder quantities.",
+    )
+    inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
+    inv_m1.metric("Sample Inventory Value", "$12,010.00")
+    inv_m2.metric("Active SKUs Tracked", "8 SKUs")
+    inv_m3.metric("Reorder / Out-of-Stock", "3 Alerts / 1 OOS")
+    inv_m4.metric("Recommended Order Units", "122 Units")
+
+    col_inv_h1, col_inv_h2 = st.columns(2)
+    with col_inv_h1:
+        render_image_safe(
+            "dashboard1.png",
+            "Supply Chain & Inventory Command Center — Executive KPIs & Category/Status Charts",
+        )
+    with col_inv_h2:
+        render_image_safe(
+            "dashboard2.png",
+            "Supply Chain & Inventory Command Center — Valuation & Reorder Exposure Breakdown",
         )
 
     st.markdown("---")
@@ -449,7 +474,66 @@ if section == "Home & Overview":
     st.progress(92)
 
 # ==============================================================================
-# 2. UAE 55-YEAR ECONOMIC TRAJECTORY
+# 2. INVENTORY COMMAND CENTER (EXCEL BI)
+# ==============================================================================
+elif section == "Inventory Command Center (Excel BI)":
+    render_section_header(
+        "Excel BI & Stock Control",
+        "Supply Chain & Inventory Command Center",
+        "5-tab Excel workbook (Start_Here, Dashboard, Inventory_Master, Stock_Movements, Suppliers_&_Settings) designed for up to 500 SKUs and 500 movement logs.",
+    )
+
+    ic1, ic2, ic3, ic4 = st.columns(4)
+    ic1.metric("Total Inventory Value", "$12,010.00")
+    ic2.metric("Active SKUs Tracked", "8")
+    ic3.metric("Reorder Alerts", "3 (37.5%)")
+    ic4.metric("Out of Stock SKUs", "1 (12.5%)")
+
+    st.markdown("---")
+    st.subheader("Dashboard KPIs, Charts & Reorder Exposure")
+    col_ic_v1, col_ic_v2 = st.columns(2)
+    with col_ic_v1:
+        render_image_safe(
+            "dashboard1.png",
+            "Dashboard Top View — KPI Summary, Category Valuation & Stock Health Charts",
+        )
+    with col_ic_v2:
+        render_image_safe(
+            "dashboard2.png",
+            "Dashboard Bottom View — Valuation by Category & Reorder Exposure Table",
+        )
+
+    st.markdown("---")
+    st.subheader("Category Valuation & Stock Health Reference Table")
+    cat_summary_df = pd.DataFrame(
+        {
+            "Category": ["Raw Materials", "Packaging", "Safety Gear", "Spare Parts", "Finished Goods", "Total Inventory"],
+            "SKU Count": [1, 3, 2, 2, 0, 8],
+            "Total Value": ["$360.00", "$5,040.00", "$1,900.00", "$4,710.00", "$0.00", "$12,010.00"],
+        }
+    )
+    st.dataframe(cat_summary_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Suppliers & Master Settings Configuration")
+    col_sup_v1, col_sup_v2 = st.columns([1.35, 1])
+    with col_sup_v1:
+        render_image_safe(
+            "supplier.png",
+            "Suppliers_&_Settings Tab — Supplier Directory, Movement Types & Category Lists",
+        )
+    with col_sup_v2:
+        st.markdown(
+            """
+            ### Workbook Architecture & Guardrails
+            * **5 Integrated Tabs:** `Start_Here`, `Dashboard`, `Inventory_Master`, `Stock_Movements`, and `Suppliers_&_Settings`.
+            * **Safe Editing Rules:** Soft blue cells capture user inputs; formula cells calculate stock balances, `HEALTHY` / `REORDER NOW` / `OUT OF STOCK` status badges, valuation, and recommended order units (`122` total units in sample data).
+            * **Dropdown Validation:** Supplier IDs (`SUP-01` to `SUP-05`), categories, and movement types (`Inbound`, `Outbound`, `Adjustment`) stay consistent across sheets.
+            """
+        )
+
+# ==============================================================================
+# 3. UAE 55-YEAR ECONOMIC TRAJECTORY
 # ==============================================================================
 elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
     render_section_header(
@@ -558,7 +642,7 @@ elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
     )
 
 # ==============================================================================
-# 3. DUBAI TRAFFIC & CORRIDOR RISK AI
+# 4. DUBAI TRAFFIC & CORRIDOR RISK AI
 # ==============================================================================
 elif section == "Dubai Traffic & Corridor Risk AI":
     render_section_header(
@@ -669,7 +753,7 @@ elif section == "Dubai Traffic & Corridor Risk AI":
     st.markdown(f"* **Full Code, Notebook & Reproducibility Guide:** [View on GitHub (`gumaadolfda-blip/dubai-traffic-incidents-analysis`)]({GITHUB_TRAFFIC_REPO_URL})")
 
 # ==============================================================================
-# 4. UAE NETZERO FREIGHT AI (MARITIME)
+# 5. UAE NETZERO FREIGHT AI (MARITIME)
 # ==============================================================================
 elif section == "UAE NetZero Freight AI (Maritime)":
     render_section_header(
@@ -725,7 +809,7 @@ elif section == "UAE NetZero Freight AI (Maritime)":
     st.markdown(f"* **Full Code & Jupyter Notebook:** [View on GitHub (`gumaadolfda-blip/uae-netzero-freight-ai`)]({GITHUB_NETZERO_REPO_URL})")
 
 # ==============================================================================
-# 5–8. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
+# 6–9. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
 # ==============================================================================
 elif section == "Commercial & Apparel Supply Chain BI":
     render_section_header(
@@ -804,7 +888,7 @@ elif section == "Warehouse & Lead-Time Optimization":
     )
 
 # ==============================================================================
-# 9–16. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
+# 10–17. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
 # ==============================================================================
 elif section == "Superstore Supply Chain & Profitability":
     render_section_header(
@@ -1028,7 +1112,7 @@ elif section == "Foundational BI Suite (Pharmacy & Retail)":
         )
 
 # ==============================================================================
-# 17–19. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK
+# 18–20. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
