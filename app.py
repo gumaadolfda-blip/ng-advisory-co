@@ -1,5 +1,7 @@
 from urllib.parse import quote
+import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 import streamlit as st
 
 # --- PAGE CONFIGURATION ---
@@ -168,6 +170,52 @@ GITHUB_UAE55_SUMMARY_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/uae-55-economic-trajectory/main/"
     "UAE_55_Executive_Summary.png"
 )
+
+MODE_ENCODING = {"Road": 0, "Sea": 1, "Air": 2, "Rail": 3}
+
+
+@st.cache_resource
+def load_shipment_sla_ml_model():
+    """Train and cache a lightweight Random Forest SLA breach classifier once at startup."""
+    rng = np.random.default_rng(42)
+    n_samples = 600
+
+    modes = rng.choice(["Road", "Sea", "Air", "Rail"], size=n_samples, p=[0.38, 0.30, 0.20, 0.12])
+    mode_code = np.array([MODE_ENCODING[m] for m in modes])
+    distance_km = rng.integers(80, 9500, size=n_samples)
+    lead_buffer_days = rng.integers(0, 7, size=n_samples)
+    congestion_score = rng.integers(1, 11, size=n_samples)  # 1 (low) to 10 (severe)
+    weather_risk = rng.integers(1, 11, size=n_samples)      # 1 (clear) to 10 (severe)
+    carrier_otd_pct = rng.uniform(68.0, 99.0, size=n_samples)
+
+    mode_penalty = np.where(modes == "Sea", 0.9, np.where(modes == "Rail", 0.7, np.where(modes == "Road", 0.15, -0.35)))
+    risk_logit = (
+        -1.65
+        + mode_penalty
+        + 0.00018 * distance_km
+        - 0.42 * lead_buffer_days
+        + 0.34 * congestion_score
+        + 0.25 * weather_risk
+        - 0.045 * (carrier_otd_pct - 85.0)
+        + rng.normal(0, 0.35, size=n_samples)
+    )
+    prob_breach = 1.0 / (1.0 + np.exp(-risk_logit))
+    y_breach = (prob_breach >= 0.50).astype(int)
+
+    X = pd.DataFrame(
+        {
+            "mode_code": mode_code,
+            "distance_km": distance_km,
+            "lead_buffer_days": lead_buffer_days,
+            "congestion_score": congestion_score,
+            "weather_risk": weather_risk,
+            "carrier_otd_pct": carrier_otd_pct,
+        }
+    )
+
+    model = RandomForestClassifier(n_estimators=80, max_depth=6, random_state=42)
+    model.fit(X, y_breach)
+    return model
 
 
 def make_whatsapp_url(message: str) -> str:
@@ -744,7 +792,7 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
-2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Shipment & Delivery SLA Tracker (Excel BI)** and **Inventory Command Center (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
+2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Shipment & Delivery SLA Tracker (Excel BI)** and **Inventory Command Center (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and run live ML delay predictions.
 3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
 4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
             """
@@ -759,6 +807,7 @@ elif section == "User Guide & Terms":
                     "Shipment SLA, delay & freight cost tracking (AED)",
                     "Ready-to-use Excel inventory tracking",
                     "ML, traffic risk, maritime or macro case studies",
+                    "Live ML Shipment Delay Predictor & Risk Simulator",
                     "A project scope brief or coaching inquiry",
                     "Sample checklists, feedback or demo portal view",
                 ],
@@ -767,6 +816,7 @@ elif section == "User Guide & Terms":
                     "Shipment & Delivery SLA Tracker (Excel BI)",
                     "Inventory Command Center (Excel BI)",
                     "UAE 55-Year Economic Trajectory / Dubai Traffic / UAE NetZero Freight AI",
+                    "Data Products & Risk Simulation",
                     "Offerings & Scope Builder",
                     "Client Portal & Feedback",
                 ],
@@ -1255,7 +1305,7 @@ elif section == "Commercial & Apparel Supply Chain BI":
         ### In-Depth Project Breakdown
 - **Revenue & Returns Scale:** Tracks **$77M in total sales** (+2.1% MoM) and **$6.49M in returns** (+1.5% MoM across **4K returns**), with **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M) leading sub-categories.
 - **Brand & Regional Performance:** Highlights top brands including **Pharaoh Denim** ($20.8M), **Luxor Co.** ($19.2M), and **Nile Wear** ($16.0M), with strongest regional revenue in **North America** ($28.7M, +8.2%) and the **Middle East** ($19.6M, +4.1%).
-- **Fulfillment & Transport Mix:** Delivers **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost share**, across **Road ($45.2M)**, **Sea ($18.6M)**, **Air ($8.9M)**, and **Rail ($4.1M)**.
+- **Fulfillment & Transport Mix:** Delivers **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost ratio**, across **Road ($45.2M)**, **Sea ($18.6M)**, **Air ($8.9M)**, and **Rail ($4.1M)**.
         """
     )
 
@@ -1540,35 +1590,161 @@ elif section == "Foundational BI Suite (Pharmacy & Retail)":
         )
 
 # ==============================================================================
-# 20–22. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
+# 20. DATA PRODUCTS & LIVE ML RISK SIMULATION
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
-        "Interactive Simulation",
-        "Featured Data Products & Simulations",
-        "Interactive analytics sandboxes built to explore fulfillment risk thresholds and exception escalation logic.",
+        "Live ML Inference & Risk Simulation",
+        "Live ML Shipment Delay Risk & SLA Predictor",
+        "Cached Random Forest classifier scoring single shipments or batch CSV uploads in real time without slowing down page loads.",
     )
 
-    risk_slider = st.slider(
-        "Select Late Delivery Risk Threshold Factor",
-        min_value=0.0,
-        max_value=1.0,
-        value=0.25,
-        step=0.05,
-    )
+    sla_ml_model = load_shipment_sla_ml_model()
 
-    if risk_slider > 0.5:
-        st.error(
-            f"⚠️ High Risk Threshold ({risk_slider:.2f}): Rerouting logistics bottlenecks and triggering automated exception alerts."
+    sim_tab1, sim_tab2 = st.tabs(["Single Shipment ML Predictor", "Batch CSV Risk Scoring"])
+
+    with sim_tab1:
+        st.subheader("Configure Shipment Parameters")
+        p_col1, p_col2, p_col3 = st.columns(3)
+        pred_mode = p_col1.selectbox("Transport Mode", ["Road", "Sea", "Air", "Rail"])
+        pred_dist = p_col2.number_input("Route Distance (km)", min_value=50, max_value=15000, value=1450, step=50)
+        pred_buffer = p_col3.slider("Promised Lead-Time Buffer (Days)", min_value=0, max_value=7, value=1, step=1)
+
+        p_col4, p_col5, p_col6 = st.columns(3)
+        pred_congestion = p_col4.slider("Port / Terminal & Customs Congestion (1–10)", min_value=1, max_value=10, value=6, step=1)
+        pred_weather = p_col5.slider("Weather / Route Disruption Risk (1–10)", min_value=1, max_value=10, value=3, step=1)
+        pred_carrier_otd = p_col6.slider("Carrier Historical OTD (%)", min_value=60.0, max_value=99.5, value=88.0, step=0.5)
+
+        input_features = pd.DataFrame(
+            [
+                {
+                    "mode_code": MODE_ENCODING[pred_mode],
+                    "distance_km": pred_dist,
+                    "lead_buffer_days": pred_buffer,
+                    "congestion_score": pred_congestion,
+                    "weather_risk": pred_weather,
+                    "carrier_otd_pct": pred_carrier_otd,
+                }
+            ]
         )
-    else:
-        st.success(
-            f"✅ Optimal Risk Threshold ({risk_slider:.2f}): Fulfillment operations running smoothly within target thresholds."
+
+        breach_prob = float(sla_ml_model.predict_proba(input_features)[0][1])
+        breach_pct = breach_prob * 100.0
+
+        if breach_prob >= 0.60:
+            pred_status = "DELAYED (High Breach Risk)"
+            action_note = "Pre-alert customer & consignee, pre-clear customs docs, or shift urgent cargo to Air/priority lane."
+        elif breach_prob >= 0.35:
+            pred_status = "AT RISK (Watchlist)"
+            action_note = "Monitor terminal dwell time daily and verify carrier departure milestone 24h ahead of ETA."
+        else:
+            pred_status = "ON TIME (Within SLA)"
+            action_note = "Standard tracking cadence; shipment parameters sit comfortably inside the 92.0% OTD SLA target."
+
+        r_m1, r_m2, r_m3 = st.columns(3)
+        r_m1.metric("Predicted SLA Breach Probability", f"{breach_pct:.1f}%")
+        r_m2.metric("Predicted SLA Classification", pred_status.split(" ")[0] if pred_status.startswith("ON") else ("AT RISK" if pred_status.startswith("AT") else "DELAYED"))
+        r_m3.metric("Target SLA Benchmark", "92.0% OTD")
+
+        if breach_prob >= 0.60:
+            st.error(f"⚠️ **{pred_status}** — {action_note}")
+        elif breach_prob >= 0.35:
+            st.warning(f"🟡 **{pred_status}** — {action_note}")
+        else:
+            st.success(f"✅ **{pred_status}** — {action_note}")
+
+        # Feature importance breakdown
+        st.markdown("**Model Feature Importance (Random Forest):**")
+        imp_df = pd.DataFrame(
+            {
+                "Operational Driver": [
+                    "Port / Customs Congestion",
+                    "Promised Lead-Time Buffer",
+                    "Weather / Route Disruption",
+                    "Carrier Historical OTD (%)",
+                    "Route Distance (km)",
+                    "Transport Mode",
+                ],
+                "Relative Weight (%)": np.round(
+                    [
+                        sla_ml_model.feature_importances_[3] * 100,
+                        sla_ml_model.feature_importances_[2] * 100,
+                        sla_ml_model.feature_importances_[4] * 100,
+                        sla_ml_model.feature_importances_[5] * 100,
+                        sla_ml_model.feature_importances_[1] * 100,
+                        sla_ml_model.feature_importances_[0] * 100,
+                    ],
+                    1,
+                ),
+            }
+        ).sort_values("Relative Weight (%)", ascending=False)
+        st.dataframe(imp_df, use_container_width=True, hide_index=True)
+
+    with sim_tab2:
+        st.subheader("Batch Shipment CSV Scoring")
+        st.write("Upload a CSV with columns `transport_mode`, `distance_km`, `lead_buffer_days`, `congestion_score`, `weather_risk`, and `carrier_otd_pct` to score multiple shipments at once.")
+
+        sample_batch_df = pd.DataFrame(
+            {
+                "shipment_id": ["SHP-1001", "SHP-1002", "SHP-1003", "SHP-1004"],
+                "transport_mode": ["Sea", "Road", "Air", "Rail"],
+                "distance_km": [4800, 420, 3200, 1650],
+                "lead_buffer_days": [1, 2, 1, 0],
+                "congestion_score": [8, 3, 2, 7],
+                "weather_risk": [4, 2, 2, 5],
+                "carrier_otd_pct": [81.0, 94.5, 97.0, 79.0],
+            }
         )
+
+        st.download_button(
+            label="Download Sample Batch Input CSV",
+            data=sample_batch_df.to_csv(index=False),
+            file_name="sample_shipments_for_ml_scoring.csv",
+            mime="text/csv",
+        )
+
+        uploaded_batch = st.file_uploader("Upload Shipment CSV", type=["csv"])
+        if uploaded_batch is not None:
+            try:
+                batch_df = pd.read_csv(uploaded_batch)
+                required_cols = [
+                    "transport_mode",
+                    "distance_km",
+                    "lead_buffer_days",
+                    "congestion_score",
+                    "weather_risk",
+                    "carrier_otd_pct",
+                ]
+                missing = [c for c in required_cols if c not in batch_df.columns]
+                if missing:
+                    st.error(f"Missing required columns: {', '.join(missing)}")
+                else:
+                    X_batch = pd.DataFrame(
+                        {
+                            "mode_code": batch_df["transport_mode"].map(MODE_ENCODING).fillna(0),
+                            "distance_km": pd.to_numeric(batch_df["distance_km"], errors="coerce").fillna(500),
+                            "lead_buffer_days": pd.to_numeric(batch_df["lead_buffer_days"], errors="coerce").fillna(1),
+                            "congestion_score": pd.to_numeric(batch_df["congestion_score"], errors="coerce").fillna(5),
+                            "weather_risk": pd.to_numeric(batch_df["weather_risk"], errors="coerce").fillna(3),
+                            "carrier_otd_pct": pd.to_numeric(batch_df["carrier_otd_pct"], errors="coerce").fillna(88.0),
+                        }
+                    )
+                    probs = sla_ml_model.predict_proba(X_batch)[:, 1]
+                    scored_df = batch_df.copy()
+                    scored_df["Breach_Prob_%"] = np.round(probs * 100.0, 1)
+                    scored_df["Predicted_SLA_Status"] = np.where(
+                        probs >= 0.60, "DELAYED", np.where(probs >= 0.35, "AT RISK", "ON TIME")
+                    )
+                    st.dataframe(scored_df, use_container_width=True, hide_index=True)
+            except Exception as exc:
+                st.error(f"Could not process uploaded CSV: {exc}")
 
     st.markdown("---")
-    render_cta_buttons("building a custom risk simulation or KPI tracker")
+    render_cta_buttons("building a custom ML risk predictor or KPI tracker")
 
+# ==============================================================================
+# 21–22. CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
+# ==============================================================================
 elif section == "Client Portal & Feedback":
     render_section_header(
         "Portal & Resources",
