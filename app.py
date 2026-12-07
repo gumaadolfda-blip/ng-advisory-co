@@ -149,6 +149,14 @@ GITHUB_SLA_DASHBOARD6_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard6.png"
 GITHUB_SLA_STARTHERE7_URL = f"{GITHUB_SLA_RAW_BASE}/starthere7.png"
 GITHUB_SLA_SETTING4_URL = f"{GITHUB_SLA_RAW_BASE}/setting4.png"
 
+WH_TEMPLATE_FILENAME = "Warehouse_Dispatch_Productivity_Tracker_Template.xlsx"
+GITHUB_WH_REPO_URL = "https://github.com/gumaadolfda-blip/warehouse-dispatch-productivity-tracker"
+GITHUB_WH_RAW_BASE = "https://raw.githubusercontent.com/gumaadolfda-blip/warehouse-dispatch-productivity-tracker/main"
+GITHUB_WH_FILE_URL = f"{GITHUB_WH_REPO_URL}/blob/main/{quote(WH_TEMPLATE_FILENAME)}"
+GITHUB_WH_DASHBOARD10_URL = f"{GITHUB_WH_RAW_BASE}/DASHBOARD10.png"
+GITHUB_WH_ZONES_URL = f"{GITHUB_WH_RAW_BASE}/ZONES.png"
+GITHUB_WH_DASHBOARD11_URL = f"{GITHUB_WH_RAW_BASE}/DASHBOARD11.png"
+
 GITHUB_TRAFFIC_SUMMARY_URL = (
     "https://raw.githubusercontent.com/gumaadolfda-blip/dubai-traffic-incidents-analysis/main/"
     "Dubai_Traffic_Incident_Executive_Summary.jpeg"
@@ -232,7 +240,7 @@ def render_faq_block():
         )
     with st.expander("Can you tailor templates or dashboards to our existing spreadsheets and workflows?"):
         st.write(
-            "Yes. Ready-to-use templates such as the **Shipment & Delivery SLA Tracker Template** and the 5-tab Supply Chain & Inventory Command Center can be adapted to your shipment logs, SKU structure, carriers, and reporting cadence."
+            "Yes. Ready-to-use templates such as the **Shipment & Delivery SLA Tracker Template**, **Supply Chain & Inventory Command Center**, and **Warehouse & Dispatch Productivity Tracker** can be adapted to your logs, shifts, zones, carriers, and reporting cadence."
         )
     with st.expander("How is client information or sample data handled?"):
         st.write(
@@ -273,6 +281,7 @@ NAV_ITEMS = [
     "Home & Overview",
     "Offerings & Scope Builder",
     "User Guide & Terms",
+    "Warehouse & Dispatch Productivity (Excel BI)",
     "Shipment & Delivery SLA Tracker (Excel BI)",
     "Inventory Command Center (Excel BI)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
@@ -388,7 +397,7 @@ if section == "Home & Overview":
             <div class="offer-card">
                 <div class="offer-title">1. Plug-and-Play KPI Templates</div>
                 <div class="offer-meta">Structured Excel & BI Workbooks</div>
-                <p style="color:#cbd5e1; font-size:0.93rem;">Replace scattered manual sheets with clear trackers—including our Shipment & Delivery SLA Tracker Template and 5-tab Supply Chain & Inventory Command Center.</p>
+                <p style="color:#cbd5e1; font-size:0.93rem;">Replace scattered manual sheets with clear trackers—including our Warehouse & Dispatch Productivity Tracker, Shipment & Delivery SLA Tracker, and 5-tab Supply Chain & Inventory Command Center.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -420,10 +429,36 @@ if section == "Home & Overview":
     render_section_header(
         "Featured Flagship Proof",
         "Highlighted Templates, Macroeconomic & ML Systems",
-        "Direct proof from your Shipment & Delivery SLA Tracker Template, Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+        "Direct proof from Warehouse & Dispatch Productivity Tracker, Shipment & Delivery SLA Tracker, Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
-    # Spotlight 1A: Shipment & Delivery SLA Tracker Template
+    # Spotlight A0: Warehouse & Dispatch Productivity Tracker (Excel BI)
+    st.subheader("A0. Warehouse & Dispatch Productivity Command Center (Excel BI)")
+    wh_m1, wh_m2, wh_m3, wh_m4 = st.columns(4)
+    wh_m1.metric("Total Actual Units", "7,930")
+    wh_m2.metric("Overall Productivity (UPH)", "50.0")
+    wh_m3.metric("Logged Batches / Hrs", "16 / 158.5 Hrs")
+    wh_m4.metric("Total Labor Cost", "4,438 AED")
+
+    col_wh_h1, col_wh_h2 = st.columns(2)
+    with col_wh_h1:
+        render_image_safe(
+            "DASHBOARD10.png",
+            "Warehouse & Dispatch Productivity Command Center — KPIs, Activity Breakdown & Chart",
+            fallback_path=GITHUB_WH_DASHBOARD10_URL,
+        )
+    with col_wh_h2:
+        render_image_safe(
+            "DASHBOARD11.png",
+            "Warehouse & Dispatch Productivity Command Center — Activity Totals & Shift Breakdown",
+            fallback_path=GITHUB_WH_DASHBOARD11_URL,
+        )
+    st.markdown(
+        f"**Workbook:** `{WH_TEMPLATE_FILENAME}` • [GitHub Repository]({GITHUB_WH_REPO_URL}) • [Direct Workbook Link]({GITHUB_WH_FILE_URL})"
+    )
+
+    st.markdown("---")
+    # Spotlight A1: Shipment & Delivery SLA Tracker Template
     st.subheader("A1. Shipment & Delivery SLA Command Center (Excel BI)")
     sla_m1, sla_m2, sla_m3, sla_m4 = st.columns(4)
     sla_m1.metric("Sample Shipments Logged", "16")
@@ -449,7 +484,7 @@ if section == "Home & Overview":
     )
 
     st.markdown("---")
-    # Spotlight 1B: Supply Chain & Inventory Command Center (Excel BI)
+    # Spotlight A2: Supply Chain & Inventory Command Center (Excel BI)
     st.subheader("A2. Supply Chain & Inventory Command Center (Excel BI)")
     inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
     inv_m1.metric("Sample Inventory Value", "$12,010.00")
@@ -470,7 +505,7 @@ if section == "Home & Overview":
         )
 
     st.markdown("---")
-    # Spotlight 2: UAE 55-Year Economic Trajectory
+    # Spotlight B: UAE 55-Year Economic Trajectory
     st.subheader("B. Eid Al Etihad 55: UAE Economic Trajectory (1971–2026)")
     e1, e2, e3, e4 = st.columns(4)
     e1.metric("1971 → 2026 GDP", "USD 1.2B → USD 575.0B+")
@@ -494,7 +529,7 @@ if section == "Home & Overview":
     st.markdown(f"[Open UAE 55-Year Economic Trajectory on GitHub]({GITHUB_UAE55_REPO_URL})")
 
     st.markdown("---")
-    # Spotlight 3: ML & Corridor Intelligence
+    # Spotlight C: ML & Corridor Intelligence
     st.subheader("C. Flagship ML & Corridor Intelligence Comparison")
     flagship_df = pd.DataFrame(
         {
@@ -663,7 +698,7 @@ elif section == "Offerings & Scope Builder":
                 "1-on-1 Applied Analytics Coaching Sprint",
             ],
             "Ideal For": [
-                "Small/mid-size ops teams needing fast SLA, shipment, stock & reorder tracking",
+                "Small/mid-size ops teams needing fast warehouse, SLA, shipment, stock & reorder tracking",
                 "Teams losing hours to manual spreadsheets, stockouts, or slow reporting",
                 "Logistics, mobility, or sustainability teams needing risk/delay forecasting",
                 "Analysts, ops staff & learners building real-world portfolios & SQL/Python/BI skills",
@@ -682,7 +717,7 @@ elif section == "Offerings & Scope Builder":
     st.subheader("Interactive Scope Brief Generator")
     b1, b2, b3 = st.columns(3)
     client_name = b1.text_input("Your Name", placeholder="e.g., Tariq / Operations Lead")
-    company_or_goal = b2.text_input("Company or Personal Goal", placeholder="e.g., Shipment SLA / Warehouse Control")
+    company_or_goal = b2.text_input("Company or Personal Goal", placeholder="e.g., Warehouse UPH / Shipment SLA")
     track_choice = b3.selectbox(
         "Select Engagement Track",
         offers_df["Engagement Track"].tolist(),
@@ -700,7 +735,7 @@ elif section == "Offerings & Scope Builder":
 
     problem_notes = st.text_area(
         "What operational problem, dataset, or skill milestone are you focusing on?",
-        placeholder="Example: We track shipments and delivery ETAs in manual sheets and want clear SLA status tracking, delay root causes, and AED freight spend visibility...",
+        placeholder="Example: We track shift picking/packing/dispatch and delivery ETAs in manual sheets and want clear UPH, SLA status, and AED labor/freight cost visibility...",
     )
 
     brief_text = (
@@ -744,7 +779,7 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
-2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Shipment & Delivery SLA Tracker (Excel BI)** and **Inventory Command Center (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
+2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Warehouse & Dispatch Productivity (Excel BI)**, **Shipment & Delivery SLA Tracker (Excel BI)**, and **Inventory Command Center (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
 3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
 4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
             """
@@ -756,19 +791,19 @@ elif section == "User Guide & Terms":
             {
                 "If You Are Looking For...": [
                     "A fast overview & proof of work",
+                    "Warehouse UPH, shift output, zones & labor cost (AED)",
                     "Shipment SLA, delay & freight cost tracking (AED)",
                     "Ready-to-use Excel inventory tracking",
                     "ML, traffic risk, maritime or macro case studies",
                     "A project scope brief or coaching inquiry",
-                    "Sample checklists, feedback or demo portal view",
                 ],
                 "Go To Section": [
                     "Home & Overview",
+                    "Warehouse & Dispatch Productivity (Excel BI)",
                     "Shipment & Delivery SLA Tracker (Excel BI)",
                     "Inventory Command Center (Excel BI)",
                     "UAE 55-Year Economic Trajectory / Dubai Traffic / UAE NetZero Freight AI",
                     "Offerings & Scope Builder",
-                    "Client Portal & Feedback",
                 ],
             }
         )
@@ -790,6 +825,100 @@ elif section == "User Guide & Terms":
 
     st.markdown("---")
     render_cta_buttons("reviewing terms or starting a scoped engagement")
+
+# ==============================================================================
+# 3A. WAREHOUSE & DISPATCH PRODUCTIVITY (EXCEL BI)
+# ==============================================================================
+elif section == "Warehouse & Dispatch Productivity (Excel BI)":
+    render_section_header(
+        "Excel BI & Floor Execution",
+        "Warehouse & Dispatch Productivity Command Center",
+        f"5-tab Excel workbook (`{WH_TEMPLATE_FILENAME}`) built for up to 500 shift/batch entries across Dashboard, Start_Here, Task_&_Shift_Log, Zones_&_Teams, and Settings_&_Targets.",
+    )
+
+    st.markdown(f"[Open Repository on GitHub]({GITHUB_WH_REPO_URL}) • [View `{WH_TEMPLATE_FILENAME}` on GitHub]({GITHUB_WH_FILE_URL})")
+
+    w_k1, w_k2, w_k3, w_k4 = st.columns(4)
+    w_k1.metric("Total Actual Units", "7,930 (16 Batches)")
+    w_k2.metric("Overall Productivity (UPH)", "50.0 (158.5 Hrs)")
+    w_k3.metric("Error Rate Across Shifts", "1.1% (Morning 0.8% / Evening 1.6%)")
+    w_k4.metric("Total Labor Cost", "4,438 AED")
+
+    st.markdown("---")
+    st.subheader("Executive Dashboard Views & Visual Chart")
+    col_wh_v1, col_wh_v2 = st.columns(2)
+    with col_wh_v1:
+        render_image_safe(
+            "DASHBOARD10.png",
+            "Dashboard Top View — KPI Cards, Activity Breakdown & Throughput Chart",
+            fallback_path=GITHUB_WH_DASHBOARD10_URL,
+        )
+    with col_wh_v2:
+        render_image_safe(
+            "DASHBOARD11.png",
+            "Dashboard Full Breakdown — Activity Totals & Shift Performance Table",
+            fallback_path=GITHUB_WH_DASHBOARD11_URL,
+        )
+
+    st.markdown("---")
+    st.subheader("Activity & Shift Performance Summary (Sample Log)")
+    act_wh_df = pd.DataFrame(
+        {
+            "Activity Type": [
+                "Receiving",
+                "Put-Away",
+                "Order Picking",
+                "Packing",
+                "Dispatch Loading",
+                "Cycle Count",
+                "Total / Overall",
+            ],
+            "Batches": [2, 1, 4, 4, 4, 1, 16],
+            "Actual Units": [900, 510, 2150, 2350, 1695, 325, 7930],
+            "Actual Hrs": [19.7, 9.8, 40.8, 39.8, 40.6, 7.8, 158.5],
+            "Actual UPH": [45.7, 52.0, 52.7, 59.0, 41.7, 41.7, 50.0],
+            "Labor Cost (AED)": ["552", "274", "1,142", "1,114", "1,137", "218", "4,438"],
+        }
+    )
+    shift_wh_df = pd.DataFrame(
+        {
+            "Shift": ["Morning Shift", "Evening Shift", "Night Shift"],
+            "Batches": [7, 7, 2],
+            "Actual Units": [3560, 3735, 635],
+            "Error Rate": ["0.8%", "1.6%", "0.9%"],
+            "Labor Cost (AED)": ["1,968", "1,985", "484"],
+        }
+    )
+
+    w_t1, w_t2 = st.columns(2)
+    with w_t1:
+        st.markdown("**Performance by Activity Type**")
+        st.dataframe(act_wh_df, use_container_width=True, hide_index=True)
+    with w_t2:
+        st.markdown("**Performance by Shift**")
+        st.dataframe(shift_wh_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Zones, Docks & Team Lead Rollup View")
+    col_zn_v1, col_zn_v2 = st.columns([1.35, 1])
+    with col_zn_v1:
+        render_image_safe(
+            "ZONES.png",
+            "Zones_&_Teams Tab — Zone/Dock Assignments, Team Leads & Rollups",
+            fallback_path=GITHUB_WH_ZONES_URL,
+        )
+    with col_zn_v2:
+        st.markdown(
+            """
+            ### Workbook Structure & Guardrails
+- **5 Integrated Tabs:** `Dashboard`, `Start_Here`, `Task_&_Shift_Log` (pre-wired across `Rows 6–505`), `Zones_&_Teams`, and `Settings_&_Targets`.
+- **Activity Coverage:** Tracks `Receiving`, `Put-Away`, `Order Picking`, `Packing`, `Dispatch Loading`, and `Cycle Count` across `Morning Shift`, `Evening Shift`, and `Night Shift`.
+- **Safe Editing Rules:** Light-blue cells capture manual entries and settings; formula columns calculate `Actual UPH`, `Labor Cost (AED)`, and status badges automatically.
+            """
+        )
+
+    st.markdown("---")
+    render_cta_buttons("customizing or licensing the Warehouse & Dispatch Productivity Tracker")
 
 # ==============================================================================
 # 3B. SHIPMENT & DELIVERY SLA TRACKER (EXCEL BI)
@@ -1634,10 +1763,11 @@ elif section == "Client Portal & Feedback":
 
     with tab_portal2:
         st.subheader("Sample Analytics Checklists, Templates & Notes")
-        st.write("Download starter checklists and study notes prepared for analytics workflows and coaching sessions, or open the Excel SLA tracker template on GitHub.")
+        st.write("Download starter checklists and study notes prepared for analytics workflows and coaching sessions, or open the Excel tracker templates on GitHub.")
 
         st.markdown(
-            f"- **Excel Workbook Template:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL}) ([Repository]({GITHUB_SLA_REPO_URL}))"
+            f"- **Warehouse Productivity Workbook:** `{WH_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_WH_FILE_URL}) ([Repository]({GITHUB_WH_REPO_URL}))\n"
+            f"- **Shipment SLA Workbook:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL}) ([Repository]({GITHUB_SLA_REPO_URL}))"
         )
 
         sample_csv = "Metric,Target,Status\nInventory Accuracy,>85%,Optimal\nSOP Compliance,92%,Compliant\nLate Delivery Risk,<5%,Controlled"
