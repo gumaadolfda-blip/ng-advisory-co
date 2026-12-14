@@ -1264,4 +1264,924 @@ elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
             "Start Year": [1971, 1980, 1990, 2008, 2020],
             "End Year": [1980, 1990, 2008, 2020, 2026],
             "Start GDP (USD B)": [1.2, 43.6, 50.0, 315.5, 349.5],
-            "End GDP (USD B)":
+            "End GDP (USD B)": [43.6, 50.0, 315.5, 349.5, 575.0],
+            "Interval CAGR (%)": [49.06, 1.38, 10.78, 0.85, 8.65],
+            "Key Milestone": [
+                "1971: 7 Emirates Unified (~USD 1.2B)",
+                "1990: Regional & Trade Consolidation",
+                "2000s: Infrastructure & Global Hub Scaling",
+                "2017: World's First Minister of AI | 2021: Hope Mars Probe",
+                "2026 (Year 55): ~USD 575B+ AI-Driven Economy",
+            ],
+        }
+    )
+
+    st.subheader("Interactive Phase & Horizon Slicers")
+    s_col1, s_col2 = st.columns(2)
+    selected_phases = s_col1.multiselect(
+        "Filter Economic Phases",
+        options=gdp_df["Phase"].tolist(),
+        default=gdp_df["Phase"].tolist(),
+    )
+    year_range = s_col2.slider(
+        "Select Year Window",
+        min_value=1971,
+        max_value=2026,
+        value=(1971, 2026),
+        step=1,
+    )
+
+    filtered_gdp_df = gdp_df[
+        gdp_df["Phase"].isin(selected_phases)
+        & (gdp_df["End Year"] >= year_range[0])
+        & (gdp_df["Start Year"] <= year_range[1])
+    ]
+
+    if not filtered_gdp_df.empty:
+        win_start_gdp = float(filtered_gdp_df["Start GDP (USD B)"].iloc[0])
+        win_end_gdp = float(filtered_gdp_df["End GDP (USD B)"].iloc[-1])
+        win_start_yr = int(filtered_gdp_df["Start Year"].iloc[0])
+        win_end_yr = int(filtered_gdp_df["End Year"].iloc[-1])
+        span_years = max(1, win_end_yr - win_start_yr)
+        win_multiple = win_end_gdp / win_start_gdp
+        win_cagr = ((win_end_gdp / win_start_gdp) ** (1.0 / span_years) - 1.0) * 100.0
+    else:
+        win_start_gdp, win_end_gdp = 1.2, 575.0
+        win_multiple, win_cagr = 479.17, 11.88
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(
+        f'<div class="metric-card"><div class="metric-label">Selected Nominal GDP</div><div class="metric-value">USD {win_end_gdp:,.1f}B</div></div>',
+        unsafe_allow_html=True,
+    )
+    k2.markdown(
+        f'<div class="metric-card"><div class="metric-label">Selected Expansion Multiple</div><div class="metric-value">{win_multiple:,.1f}x</div></div>',
+        unsafe_allow_html=True,
+    )
+    k3.markdown(
+        f'<div class="metric-card"><div class="metric-label">Selected Annualized CAGR</div><div class="metric-value">{win_cagr:.2f}%</div></div>',
+        unsafe_allow_html=True,
+    )
+    k4.markdown(
+        '<div class="metric-card"><div class="metric-label">55-Yr Full Benchmark (1971–2026)</div><div class="metric-value">479.2x | 11.88%</div></div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("---")
+    st.subheader("Filtered Macroeconomic Phase Table")
+    st.dataframe(filtered_gdp_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Project Visual Assets (300-DPI Chart & Executive Summary)")
+    v_col1, v_col2 = st.columns(2)
+    with v_col1:
+        render_image_safe(
+            "55_UAE_Data_Story.png",
+            "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)",
+            fallback_path=GITHUB_UAE55_CHART_URL,
+        )
+    with v_col2:
+        render_image_safe(
+            "UAE_55_Executive_Summary.png",
+            "UAE 55-Year Economic Trajectory — Executive Summary",
+            fallback_path=GITHUB_UAE55_SUMMARY_URL,
+        )
+
+    st.markdown(
+        f"* **Sources:** World Bank & UAE Federal Competitiveness and Statistics Centre (FCSC) | **Notebook:** `uae_55_economic_trajectory.ipynb` | [GitHub Repository]({GITHUB_UAE55_REPO_URL})"
+    )
+
+# ==============================================================================
+# 6. DUBAI TRAFFIC & CORRIDOR RISK AI
+# ==============================================================================
+elif section == "Dubai Traffic & Corridor Risk AI":
+    render_section_header(
+        "Mobility & Geospatial ML",
+        "Dubai Traffic Safety: Geospatial Hotspot & Severity Risk Intelligence",
+        "Interactive Corridor Explorer & Threshold Simulator across 23,472 Cleaned Dubai Traffic Incidents | Smart Mobility & Emergency Dispatch Triage.",
+    )
+
+    tc1, tc2, tc3, tc4 = st.columns(4)
+    tc1.markdown('<div class="metric-card"><div class="metric-label">Incidents Analyzed</div><div class="metric-value">23,472</div></div>', unsafe_allow_html=True)
+    tc2.markdown('<div class="metric-card"><div class="metric-label">Cluster 2 Severe Rate</div><div class="metric-value">18.84%</div></div>', unsafe_allow_html=True)
+    tc3.markdown('<div class="metric-card"><div class="metric-label">RF v2 ROC-AUC</div><div class="metric-value">0.6881</div></div>', unsafe_allow_html=True)
+    tc4.markdown('<div class="metric-card"><div class="metric-label">Alert Reduction (0.55)</div><div class="metric-value">-52%</div></div>', unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.subheader("Interactive Corridor & Temporal Risk Filter")
+
+    traffic_zones_df = pd.DataFrame(
+        {
+            "Spatial Zone": [
+                "Cluster 0 — Northern & Central Urban Core",
+                "Cluster 1 — Southern & Western Metro Corridor",
+                "Cluster 2 — Eastern Outlying / Hatta Highway Corridor",
+            ],
+            "Centroid Coordinates": [
+                "~25.22°N, 55.35°E",
+                "~25.06°N, 55.18°E",
+                "~24.83°N, 55.92°E",
+            ],
+            "Corridor Profile": [
+                "Deira, Bur Dubai, Downtown & adjacent interchanges",
+                "Southwest arterial routes toward Dubai Marina & Jebel Ali",
+                "High-speed inter-emirate corridor toward Hatta & southern Al Ain",
+            ],
+            "Severe Rate (%)": [5.97, 5.12, 18.84],
+            "Relative vs. 5.74% Baseline": [
+                "~1.04x (Baseline)",
+                "~0.89x (Below Baseline)",
+                "~3.28x (>3x Citywide)",
+            ],
+        }
+    )
+
+    f_col1, f_col2 = st.columns(2)
+    selected_zone = f_col1.selectbox(
+        "Filter by K-Means Spatial Zone (k = 3)",
+        ["All Zones"] + traffic_zones_df["Spatial Zone"].tolist(),
+    )
+    selected_window = f_col2.selectbox(
+        "Filter by Temporal Operational Window",
+        [
+            "All Hours (2019 UAE Dataset)",
+            "Evening Rush Peak (18:00)",
+            "Peak Weekly Day (Thursday)",
+            "Overnight Low Volume (02:00–05:00)",
+        ],
+    )
+
+    if selected_zone == "All Zones":
+        filtered_zones_df = traffic_zones_df
+    else:
+        filtered_zones_df = traffic_zones_df[traffic_zones_df["Spatial Zone"] == selected_zone]
+
+    st.dataframe(filtered_zones_df, use_container_width=True, hide_index=True)
+
+    window_notes = {
+        "All Hours (2019 UAE Dataset)": "Full dataset spans **23,472** cleaned records with a **5.74%** citywide severe incident baseline.",
+        "Evening Rush Peak (18:00)": "Incident volume rises through afternoon traffic and peaks at **18:00** during evening commute congestion.",
+        "Peak Weekly Day (Thursday)": "**Thursday** logs the highest weekly incident count ahead of the weekend, while **Friday** sees the lowest.",
+        "Overnight Low Volume (02:00–05:00)": "Overnight hours (**02:00–05:00**) record the lowest overall incident frequency across the network.",
+    }
+    st.info(window_notes[selected_window])
+
+    st.markdown("---")
+    st.subheader("Interactive Dispatch Alert Threshold Simulator (RF v2)")
+    sim_threshold = st.slider(
+        "Probability Decision Threshold (Tuned Operating Point = 0.55)",
+        min_value=0.50,
+        max_value=0.65,
+        value=0.55,
+        step=0.01,
+    )
+
+    if abs(sim_threshold - 0.55) < 1e-6:
+        est_alerts = 1172
+        est_recall = "43.87%"
+        est_f1 = "0.1638"
+    else:
+        est_alerts = max(420, int(round(2443 - ((sim_threshold - 0.50) / 0.05) * (2443 - 1172))))
+        est_recall = "~43.87% (Calibrated at 0.55)" if sim_threshold < 0.55 else "Lower recall (stricter filter)"
+        est_f1 = "0.1638 (Peak tuned F1 at 0.55)" if sim_threshold > 0.50 else "0.1323 (Baseline)"
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Flagged Severe Alerts (Test Split)", f"{est_alerts:,}")
+    m2.metric("Severe Recall Benchmark", est_recall)
+    m3.metric("Severe F1 Benchmark", est_f1)
+
+    st.markdown("---")
+    st.subheader("Executive Summary Visual (GitHub Asset)")
+    render_image_safe(
+        GITHUB_TRAFFIC_SUMMARY_URL,
+        "Dubai Traffic Safety Executive Summary — Hotspot Clusters & Hourly Demand",
+    )
+
+    st.markdown("---")
+    st.markdown("### Key Findings & Source Repository")
+    st.markdown("* **Model & Threshold Optimization:** Domain feature engineering lifted **Random Forest (`RF v2`) ROC-AUC from `0.5861` to `0.6881`**. Tuning the threshold from `0.50` to **`0.55`** improved severe-class **F1 to `0.1638`** and cut flagged alerts from **2,443 to 1,172** (`-52%`) while maintaining **43.87%** severe recall.")
+    st.markdown(f"* **Full Code, Notebook & Reproducibility Guide:** [View on GitHub (`gumaadolfda-blip/dubai-traffic-incidents-analysis`)]({GITHUB_TRAFFIC_REPO_URL})")
+
+# ==============================================================================
+# 7. UAE NETZERO FREIGHT AI (MARITIME)
+# ==============================================================================
+elif section == "UAE NetZero Freight AI (Maritime)":
+    render_section_header(
+        "Maritime & Carbon AI",
+        "UAE NetZero Freight: Maritime Decarbonization & Supply Chain AI",
+        "Multi-Source Machine Learning & Generative AI Engine across 15 UAE Ports (43,020 Port-Day Records) | Aligned with UAE Net Zero 2050 & Federal Decree-Law No. 11/2023.",
+    )
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.markdown('<div class="metric-card"><div class="metric-label">Projected Annual Fuel ROI</div><div class="metric-value">AED 6.49M</div></div>', unsafe_allow_html=True)
+    c2.markdown('<div class="metric-card"><div class="metric-label">Annual CO₂ Abated</div><div class="metric-value">9,287 Tons</div></div>', unsafe_allow_html=True)
+    c3.markdown('<div class="metric-card"><div class="metric-label">Surge Alert Accuracy</div><div class="metric-value">81.1%</div></div>', unsafe_allow_html=True)
+    c4.markdown('<div class="metric-card"><div class="metric-label">National Forecast MAE</div><div class="metric-value">24,522 Tons</div></div>', unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.subheader("Executive Summary Visual (GitHub Asset)")
+    render_image_safe(
+        GITHUB_NETZERO_SUMMARY_URL,
+        "UAE NetZero Freight Executive Summary — Port Congestion & Scope 3 Carbon Intelligence",
+    )
+
+    st.markdown("---")
+    st.subheader("Interactive UAE Port Decarbonization Simulator")
+    sim_col1, sim_col2 = st.columns(2)
+    jit_reduction_pct = sim_col1.slider("AI Just-in-Time Anchorage Idling Reduction (%)", 5, 35, 15, 1)
+    fuel_price_aed = sim_col2.number_input("Marine VLSFO Fuel Price (AED / Metric Ton)", 1500, 3500, 2200, 50)
+
+    sim_co2_annual = (1190.67 * (jit_reduction_pct / 100.0)) * 52
+    sim_fuel_annual = sim_co2_annual / 3.15
+    sim_aed_annual = sim_fuel_annual * fuel_price_aed
+
+    res1, res2, res3 = st.columns(3)
+    res1.metric("Simulated Annual CO₂ Reduced", f"{sim_co2_annual:,.0f} Metric Tons")
+    res2.metric("Simulated Marine Fuel Saved", f"{sim_fuel_annual:,.0f} Metric Tons")
+    res3.metric("Simulated Annual Savings (AED)", f"AED {sim_aed_annual:,.0f}")
+
+    st.markdown("---")
+    st.subheader("Top UAE Maritime Carbon & Throughput Hotspots (7-Day Horizon)")
+    port_df = pd.DataFrame(
+        {
+            "UAE Port": ["Port of Fujairah", "Jebel Ali (Dubai)", "Khalifa Port (Abu Dhabi)", "Khor Fakkan", "Sharjah"],
+            "Primary Traffic Profile": ["Energy Tankers & Bunkering", "Container Mega-Hub", "Industrial & Container", "Transshipment Container", "General Cargo & Regional"],
+            "Predicted Daily Tonnage": ["216,053 tons/day", "59,012 tons/day", "28,450 tons/day", "24,180 tons/day", "15,920 tons/day"],
+            "7-Day CO₂ Saved (15% JIT)": ["55.9 tons", "43.7 tons", "14.2 tons", "13.9 tons", "9.4 tons"],
+        }
+    )
+    st.dataframe(port_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.markdown("### Executive Architecture & Source Repository")
+    st.markdown("* **Data Integration:** Merged **IMF PortWatch** daily vessel calls, **Bayanat.ae** monthly UAE trade figures, and **DataCo** delay risk benchmarks across **43,020 records**.")
+    st.markdown("* **Machine Learning & Explainability:** Chronological `RandomForestRegressor` paired with an `81.1%` accurate Congestion Surge Classifier.")
+    st.markdown(f"* **Full Code & Jupyter Notebook:** [View on GitHub (`gumaadolfda-blip/uae-netzero-freight-ai`)]({GITHUB_NETZERO_REPO_URL})")
+
+# ==============================================================================
+# 8–11. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
+# ==============================================================================
+elif section == "Commercial & Apparel Supply Chain BI":
+    render_section_header(
+        "Commercial BI",
+        "Commercial & Apparel Supply Chain Performance (Jan–Jun 2024)",
+        "Revenue, return rates, brand contribution, fulfillment KPIs, and multi-modal freight spend.",
+    )
+    render_image_safe(
+        "NG pro1.jpeg",
+        "Logistics & Supply Chain Performance Dashboard — Commercial & Fulfillment View",
+    )
+    st.markdown(
+        """
+        ### In-Depth Project Breakdown
+- **Revenue & Returns Scale:** Tracks **$77M in total sales** (+2.1% MoM) and **$6.49M in returns** (+1.5% MoM across **4K returns**), with **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M) leading sub-categories.
+- **Brand & Regional Performance:** Highlights top brands including **Pharaoh Denim** ($20.8M), **Luxor Co.** ($19.2M), and **Nile Wear** ($16.0M), with strongest regional revenue in **North America** ($28.7M, +8.2%) and the **Middle East** ($19.6M, +4.1%).
+- **Fulfillment & Transport Mix:** Delivers **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost share**, across **Road ($45.2M)**, **Sea ($18.6M)**, **Air ($8.9M)**, and **Rail ($4.1M)**.
+        """
+    )
+
+elif section == "Global Freight & Carbon Operations":
+    render_section_header(
+        "Global Freight & Carbon",
+        "Global Freight Volume, Route SLA & CO₂ Emissions Dashboard",
+        "Shipment volumes, end-to-end supply chain reliability, trade corridors, and carbon tracking.",
+    )
+    render_image_safe(
+        "NG PRO2.jpeg",
+        "Logistics & Supply Chain Dashboard — Shipments, Routes & Emissions View",
+    )
+    st.markdown(
+        """
+        ### In-Depth Project Breakdown
+- **Core Metrics:** Covers **18.4K shipments** (+12.5%), **$5.2M logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%).
+- **Supply Chain Flow & Status:** Connects **Suppliers** (98% on-time supply), **Warehouses** (96% in-stock rate), **Transportation** (92% on-time transit), and **Customers** (94% on-time delivery), with **72.3% delivered**, **18.1% in transit**, **5.4% pending**, **2.9% delayed**, and **1.3% cancelled**.
+- **Regions, Inventory & Corridors:** Shows shipment volume across **Asia (6.1K)**, **North America (4.8K)**, and **Europe (3.9K)**, inventory levels led by **Apparel (8.2M)** and **Electronics (6.5M)**, major trade lanes such as **Shanghai → Los Angeles** and **Mumbai → Dubai**, and transport cost shares led by **Road (40%)** and **Sea (28%)**.
+        """
+    )
+
+elif section == "UAE Logistics & Operations Capabilities":
+    render_section_header(
+        "UAE Operations Analytics",
+        "UAE Logistics & Operations Capabilities Overview",
+        "Transaction volume, delivery lead times, inventory accuracy, and analytical tooling impact across UAE hubs.",
+    )
+    render_image_safe(
+        "NG PRO3.jpeg",
+        "Guma Adolf — UAE Logistics & Operations Capabilities Dashboard (UAE)",
+    )
+    st.markdown(
+        """
+        ### In-Depth Project Breakdown
+- **Operational KPIs:** Captures **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy**, with filters for **Sector**, **Emirate**, and **KPI Type**.
+- **Trends & Emirate Comparison:** Tracks 12-month operational transaction growth alongside process accuracy and compares delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
+- **Portfolio Impact & Automation:** Details outcomes across **Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI), alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and workflow bottleneck diagnostics.
+        """
+    )
+
+elif section == "Warehouse & Lead-Time Optimization":
+    render_section_header(
+        "Cycle Time & Accuracy",
+        "12-Month Stock Accuracy & Delivery Turnaround Optimization",
+        "Tracking how stock accuracy improvements align with faster delivery turnaround cycles over 12 months.",
+    )
+    render_image_safe(
+        "NG PRO4.jpeg",
+        "Logistics Supply Chain Optimization Trend — 12-Month Performance Trajectory",
+    )
+    st.markdown(
+        """
+        ### In-Depth Project Breakdown
+- **Accuracy vs. Turnaround Curve:** Tracks **stock accuracy rising from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time compresses from 5 days to 1.9 days (optimized)**.
+- **Operational Takeaways:** Demonstrates how continuous stock accuracy gains and streamlined dispatch/turnaround cycles reinforce one another across a full 12-month cycle.
+- **Key Outcomes:** Highlights **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
+        """
+    )
+
+# ==============================================================================
+# 12–19. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
+# ==============================================================================
+elif section == "Superstore Supply Chain & Profitability":
+    render_section_header(
+        "Commercial BI",
+        "Superstore Supply Chain & Profitability Optimization",
+        "Enterprise Power BI Commercial & Profit Margin Analysis across product categories, customer segments, regions, and shipping modes.",
+    )
+
+    col_sup1, col_sup2 = st.columns(2)
+    with col_sup1:
+        render_image_safe(
+            "Screenshot 2026-07-01 095504.png",
+            "Superstore Executive View | Sales Revenue & Segment Margins",
+        )
+    with col_sup2:
+        render_image_safe(
+            "Screenshot 2026-07-01 095527.png",
+            "Average Days to Ship by Ship Mode",
+        )
+
+    st.markdown("---")
+    st.subheader("Product Performance Breakdown")
+    render_image_safe(
+        "Screenshot 2026-02-27 071707.png",
+        "Sum of Price, Total Revenue, and Units by Product Category",
+    )
+
+elif section == "Global Logistics & Risk Intelligence":
+    render_section_header(
+        "Fulfillment Risk Analytics",
+        "Global Logistics & Supply Chain Analysis Dashboard (2026)",
+        "Multi-region tracking suite modeling AED 36M+ in sales volume, late delivery risk thresholds, shipping mode distributions, and global order mapping.",
+    )
+
+    col_log1, col_log2 = st.columns(2)
+    with col_log1:
+        render_image_safe(
+            "Screenshot 2026-03-12 221148.png",
+            "Global Supply Chain Dashboard with Risk Slider & Mapping",
+        )
+    with col_log2:
+        render_image_safe(
+            "Screenshot 2026-02-28 091817.png",
+            "Shipment Performance Dashboard | Geospatial Risk & Route Analysis",
+        )
+
+    st.markdown("---")
+    st.subheader("Foundational Logistics Views & Route Mapping")
+    col_lsub1, col_lsub2 = st.columns(2)
+    with col_lsub1:
+        render_image_safe(
+            "logistics .png",
+            "Logistics Performance Overview (Feb 2026)",
+        )
+    with col_lsub2:
+        render_image_safe(
+            "Screenshot 2026-02-28 093719.png",
+            "Detailed Freight Cost & Status Breakdown",
+        )
+
+elif section == "Global CO2 Emissions Analytics":
+    render_section_header(
+        "Environmental BI",
+        "Global CO2 Emissions & Per Capita Intelligence Dashboard",
+        "Cross-country evaluation of historical total CO2 emissions alongside per capita emission rates, featuring dynamic country code filters.",
+    )
+    render_image_safe(
+        "Screenshot 2026-06-05 210806.png",
+        "CO2 Emissions Executive Overview | Top Historical Countries & Per Capita Rankings",
+    )
+
+elif section == "UAE Energy & Carbon Monoxide Engineering":
+    render_section_header(
+        "Energy & Air Quality Engineering",
+        "Energy Commodities & Carbon Monoxide Analytics",
+        "Python Data Engineering & Power BI Executive Dashboard Suite examining energy commodities and historical Carbon Monoxide (CO) concentration trends.",
+    )
+    st.subheader("1. Power BI Executive Dashboards")
+    col_e1, col_e2 = st.columns(2)
+    with col_e1:
+        render_image_safe(
+            "Screenshot proje1.png",
+            "Energy Commodities Dashboard - Executive Overview",
+        )
+    with col_e2:
+        render_image_safe(
+            "Screenshot proje2.png",
+            "Energy Sector Commodity Deep Dive & Geographic Mapping",
+        )
+
+    st.markdown("---")
+    st.subheader("2. Python Jupyter Notebook Analysis (CO Concentrations)")
+    col_c1, col_c2 = st.columns(2)
+    with col_c1:
+        render_image_safe(
+            "chart.png",
+            "Average CO Concentration Trend (2006–2016)",
+        )
+        render_image_safe(
+            "plot.png",
+            "Annual Average Carbon Monoxide Trends",
+        )
+    with col_c2:
+        render_image_safe(
+            "final.png",
+            "Average CO Concentration by Location Type",
+        )
+        render_image_safe(
+            "plot2.png",
+            "Statistical Summary Table: CO by Location Type",
+        )
+
+elif section == "Remote Case Study: ROA":
+    render_section_header(
+        "Statistical Case Study",
+        "Case Study: Repair Our Air (ROA)",
+        "Analytical & statistical evaluation using EPA Air Quality Index (AQI) data to examine regional air quality differences and distributions.",
+    )
+
+    st.subheader("Exploratory Data Analysis: State-Level AQI Distribution")
+    render_image_safe(
+        "California .png",
+        "Seaborn Boxplot Analysis | State-Level AQI Distribution & Outlier Detection",
+    )
+    st.write(
+        "Executed statistical evaluations using Python and SciPy (`scipy.stats.ttest_ind`) with Welch's t-test adjustments (`equal_var = False`) to account for unequal variances across regional populations (alpha = 0.05)."
+    )
+
+elif section == "Tableau Public & Wildlife Analytics":
+    render_section_header(
+        "Tableau Public & Spatial Analytics",
+        "Tableau Public Portfolio & Wildlife Incident Analytics",
+        "Cloud-published interactive vizzes (`GUMA_ADOLF_TABLEAU_PROJECT`, `CO2 VIZ`) alongside multi-year US bird strikes and wildlife incident density mapping.",
+    )
+
+    render_image_safe(
+        "WhatsApp Image 2026-09-12 at 8.55.09 AM.jpeg",
+        "Tableau Public Creator Profile | Published Vizzes Showcase",
+    )
+
+    st.markdown("---")
+    st.subheader("US Wildlife & Bird Strikes Analytics Suite")
+    col_wld1, col_wld2 = st.columns(2)
+    with col_wld1:
+        render_image_safe(
+            "WhatsApp Image 2026-09-07 at 10.58.27 AM.jpeg",
+            "Wildlife Strike Frequency Bins (Tableau)",
+        )
+        render_image_safe(
+            "WhatsApp Image 2026-09-07.jpeg",
+            "Sum of Number of Strikes Trend Line (2016–2018)",
+        )
+    with col_wld2:
+        render_image_safe(
+            "WhatsApp Image 2026-09-07 at 10.58.29AM.jpeg",
+            "US Spatial Density Incident Mapping",
+        )
+        render_image_safe(
+            "09-10 at 10.36.28 AM.jpeg",
+            "Seoul Bike Rentals Time-Series Analysis",
+        )
+
+elif section == "Weather & Lightning Risk Analysis":
+    render_section_header(
+        "Time-Series & Volatility",
+        "Environmental Risk: Weather & Lightning Strike Analytics",
+        "Exploratory time-series & statistical distribution analysis examining weekday distributions and seasonal percentage concentrations of lightning strikes.",
+    )
+
+    col_ltg1, col_ltg2 = st.columns(2)
+    with col_ltg1:
+        render_image_safe(
+            "Screenshot 2026-08-23 081053[1].png",
+            "Lightning Distribution per Weekday (2018)",
+        )
+    with col_ltg2:
+        render_image_safe(
+            "Screenshot 2026-08-23 081139[2].png",
+            "Monthly Percentage Concentration of Lightning Strikes (2016–2018)",
+        )
+
+elif section == "Foundational BI Suite (Pharmacy & Retail)":
+    render_section_header(
+        "Foundational BI Suite",
+        "Foundational Business Intelligence Suite",
+        "Commercial, pharmacy, retail, and logistics reporting built during early BI exploration and project development.",
+    )
+
+    tab_f1, tab_f2, tab_f3 = st.tabs(
+        ["Pharmacy Sales BI", "Retail Sales BI", "Logistics Milestones"]
+    )
+
+    with tab_f1:
+        st.subheader("Pharmacy Sales Analysis")
+        render_image_safe(
+            "feb.png",
+            "Geographic Mapping & Product Profitability",
+        )
+        render_image_safe(
+            "Screenshot 2026-02-27 073605.png",
+            "Pharmacy Sales Dashboard Detailed View",
+        )
+
+    with tab_f2:
+        st.subheader("Retail Sales Dashboard")
+        render_image_safe(
+            "my.png",
+            "AED 456K Total Sales, Category Breakdown & Demographic Slicers",
+        )
+        render_image_safe(
+            "WhatsApp Image 2026-09-07 at 10.58.22AM.jpeg",
+            "Retail Sales Distribution & Date Filtering",
+        )
+
+    with tab_f3:
+        st.subheader("Early Logistics & Transport Reports")
+        render_image_safe(
+            "WhatsApp Image 2026-09-07 at 10.58.10AM.jpeg",
+            "Logistics Performance Overview Map & Weights",
+        )
+
+# ==============================================================================
+# 20–22. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
+# ==============================================================================
+elif section == "Data Products & Risk Simulation":
+    render_section_header(
+        "Multi-Modal Freight Risk, Lead-Time & Anomaly Engine",
+        "NG Advisory Co. — Freight Risk, Lead-Time & Anomaly Engine",
+        "End-to-end modeling on global_supply_chain_risk_2026.csv (5,000 shipments, 2024-01-01 to 2025-12-31): lead-time regression, disruption threshold tuning, IsolationForest P1/P2/P3 escalation, econometric checks, and out-of-time XGBClassifier validation.",
+    )
+
+    st.markdown(
+        f"**Source Notebook:** `{FREIGHT_NOTEBOOK_FILENAME}` • [View Notebook on GitHub]({GITHUB_FREIGHT_NOTEBOOK_URL})"
+    )
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(
+        '<div class="metric-card"><div class="metric-label">Shipments & Baseline Rate</div><div class="metric-value">5,000 | 61.26%</div></div>',
+        unsafe_allow_html=True,
+    )
+    k2.markdown(
+        '<div class="metric-card"><div class="metric-label">RF (Depth=18, Leaf=3)</div><div class="metric-value">1.16d MAE | 0.9953 R²</div></div>',
+        unsafe_allow_html=True,
+    )
+    k3.markdown(
+        '<div class="metric-card"><div class="metric-label">IsolationForest (c=0.08)</div><div class="metric-value">400 Anomalies (P1: 1,776)</div></div>',
+        unsafe_allow_html=True,
+    )
+    k4.markdown(
+        '<div class="metric-card"><div class="metric-label">Out-of-Time XGBoost</div><div class="metric-value">0.8041 AUC | 0.8840 PR</div></div>',
+        unsafe_allow_html=True,
+    )
+
+    scored_df, queue_df, memo_text, bench_data = load_freight_risk_artifacts()
+    reg_pipe, clf_pipe, freight_cols = fit_freight_what_if_models()
+
+    sim_tab1, sim_tab2, sim_tab3, sim_tab4 = st.tabs([
+        "Scored Shipments & Tiers",
+        "What-If Scenario Simulator",
+        "Model & Econometric Benchmarks",
+        "Quick Threshold Check",
+    ])
+
+    with sim_tab1:
+        st.subheader("Multi-Signal Escalation Tiers (5,000 Shipments)")
+        tier_summary_df = pd.DataFrame(
+            {
+                "Escalation Tier": ["High-Risk Escalation (P1)", "Watchlist (P2)", "Normal (P3)"],
+                "Shipments": ["1,776 (35.52%)", "949 (18.98%)", "2,275 (45.50%)"],
+                "Mean Actual Lead Time": ["40.2049 d", "11.1697 d", "6.4936 d"],
+                "Mean Pred Lead Time": ["40.1066 d", "11.1708 d", "6.5295 d"],
+                "Mean Pred Disruption Prob": ["0.8991", "0.4865", "0.2837"],
+                "Mean Anomaly Score": ["0.4072", "0.3973", "0.3600"],
+                "Actual Disruption Rate": ["0.9285", "0.5901", "0.3754"],
+            }
+        )
+        st.dataframe(tier_summary_df, use_container_width=True, hide_index=True)
+
+        st.markdown("---")
+        if scored_df.empty:
+            st.info(
+                "`freight_risk_engine/artifacts/scored_shipments.csv` was not found in the current working directory. "
+                "Use **What-If Scenario Simulator** to score custom shipments live."
+            )
+        else:
+            st.subheader("Scored Shipments Artifact (`scored_shipments.csv`)")
+            st.dataframe(scored_df.head(200), use_container_width=True, hide_index=True)
+
+            if not queue_df.empty:
+                st.subheader("High-Risk Triage Queue (`high_risk_triage_queue.csv`)")
+                st.dataframe(queue_df.head(100), use_container_width=True, hide_index=True)
+
+    with sim_tab2:
+        st.subheader("Interactive What-If Scenario Simulator")
+        if not SKLEARN_AVAILABLE:
+            st.warning(
+                "`scikit-learn` is not installed in this environment. Add `scikit-learn` to `requirements.txt` and reboot the app to enable live scenario scoring."
+            )
+        elif reg_pipe is None or clf_pipe is None:
+            st.warning("`global_supply_chain_risk_2026.csv` was not found in the current working directory.")
+        else:
+            c1, c2, c3 = st.columns(3)
+            with c1:
+                w_mode = st.selectbox("Transport Mode", ["Sea", "Air", "Rail", "Road"], key="fr_mode")
+                w_weather = st.selectbox("Weather Condition", ["Clear", "Rain", "Fog", "Storm", "Hurricane"], key="fr_weather")
+                w_cat = st.text_input("Product Category", value="Industrial Equipment", key="fr_cat")
+            with c2:
+                w_origin = st.text_input("Origin Port", value="Jebel Ali", key="fr_origin")
+                w_dest = st.text_input("Destination Port", value="Rotterdam", key="fr_dest")
+                w_dist = st.number_input("Distance (km)", min_value=50.0, max_value=25000.0, value=6500.0, step=100.0, key="fr_dist")
+            with c3:
+                w_wt = st.number_input("Weight (MT)", min_value=0.1, max_value=500.0, value=25.0, step=1.0, key="fr_wt")
+                w_fuel = st.slider("Fuel Price Index", 50.0, 200.0, 115.0, 1.0, key="fr_fuel")
+                w_geo = st.slider("Geopolitical Risk Score", 0.0, 10.0, 6.0, 0.1, key="fr_geo")
+                w_rel = st.slider("Carrier Reliability Score", 0.1, 1.0, 0.75, 0.01, key="fr_rel")
+                w_thresh = st.slider("Disruption Threshold", 0.35, 0.60, 0.40, 0.05, key="fr_thresh")
+
+            row_df = pd.DataFrame([{
+                "Date": "2025-11-15",
+                "Origin_Port": w_origin,
+                "Destination_Port": w_dest,
+                "Transport_Mode": w_mode,
+                "Product_Category": w_cat,
+                "Distance_km": w_dist,
+                "Weight_MT": w_wt,
+                "Fuel_Price_Index": w_fuel,
+                "Geopolitical_Risk_Score": w_geo,
+                "Weather_Condition": w_weather,
+                "Carrier_Reliability_Score": w_rel,
+            }])
+            feat_row = engineer_freight_pre_transit_features(row_df)
+            for col in freight_cols:
+                if col not in feat_row.columns:
+                    feat_row[col] = np.nan
+
+            est_lead = float(reg_pipe.predict(feat_row[freight_cols])[0])
+            est_prob = float(clf_pipe.predict_proba(feat_row[freight_cols])[0, 1])
+            p75_cut = (
+                float(scored_df["pred_lead_time_days"].quantile(0.75))
+                if (not scored_df.empty and "pred_lead_time_days" in scored_df.columns)
+                else 21.07
+            )
+
+            if est_prob >= w_thresh and est_lead >= p75_cut:
+                est_tier = "High-Risk Escalation (P1)"
+            elif est_prob >= w_thresh or est_lead >= p75_cut:
+                est_tier = "Watchlist (P2)"
+            else:
+                est_tier = "Normal (P3)"
+
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Forecast Lead Time", f"{est_lead:.2f} days")
+            m2.metric("Disruption Probability", f"{est_prob:.1%}")
+            m3.metric("Escalation Tier", est_tier)
+
+    with sim_tab3:
+        st.subheader("Track 1 — Lead_Time_Days Regression Variants (111 Features)")
+        rf_bench_df = pd.DataFrame(
+            {
+                "Model Variant": [
+                    "RF Baseline (unconstrained)",
+                    "RF Leaf=3",
+                    "RF Leaf=5",
+                    "RF Depth=18, Leaf=3",
+                ],
+                "Train MAE": [0.3954, 0.5467, 0.7518, 0.5467],
+                "Test MAE": [1.1584, 1.1604, 1.2325, 1.1600],
+                "Train RMSE": [0.7510, 1.0619, 1.4876, 1.0623],
+                "Test RMSE": [2.1694, 2.1701, 2.3313, 2.1696],
+                "RMSE Gap": [1.4184, 1.1082, 0.8437, 1.1073],
+                "Train R²": [0.9994, 0.9989, 0.9977, 0.9989],
+                "Test R²": [0.9953, 0.9953, 0.9946, 0.9953],
+            }
+        )
+        st.dataframe(rf_bench_df, use_container_width=True, hide_index=True)
+
+        st.subheader("Track 2 — Disruption Threshold Audit (0.50 Benchmark vs. 0.40 Operating Point)")
+        clf_bench_df = pd.DataFrame(
+            {
+                "Model": [
+                    "LogisticRegression (@ 0.50)",
+                    "LogisticRegression (@ 0.40)",
+                    "GradientBoosting (@ 0.50)",
+                    "GradientBoosting (@ 0.40)",
+                    "RandomForestClassifier (@ 0.50)",
+                ],
+                "ROC-AUC": ["0.8291", "0.8291", "0.8243", "0.8243", "0.8121"],
+                "Precision": ["0.8731", "0.7323", "0.7803", "0.7248", "0.8159"],
+                "Recall": ["0.6623", "0.8613", "0.7765", "0.8809", "0.7015"],
+                "F1": ["0.7532", "0.7916", "0.7784", "0.7953", "0.7544"],
+            }
+        )
+        st.dataframe(clf_bench_df, use_container_width=True, hide_index=True)
+
+        st.markdown(
+            """
+- **Econometric & Out-of-Time Checks:** Non-hurricane `Logit` (`n = 4,010`, Pseudo R² = `0.1550`) confirms `Storm` odds ratio `8.0268`, `Fog` `1.6088`, `Geopolitical_Risk_Score` `1.2634`, and `Carrier_Reliability_Score` `0.2267` (all `p < 0.0001`). Out-of-time `XGBClassifier` (`2025-08-12` to `2025-12-31`, `best_iteration = 136`) achieves `0.8041` ROC-AUC, `0.8840` PR-AUC, `71.10%` accuracy, and `0.7664` F1.
+            """
+        )
+
+        if bench_data:
+            st.subheader("Saved Benchmarks (`model_benchmarks.json`)")
+            st.json(bench_data)
+        if memo_text:
+            st.subheader("Executive Briefing (`executive_briefing.md`)")
+            st.markdown(memo_text)
+
+    with sim_tab4:
+        risk_slider = st.slider(
+            "Select Late Delivery Risk Threshold Factor",
+            min_value=0.0,
+            max_value=1.0,
+            value=0.25,
+            step=0.05,
+        )
+        if risk_slider > 0.5:
+            st.error(
+                f"⚠️ High Risk Threshold ({risk_slider:.2f}): Rerouting logistics bottlenecks and triggering automated exception alerts."
+            )
+        else:
+            st.success(
+                f"✅ Optimal Risk Threshold ({risk_slider:.2f}): Fulfillment operations running smoothly within target thresholds."
+            )
+
+    st.markdown("---")
+    render_cta_buttons("building a custom risk simulation or KPI tracker")
+
+elif section == "Client Portal & Feedback":
+    render_section_header(
+        "Portal & Resources",
+        "NG Advisory Co. | Client Portal, Resource Center & Feedback",
+        "Preview the demo portal workspace, download starter templates/checklists, read session feedback, or reach out directly.",
+    )
+
+    tab_portal1, tab_portal2, tab_portal3, tab_portal4 = st.tabs([
+        "Demo Portal Access",
+        "Downloadable Assets",
+        "Reviews & Testimonials",
+        "Direct Contact",
+    ])
+
+    with tab_portal1:
+        st.subheader("Interactive Demo Portal Preview")
+        st.caption("Demo portal interface for testing sample client views and session state.")
+        auth_mode = st.radio("Select Action", ["Log In to Demo Account", "Create Demo Account"], horizontal=True)
+
+        if auth_mode == "Log In to Demo Account":
+            if not st.session_state.client_logged_in:
+                with st.form("login_form"):
+                    login_email = st.text_input("Email Address")
+                    login_pass = st.text_input("Passcode", type="password")
+                    submit_login = st.form_submit_button("Log In")
+
+                    if submit_login:
+                        if login_email in st.session_state.registered_accounts and st.session_state.registered_accounts[login_email] == login_pass:
+                            st.session_state.client_logged_in = True
+                            st.session_state.user_email = login_email
+                            st.success("Successfully authenticated! Welcome back to the demo portal preview.")
+                            st.rerun()
+                        else:
+                            st.error("Invalid email or passcode. Please check your credentials or create a demo account.")
+            else:
+                st.success(f"🟢 Logged in as: **{st.session_state.user_email}**")
+                st.info("🔓 **Demo Workspace Active:** Sample analytics templates and coaching resources are available under Downloadable Assets.")
+                if st.button("Log Out"):
+                    st.session_state.client_logged_in = False
+                    st.session_state.user_email = ""
+                    st.rerun()
+        else:
+            st.subheader("Create a Demo Portal Account")
+            with st.form("signup_form"):
+                new_email = st.text_input("Enter Email Address")
+                new_pass = st.text_input("Create Passcode", type="password")
+                confirm_pass = st.text_input("Confirm Passcode", type="password")
+                submit_signup = st.form_submit_button("Create Demo Account")
+
+                if submit_signup:
+                    if not new_email or not new_pass:
+                        st.warning("Please fill out all fields.")
+                    elif new_email in st.session_state.registered_accounts:
+                        st.error("An account with this email already exists. Please log in.")
+                    elif new_pass != confirm_pass:
+                        st.error("Passcodes do not match. Please re-enter.")
+                    else:
+                        st.session_state.registered_accounts[new_email] = new_pass
+                        st.session_state.client_logged_in = True
+                        st.session_state.user_email = new_email
+                        st.success("Demo account created successfully! You are now logged in.")
+                        st.rerun()
+
+    with tab_portal2:
+        st.subheader("Sample Analytics Checklists, Templates & Notes")
+        st.write("Download starter checklists and study notes prepared for analytics workflows and coaching sessions, or open the Excel tracker templates on GitHub.")
+
+        st.markdown(
+            f"- **Warehouse Productivity Workbook:** `{WH_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_WH_FILE_URL}) ([Repository]({GITHUB_WH_REPO_URL}))\n"
+            f"- **Shipment SLA Workbook:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL}) ([Repository]({GITHUB_SLA_REPO_URL}))"
+        )
+
+        sample_csv = "Metric,Target,Status\nInventory Accuracy,>85%,Optimal\nSOP Compliance,92%,Compliant\nLate Delivery Risk,<5%,Controlled"
+        st.download_button(
+            label="Download Logistics Audit Checklist (CSV)",
+            data=sample_csv,
+            file_name="NG_Advisory_Logistics_Audit_Template.csv",
+            mime="text/csv",
+        )
+
+        sample_whitepaper = "NG Advisory Co. Analytics Note:\nBridging Raw Data and Operational Visibility through Python, SQL, Excel & BI.\nAuthor: Guma Adolf, Founder & Lead Data Architect."
+        st.download_button(
+            label="Download Analytics Methodology Note (TXT)",
+            data=sample_whitepaper,
+            file_name="NG_Advisory_Analytics_Note.txt",
+            mime="text/plain",
+        )
+
+    with tab_portal3:
+        st.subheader("Feedback & Testimonials")
+        st.write("Feedback shared by collaborators and trainees, plus an interactive form to post new notes during a session.")
+
+        for rev in st.session_state.reviews_list:
+            st.markdown(f"> **{rev['name']}**  \n> {rev['rating']}  \n> *\"{rev['comment']}\"*")
+            st.markdown("---")
+
+        st.subheader("Add Feedback")
+        with st.form("review_form"):
+            reviewer_name = st.text_input("Your Name / Role")
+            reviewer_rating = st.selectbox("Rating", ["⭐⭐⭐⭐⭐", "⭐⭐⭐⭐", "⭐⭐⭐", "⭐⭐", "⭐"])
+            reviewer_comment = st.text_area("Your Feedback or Session Takeaway")
+            submit_review = st.form_submit_button("Submit Feedback")
+
+            if submit_review:
+                if reviewer_name and reviewer_comment:
+                    new_rev = {"name": reviewer_name, "rating": reviewer_rating, "comment": reviewer_comment}
+                    st.session_state.reviews_list.append(new_rev)
+                    st.success("Thank you! Your feedback has been added to the session view.")
+                    st.rerun()
+                else:
+                    st.warning("Please fill in both your name and feedback comment before submitting.")
+
+    with tab_portal4:
+        st.subheader("Direct Contact & 1-on-1 Analytics Coaching")
+        st.write("Reach out for analytics portfolio inquiries, dashboard walkthroughs, or 1-on-1 data & logistics coaching:")
+        st.markdown(
+            f"""
+- **Founder & Lead Data Architect:** {CONTACT_NAME}
+- **Location:** UAE
+- **Direct Mobile / WhatsApp:** {CONTACT_PHONE_DISPLAY}
+- **Email:** {CONTACT_EMAIL}
+- **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
+            """
+        )
+        render_cta_buttons("1-on-1 analytics coaching or a project walkthrough")
+        st.info("Typically responds within 24 hours.")
+
+elif section == "Advisory Framework & Contact":
+    render_section_header(
+        "Methodology & Contact",
+        "Practical Systems & Analytical Control",
+        "How NG Advisory Co. turns messy operational data into repeatable reporting, decision tools, and guided coaching.",
+    )
+    st.markdown(
+        """
+- **Diagnostic Analytics & Bottleneck Identification:** Uncovering friction points in stock tracking, reporting delays, and operational workflows.
+- **Experimental Design & Validation:** Applying structured hypothesis testing, variance checks, and SciPy statistical validation (`ttest_ind`, Welch's adjustment) rather than guesswork.
+- **Automation & Control Dashboards:** Building repeatable Excel, SQL, Python, and BI views that reduce manual spreadsheet errors and improve decision speed.
+- **Frontline-First Design:** Grounded in six years of welfare supervision and frontline logistics context in the UAE so tools work for real operators under pressure.
+        """
+    )
+    st.markdown("---")
+    st.subheader("Start a Conversation")
+    st.markdown(
+        f"""
+- **Founder & Lead Data Architect:** {CONTACT_NAME}
+- **Email:** {CONTACT_EMAIL}
+- **Phone / WhatsApp:** {CONTACT_PHONE_DISPLAY}
+- **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})
+        """
+    )
+    render_cta_buttons("a new project, template, or 1-on-1 coaching session")
+
+# --- FOOTER ---
+st.markdown("---")
+st.markdown(
+    f"<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>© 2026 NG Advisory Co. | {CONTACT_NAME} | UAE | {CONTACT_PHONE_DISPLAY} | {CONTACT_EMAIL}</div>",
+    unsafe_allow_html=True,
+)
