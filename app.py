@@ -5,23 +5,24 @@ from urllib.parse import quote
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingClassifier, RandomForestRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-# --- PAGE CONFIGURATION ---
-st.set_page_config(
-    page_title="NG Advisory Co. | Guma Adolf",
-    page_icon="NG2.jpg",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+try:
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import GradientBoostingClassifier, RandomForestRegressor
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-# --- CORPORATE DARK SAAS STYLING ---
-st.markdown(
-    """
+    SKLEARN_AVAILABLE = True
+except ModuleNotFoundError:
+    ColumnTransformer = None  # type: ignore[assignment]
+    GradientBoostingClassifier = None  # type: ignore[assignment]
+    RandomForestRegressor = None  # type: ignore[assignment]
+    SimpleImputer = None  # type: ignore[assignment]
+    Pipeline = None  # type: ignore[assignment]
+    OneHotEncoder = None  # type: ignore[assignment]
+    StandardScaler = None  # type: ignore[assignment]
+    SKLEARN_AVAILABLE = False
     <style>
     .stApp {
         background-color: #0b0f19;
