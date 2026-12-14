@@ -1,6 +1,15 @@
+import json
+from pathlib import Path
 from urllib.parse import quote
+
+import numpy as np
 import pandas as pd
 import streamlit as st
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
@@ -177,6 +186,18 @@ GITHUB_UAE55_SUMMARY_URL = (
     "UAE_55_Executive_Summary.png"
 )
 
+# --- FREIGHT RISK ENGINE CONSTANTS ---
+FREIGHT_ARTIFACTS_DIR = Path("freight_risk_engine/artifacts")
+FREIGHT_DATA_PATH = Path("global_supply_chain_risk_2026.csv")
+
+FREIGHT_WEATHER_SEVERITY = {
+    "Clear": 0.0,
+    "Rain": 1.0,
+    "Fog": 1.5,
+    "Storm": 2.5,
+    "Hurricane": 4.0,
+}
+
 
 def make_whatsapp_url(message: str) -> str:
     return f"https://wa.me/{CONTACT_PHONE_WA}?text={quote(message)}"
@@ -205,18 +226,24 @@ def render_cta_buttons(default_topic: str = "analytics & dashboard support"):
     )
 
 
+def _is_valid_image_target(target: str | None) -> bool:
+    if not target:
+        return False
+    if target.startswith(("http://", "https://")):
+        return True
+    return Path(target).is_file()
+
+
 def render_image_safe(path: str, caption: str, fallback_path: str | None = None):
     """Render an image cleanly without crashing if a local or remote asset is missing."""
-    try:
-        st.image(path, use_container_width=True, caption=caption)
-    except Exception:
-        if fallback_path:
+    for candidate in (path, fallback_path):
+        if _is_valid_image_target(candidate):
             try:
-                st.image(fallback_path, use_container_width=True, caption=caption)
+                st.image(candidate, use_container_width=True, caption=caption)
                 return
             except Exception:
-                pass
-        st.info(f"Preview visual queued (`{path}`) — upload or verify file path in the repo.")
+                continue
+    st.info(f"Preview visual queued (`{path}`) — upload or verify file path in the repo.")
 
 
 def render_section_header(tag: str, title: str, subtitle: str | None = None):
@@ -246,6 +273,106 @@ def render_faq_block():
         st.write(
             "Client discussions and shared sample files are treated with strict confidentiality and used solely to scope, build, or coach on the agreed work. Please avoid sharing live passwords or sensitive personal/financial IDs in public demos."
         )
+
+
+# --- FREIGHT RISK ENGINE HELPERS (SELF-CONTAINED PREPROCESSOR + ARTIFACTS) ---
+@st.cache_data
+def load_freight_risk_artifacts():
+    scored_p = FREIGHT_ARTIFACTS_DIR / "scored_shipments.csv"
+    queue_p = FREIGHT_ARTIFACTS_DIR / "high_risk_triage_queue.csv"
+    memo_p = FREIGHT_ARTIFACTS_DIR / "executive_briefing.md"
+    bench_p = FREIGHT_ARTIFACTS_DIR / "model_benchmarks.json"
+
+    scored = pd.read_csv(scored_p) if scored_p.exists() else pd.DataFrame()
+    queue = pd.read_csv(queue_p) if queue_p.exists() else pd.DataFrame()
+    memo = memo_p.read_text(encoding="utf-8") if memo_p.exists() else ""
+    try:
+        bench = json.loads(bench_p.read_text(encoding="utf-8")) if bench_p.exists() else {}
+    except Exception:
+        bench = {}
+    return scored, queue, memo, bench
+
+
+def engineer_freight_pre_transit_features(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    if "Date" in out.columns:
+        dt = pd.to_datetime(out["Date"], errors="coerce")
+        out["month"] = dt.dt.month.fillna(1).astype(int)
+        out["day_of_week"] = dt.dt.dayofweek.fillna(0).astype(int)
+    else:
+        out["month"] = 1
+        out["day_of_week"] = 0
+
+    weather_s = out.get("Weather_Condition", pd.Series("Clear", index=out.index))
+    out["weather_severity"] = weather_s.map(FREIGHT_WEATHER_SEVERITY).fillna(1.0)
+
+    fuel = pd.to_numeric(out.get("Fuel_Price_Index", 100.0), errors="coerce").fillna(100.0)
+    geo = pd.to_numeric(out.get("Geopolitical_Risk_Score", 5.0), errors="coerce").fillna(5.0)
+    rel = pd.to_numeric(out.get("Carrier_Reliability_Score", 0.75), errors="coerce").fillna(0.75).clip(0.05, 1.0)
+    dist = pd.to_numeric(out.get("Distance_km", 1000.0), errors="coerce").fillna(1000.0)
+    wt = pd.to_numeric(out.get("Weight_MT", 10.0), errors="coerce").fillna(10.0)
+
+    out["compound_external_risk"] = out["weather_severity"] * (1.0 + geo / 10.0) * (fuel / 100.0)
+    out["risk_vulnerability_ratio"] = (geo * (1.0 + out["weather_severity"])) / rel
+    out["log_distance"] = np.log1p(np.maximum(dist, 0.0))
+    out["log_weight"] = np.log1p(np.maximum(wt, 0.0))
+    return out
+
+
+def build_freight_preprocessor(num_cols: list[str], cat_cols: list[str]) -> ColumnTransformer:
+    return ColumnTransformer(
+        transformers=[
+            (
+                "num",
+                Pipeline([
+                    ("imputer", SimpleImputer(strategy="median")),
+                    ("scaler", StandardScaler()),
+                ]),
+                num_cols,
+            ),
+            (
+                "cat",
+                Pipeline([
+                    ("imputer", SimpleImputer(strategy="most_frequent")),
+                    ("ohe", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+                ]),
+                cat_cols,
+            ),
+        ]
+    )
+
+
+@st.cache_resource
+def fit_freight_what_if_models():
+    if not FREIGHT_DATA_PATH.exists():
+        return None, None, []
+
+    raw = pd.read_csv(FREIGHT_DATA_PATH)
+    feat = engineer_freight_pre_transit_features(raw)
+
+    # Strictly exclude Lead_Time_Days and post-outcome fields from disruption classification features
+    feature_cols = [
+        c for c in feat.columns
+        if c not in {"Shipment_ID", "Date", "Lead_Time_Days", "Disruption_Occurred"}
+    ]
+    cat_cols = [c for c in feature_cols if feat[c].dtype == "object" or str(feat[c].dtype) == "category"]
+    num_cols = [c for c in feature_cols if c not in cat_cols]
+
+    X = feat[feature_cols]
+
+    reg_pipe = Pipeline([
+        ("prep", build_freight_preprocessor(num_cols, cat_cols)),
+        ("model", RandomForestRegressor(n_estimators=150, max_depth=18, min_samples_leaf=3, random_state=42, n_jobs=-1)),
+    ])
+    reg_pipe.fit(X, pd.to_numeric(feat["Lead_Time_Days"], errors="coerce"))
+
+    clf_pipe = Pipeline([
+        ("prep", build_freight_preprocessor(num_cols, cat_cols)),
+        ("model", GradientBoostingClassifier(random_state=42)),
+    ])
+    clf_pipe.fit(X, pd.to_numeric(feat["Disruption_Occurred"], errors="coerce").astype(int))
+
+    return reg_pipe, clf_pipe, feature_cols
 
 
 # --- SESSION STATE INITIALIZATION ---
@@ -340,7 +467,6 @@ if section == "Home & Overview":
     render_cta_buttons("a dashboard, KPI template, or 1-on-1 coaching sprint")
     st.markdown("")
 
-    # Corporate Proof Metrics
     col1, col2, col3, col4 = st.columns(4)
     with col1:
         st.markdown(
@@ -432,7 +558,6 @@ if section == "Home & Overview":
         "Direct proof from Warehouse & Dispatch Productivity Tracker, Shipment & Delivery SLA Tracker, Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
-    # Spotlight A0: Warehouse & Dispatch Productivity Tracker (Excel BI)
     st.subheader("A0. Warehouse & Dispatch Productivity Command Center (Excel BI)")
     wh_m1, wh_m2, wh_m3, wh_m4 = st.columns(4)
     wh_m1.metric("Total Actual Units", "7,930")
@@ -458,7 +583,6 @@ if section == "Home & Overview":
     )
 
     st.markdown("---")
-    # Spotlight A1: Shipment & Delivery SLA Tracker Template
     st.subheader("A1. Shipment & Delivery SLA Command Center (Excel BI)")
     sla_m1, sla_m2, sla_m3, sla_m4 = st.columns(4)
     sla_m1.metric("Sample Shipments Logged", "16")
@@ -484,7 +608,6 @@ if section == "Home & Overview":
     )
 
     st.markdown("---")
-    # Spotlight A2: Supply Chain & Inventory Command Center (Excel BI)
     st.subheader("A2. Supply Chain & Inventory Command Center (Excel BI)")
     inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
     inv_m1.metric("Sample Inventory Value", "$12,010.00")
@@ -505,7 +628,6 @@ if section == "Home & Overview":
         )
 
     st.markdown("---")
-    # Spotlight B: UAE 55-Year Economic Trajectory
     st.subheader("B. Eid Al Etihad 55: UAE Economic Trajectory (1971–2026)")
     e1, e2, e3, e4 = st.columns(4)
     e1.metric("1971 → 2026 GDP", "USD 1.2B → USD 575.0B+")
@@ -529,7 +651,6 @@ if section == "Home & Overview":
     st.markdown(f"[Open UAE 55-Year Economic Trajectory on GitHub]({GITHUB_UAE55_REPO_URL})")
 
     st.markdown("---")
-    # Spotlight C: ML & Corridor Intelligence
     st.subheader("C. Flagship ML & Corridor Intelligence Comparison")
     flagship_df = pd.DataFrame(
         {
@@ -1673,27 +1794,126 @@ elif section == "Foundational BI Suite (Pharmacy & Retail)":
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
-        "Interactive Simulation",
-        "Featured Data Products & Simulations",
-        "Interactive analytics sandboxes built to explore fulfillment risk thresholds and exception escalation logic.",
+        "Interactive Simulation & ML Engine",
+        "Multi-Modal Freight Risk, Lead-Time & Anomaly Engine",
+        "Instant artifact view from freight_risk_engine/artifacts/, self-contained preprocessing pipeline, and interactive what-if scenario scoring.",
     )
 
-    risk_slider = st.slider(
-        "Select Late Delivery Risk Threshold Factor",
-        min_value=0.0,
-        max_value=1.0,
-        value=0.25,
-        step=0.05,
-    )
+    scored_df, queue_df, memo_text, bench_data = load_freight_risk_artifacts()
+    reg_pipe, clf_pipe, freight_cols = fit_freight_what_if_models()
 
-    if risk_slider > 0.5:
-        st.error(
-            f"⚠️ High Risk Threshold ({risk_slider:.2f}): Rerouting logistics bottlenecks and triggering automated exception alerts."
+    sim_tab1, sim_tab2, sim_tab3 = st.tabs([
+        "Scored Shipments & Tiers",
+        "What-If Scenario Simulator",
+        "Benchmarks & Quick Threshold Check",
+    ])
+
+    with sim_tab1:
+        if scored_df.empty:
+            st.info(
+                "`freight_risk_engine/artifacts/scored_shipments.csv` was not found in the current working directory. "
+                "You can still test live scenarios in the **What-If Scenario Simulator** tab."
+            )
+        else:
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Scored Shipments", f"{len(scored_df):,}")
+            if "escalation_tier" in scored_df.columns:
+                p1_n = int(scored_df["escalation_tier"].astype(str).str.contains("P1|High", case=False, na=False).sum())
+                k2.metric("High-Risk Escalation (P1)", f"{p1_n:,}")
+            if "pred_lead_time_days" in scored_df.columns:
+                k3.metric("Mean Predicted Lead Time", f"{scored_df['pred_lead_time_days'].mean():.2f} d")
+            if "pred_disruption_prob" in scored_df.columns:
+                k4.metric("Mean Disruption Prob", f"{scored_df['pred_disruption_prob'].mean():.1%}")
+
+            st.subheader("Scored Shipments Preview")
+            st.dataframe(scored_df.head(200), use_container_width=True, hide_index=True)
+
+            if not queue_df.empty:
+                st.subheader("High-Risk Triage Queue")
+                st.dataframe(queue_df.head(100), use_container_width=True, hide_index=True)
+
+    with sim_tab2:
+        st.subheader("What-If Shipment Scenario Scoring")
+        if reg_pipe is None or clf_pipe is None:
+            st.warning("`global_supply_chain_risk_2026.csv` was not found in the current working directory.")
+        else:
+            c1, c2, c3 = st.columns(3)
+            with c1:
+                w_mode = st.selectbox("Transport Mode", ["Sea", "Air", "Rail", "Road"], key="fr_mode")
+                w_weather = st.selectbox("Weather Condition", ["Clear", "Rain", "Fog", "Storm", "Hurricane"], key="fr_weather")
+                w_cat = st.text_input("Product Category", value="Industrial Equipment", key="fr_cat")
+            with c2:
+                w_origin = st.text_input("Origin Port", value="Jebel Ali", key="fr_origin")
+                w_dest = st.text_input("Destination Port", value="Rotterdam", key="fr_dest")
+                w_dist = st.number_input("Distance (km)", min_value=50.0, max_value=25000.0, value=6500.0, step=100.0, key="fr_dist")
+            with c3:
+                w_wt = st.number_input("Weight (MT)", min_value=0.1, max_value=500.0, value=25.0, step=1.0, key="fr_wt")
+                w_fuel = st.slider("Fuel Price Index", 50.0, 200.0, 115.0, 1.0, key="fr_fuel")
+                w_geo = st.slider("Geopolitical Risk Score", 0.0, 10.0, 6.0, 0.1, key="fr_geo")
+                w_rel = st.slider("Carrier Reliability Score", 0.1, 1.0, 0.75, 0.01, key="fr_rel")
+                w_thresh = st.slider("Disruption Threshold", 0.25, 0.75, 0.40, 0.05, key="fr_thresh")
+
+            row_df = pd.DataFrame([{
+                "Date": "2025-11-15",
+                "Origin_Port": w_origin,
+                "Destination_Port": w_dest,
+                "Transport_Mode": w_mode,
+                "Product_Category": w_cat,
+                "Distance_km": w_dist,
+                "Weight_MT": w_wt,
+                "Fuel_Price_Index": w_fuel,
+                "Geopolitical_Risk_Score": w_geo,
+                "Weather_Condition": w_weather,
+                "Carrier_Reliability_Score": w_rel,
+            }])
+            feat_row = engineer_freight_pre_transit_features(row_df)
+            for col in freight_cols:
+                if col not in feat_row.columns:
+                    feat_row[col] = np.nan
+
+            est_lead = float(reg_pipe.predict(feat_row[freight_cols])[0])
+            est_prob = float(clf_pipe.predict_proba(feat_row[freight_cols])[0, 1])
+            p75_cut = (
+                float(scored_df["pred_lead_time_days"].quantile(0.75))
+                if (not scored_df.empty and "pred_lead_time_days" in scored_df.columns)
+                else 21.07
+            )
+
+            if est_prob >= w_thresh and est_lead >= p75_cut:
+                est_tier = "High-Risk Escalation (P1)"
+            elif est_prob >= w_thresh or est_lead >= p75_cut:
+                est_tier = "Watchlist (P2)"
+            else:
+                est_tier = "Normal (P3)"
+
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Forecast Lead Time", f"{est_lead:.2f} days")
+            m2.metric("Disruption Probability", f"{est_prob:.1%}")
+            m3.metric("Escalation Tier", est_tier)
+
+    with sim_tab3:
+        risk_slider = st.slider(
+            "Select Late Delivery Risk Threshold Factor",
+            min_value=0.0,
+            max_value=1.0,
+            value=0.25,
+            step=0.05,
         )
-    else:
-        st.success(
-            f"✅ Optimal Risk Threshold ({risk_slider:.2f}): Fulfillment operations running smoothly within target thresholds."
-        )
+        if risk_slider > 0.5:
+            st.error(
+                f"⚠️ High Risk Threshold ({risk_slider:.2f}): Rerouting logistics bottlenecks and triggering automated exception alerts."
+            )
+        else:
+            st.success(
+                f"✅ Optimal Risk Threshold ({risk_slider:.2f}): Fulfillment operations running smoothly within target thresholds."
+            )
+
+        if bench_data:
+            st.subheader("Model Benchmarks (`model_benchmarks.json`)")
+            st.json(bench_data)
+        if memo_text:
+            st.subheader("Executive Briefing (`executive_briefing.md`)")
+            st.markdown(memo_text)
 
     st.markdown("---")
     render_cta_buttons("building a custom risk simulation or KPI tracker")
