@@ -789,14 +789,20 @@ if section == "Home & Overview":
             "NG.jpeg",
             "NG Advisory Co. Portfolio & Operational Analytics Showcase",
         )
-        st.markdown('<div class="caption-note"><strong>Analytical & Operational Focus:</strong> Translating supply chain movement data, KPI tracking, and structured reporting into clear operational visibility.</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="caption-note"><strong>Analytical & Operational Focus:</strong> Translating supply chain movement data, KPI tracking, and structured reporting into clear operational visibility.</div>',
+            unsafe_allow_html=True,
+        )
 
     with col_p2:
         render_image_safe(
             "office.jpeg",
             "NG Advisory Co. Consultation & Analytical Review Setup",
         )
-        st.markdown('<div class="caption-note"><strong>Structured Advisory & Coaching:</strong> Focused environment for walkthroughs, dashboard reviews, and practical data problem-solving.</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="caption-note"><strong>Structured Advisory & Coaching:</strong> Focused environment for walkthroughs, dashboard reviews, and practical data problem-solving.</div>',
+            unsafe_allow_html=True,
+        )
 
     col_p3, col_p4 = st.columns(2)
     with col_p3:
@@ -804,14 +810,20 @@ if section == "Home & Overview":
             "MULT.jpeg",
             "NG Advisory Co. Multi-Project Analytics & Reporting Workspace",
         )
-        st.markdown('<div class="caption-note"><strong>Cross-Tool Execution:</strong> Combining Python, SQL, Excel, and BI reporting to streamline workflows and reduce manual effort.</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="caption-note"><strong>Cross-Tool Execution:</strong> Combining Python, SQL, Excel, and BI reporting to streamline workflows and reduce manual effort.</div>',
+            unsafe_allow_html=True,
+        )
 
     with col_p4:
         render_image_safe(
             "Corporate headshot.png",
             "Guma Adolf | Founder & Lead Data Architect, NG Advisory Co.",
         )
-        st.markdown('<div class="caption-note"><strong>Leadership & Craft:</strong> Google Data Analytics Professional Certificate graduate and ongoing data science & ML learner building practical analytical systems.</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="caption-note"><strong>Leadership & Craft:</strong> Google Data Analytics Professional Certificate graduate and ongoing data science & ML learner building practical analytical systems.</div>',
+            unsafe_allow_html=True,
+        )
 
     st.markdown("---")
     render_faq_block()
@@ -955,4 +967,301 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Purpose of Application:** This Streamlit application serves as the portfolio, interactive showcase, and client/coaching inquiry hub for **NG Advisory Co.** Sample datasets, interactive calculators, and demo portal views are provided for demonstration, evaluation, and illustrative purposes.
-2. **Scope of Advisory, Templates & Coaching
+2. **Scope of Advisory, Templates & Coaching:** Specific deliverables, timelines, revision boundaries, and commercial terms for custom templates, operational audits, dashboards, or 1-on-1 coaching sprints are governed by the agreed scope or engagement terms confirmed prior to work commencement. Coaching and analytics guidance support practical skill development and decision support; final operational and business decisions remain the responsibility of the client or organization.
+3. **Intellectual Property:** All original layouts, custom dashboards, code structures, documentation, and NG Advisory Co. branding presented in this application belong to **NG Advisory Co.** or their respective rightful owners where third-party public data sources or platforms are referenced. Unauthorized commercial resale or redistribution of proprietary templates or materials outside agreed licensing terms is prohibited.
+4. **Confidentiality & Data Responsibility:** NG Advisory Co. respects the confidentiality of information shared during project scoping, advisory work, and 1-on-1 coaching sessions. Users must not submit confidential production credentials, passwords, or sensitive personal/financial records into public demo inputs or unencrypted channels.
+5. **No Warranties / Limitation of Liability:** Interactive simulations and illustrative metrics are provided "as is" for informational and planning support. To the fullest extent permitted by applicable law, NG Advisory Co. is not liable for indirect, incidental, or consequential losses arising from reliance on demo simulations or general informational content prior to formal scope verification.
+6. **Updates & Contact:** NG Advisory Co. may update features, case studies, or these terms periodically. For formal inquiries, licensing, or coaching requests, contact **Guma Adolf** at **`guma.adolf.da@gmail.com`** or **`+971 56 123 3978`**.
+            """
+        )
+
+    st.markdown("---")
+    render_cta_buttons("reviewing terms or starting a scoped engagement")
+
+# ==============================================================================
+# 3A. WAREHOUSE & DISPATCH PRODUCTIVITY (EXCEL BI)
+# ==============================================================================
+elif section == "Warehouse & Dispatch Productivity (Excel BI)":
+    render_section_header(
+        "Excel BI & Floor Execution",
+        "Warehouse & Dispatch Productivity Command Center",
+        f"5-tab Excel workbook (`{WH_TEMPLATE_FILENAME}`) built for up to 500 shift/batch entries across Dashboard, Start_Here, Task_&_Shift_Log, Zones_&_Teams, and Settings_&_Targets.",
+    )
+
+    st.markdown(f"[Open Repository on GitHub]({GITHUB_WH_REPO_URL}) • [View `{WH_TEMPLATE_FILENAME}` on GitHub]({GITHUB_WH_FILE_URL})")
+
+    w_k1, w_k2, w_k3, w_k4 = st.columns(4)
+    w_k1.metric("Total Actual Units", "7,930 (16 Batches)")
+    w_k2.metric("Overall Productivity (UPH)", "50.0 (158.5 Hrs)")
+    w_k3.metric("Error Rate Across Shifts", "1.1% (Morning 0.8% / Evening 1.6%)")
+    w_k4.metric("Total Labor Cost", "4,438 AED")
+
+    st.markdown("---")
+    st.subheader("Executive Dashboard Views & Visual Chart")
+    col_wh_v1, col_wh_v2 = st.columns(2)
+    with col_wh_v1:
+        render_image_safe(
+            "DASHBOARD10.png",
+            "Dashboard Top View — KPI Cards, Activity Breakdown & Throughput Chart",
+            fallback_path=GITHUB_WH_DASHBOARD10_URL,
+        )
+    with col_wh_v2:
+        render_image_safe(
+            "DASHBOARD11.png",
+            "Dashboard Full Breakdown — Activity Totals & Shift Performance Table",
+            fallback_path=GITHUB_WH_DASHBOARD11_URL,
+        )
+
+    st.markdown("---")
+    st.subheader("Activity & Shift Performance Summary (Sample Log)")
+    act_wh_df = pd.DataFrame(
+        {
+            "Activity Type": [
+                "Receiving",
+                "Put-Away",
+                "Order Picking",
+                "Packing",
+                "Dispatch Loading",
+                "Cycle Count",
+                "Total / Overall",
+            ],
+            "Batches": [2, 1, 4, 4, 4, 1, 16],
+            "Actual Units": [900, 510, 2150, 2350, 1695, 325, 7930],
+            "Actual Hrs": [19.7, 9.8, 40.8, 39.8, 40.6, 7.8, 158.5],
+            "Actual UPH": [45.7, 52.0, 52.7, 59.0, 41.7, 41.7, 50.0],
+            "Labor Cost (AED)": ["552", "274", "1,142", "1,114", "1,137", "218", "4,438"],
+        }
+    )
+    shift_wh_df = pd.DataFrame(
+        {
+            "Shift": ["Morning Shift", "Evening Shift", "Night Shift"],
+            "Batches": [7, 7, 2],
+            "Actual Units": [3560, 3735, 635],
+            "Error Rate": ["0.8%", "1.6%", "0.9%"],
+            "Labor Cost (AED)": ["1,968", "1,985", "484"],
+        }
+    )
+
+    w_t1, w_t2 = st.columns(2)
+    with w_t1:
+        st.markdown("**Performance by Activity Type**")
+        st.dataframe(act_wh_df, use_container_width=True, hide_index=True)
+    with w_t2:
+        st.markdown("**Performance by Shift**")
+        st.dataframe(shift_wh_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Zones, Docks & Team Lead Rollup View")
+    col_zn_v1, col_zn_v2 = st.columns([1.35, 1])
+    with col_zn_v1:
+        render_image_safe(
+            "ZONES.png",
+            "Zones_&_Teams Tab — Zone/Dock Assignments, Team Leads & Rollups",
+            fallback_path=GITHUB_WH_ZONES_URL,
+        )
+    with col_zn_v2:
+        st.markdown(
+            """
+            ### Workbook Structure & Guardrails
+- **5 Integrated Tabs:** `Dashboard`, `Start_Here`, `Task_&_Shift_Log` (pre-wired across `Rows 6–505`), `Zones_&_Teams`, and `Settings_&_Targets`.
+- **Activity Coverage:** Tracks `Receiving`, `Put-Away`, `Order Picking`, `Packing`, `Dispatch Loading`, and `Cycle Count` across `Morning Shift`, `Evening Shift`, and `Night Shift`.
+- **Safe Editing Rules:** Light-blue cells capture manual entries and settings; formula columns calculate `Actual UPH`, `Labor Cost (AED)`, and status badges automatically.
+            """
+        )
+
+    st.markdown("---")
+    render_cta_buttons("customizing or licensing the Warehouse & Dispatch Productivity Tracker")
+
+# ==============================================================================
+# 3B. SHIPMENT & DELIVERY SLA TRACKER (EXCEL BI)
+# ==============================================================================
+elif section == "Shipment & Delivery SLA Tracker (Excel BI)":
+    render_section_header(
+        "Excel BI & SLA Governance",
+        "Shipment & Delivery SLA Tracker Command Center",
+        f"5-tab Excel workbook (`{SLA_TEMPLATE_FILENAME}`) built for up to 500 shipments across Dashboard, Start_Here, Shipments_Log, Carriers_&_Routes, and Settings_&_KPIs.",
+    )
+
+    st.markdown(f"[Open Repository on GitHub]({GITHUB_SLA_REPO_URL}) • [View `{SLA_TEMPLATE_FILENAME}` on GitHub]({GITHUB_SLA_FILE_URL})")
+
+    s_k1, s_k2, s_k3, s_k4 = st.columns(4)
+    s_k1.metric("Total Shipments Logged", "16")
+    s_k2.metric("On-Time Delivery (OTD %)", "62.5% (Target: 92.0%)")
+    s_k3.metric("Delayed / At-Risk", "6 Shipments (0.8d Avg Delay)")
+    s_k4.metric("Total Freight Spend", "241,350 AED")
+
+    st.markdown("---")
+    st.subheader("Executive Dashboard KPIs, Tables & Visual Analytics")
+    col_sl_v1, col_sl_v2 = st.columns(2)
+    with col_sl_v1:
+        render_image_safe(
+            "dashboard5.png",
+            "Dashboard Top View — Executive KPIs, Transport Mode & SLA Status Breakdown",
+            fallback_path=GITHUB_SLA_DASHBOARD5_URL,
+        )
+    with col_sl_v2:
+        render_image_safe(
+            "dashboard6.png",
+            "Dashboard Bottom View — Delay Root Cause Breakdown & Column Charts",
+            fallback_path=GITHUB_SLA_DASHBOARD6_URL,
+        )
+
+    st.markdown("---")
+    st.subheader("Transport Mode & SLA Status Performance (Sample Log)")
+    mode_sla_df = pd.DataFrame(
+        {
+            "Transport Mode": ["Road", "Sea", "Air", "Rail", "Total / Overall"],
+            "Shipments": [6, 5, 3, 2, 16],
+            "On-Time %": ["83.3%", "40.0%", "100.0%", "0.0%", "62.5%"],
+            "Avg Delay (d)": [0.2, 1.6, 0.0, 2.0, 0.8],
+            "Freight Cost (AED)": ["44,250", "120,000", "59,400", "17,700", "241,350"],
+        }
+    )
+    status_sla_df = pd.DataFrame(
+        {
+            "SLA Status": ["ON TIME", "AT RISK", "DELAYED", "CANCELLED", "Total"],
+            "Count": [10, 3, 3, 0, 16],
+            "Share (%)": ["62.5%", "18.8%", "18.8%", "0.0%", "100.0%"],
+            "Freight Cost (AED)": ["157,300", "28,050", "56,000", "0", "241,350"],
+        }
+    )
+
+    t_m1, t_m2 = st.columns(2)
+    with t_m1:
+        st.markdown("**Performance by Transport Mode**")
+        st.dataframe(mode_sla_df, use_container_width=True, hide_index=True)
+    with t_m2:
+        st.markdown("**Performance by SLA Status**")
+        st.dataframe(status_sla_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Delay Root Cause Breakdown (6 Delayed / At-Risk Shipments)")
+    root_cause_df = pd.DataFrame(
+        {
+            "Delay Root Cause": [
+                "Port / Terminal Congestion",
+                "Customs & Clearance",
+                "Weather / Route Disruption",
+                "Carrier / Fleet Delay",
+                "Documentation / Dispatch",
+            ],
+            "Shipments": [2, 1, 1, 1, 1],
+            "Total Delay (d)": [7, 1, 3, 1, 0],
+            "Freight Affected (AED)": ["40,400", "14,200", "15,600", "4,750", "11,200"],
+        }
+    )
+    st.dataframe(root_cause_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("User Guide (`Start_Here`) & SLA Settings (`Settings_&_KPIs`)")
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        render_image_safe(
+            "starthere7.png",
+            "Start_Here Tab — Color-Coding Rules & 5-Tab Workbook Directory",
+            fallback_path=GITHUB_SLA_STARTHERE7_URL,
+        )
+    with col_g2:
+        render_image_safe(
+            "setting4.png",
+            "Settings_&_KPIs Tab — Grace Buffer, At-Risk Window, Target SLA & Dropdown Lists",
+            fallback_path=GITHUB_SLA_SETTING4_URL,
+        )
+
+    st.markdown(
+        """
+        ### Workbook Structure & Guardrails
+- **5 Integrated Tabs:** `Dashboard`, `Start_Here`, `Shipments_Log` (pre-wired for `Rows 6–505`), `Carriers_&_Routes`, and `Settings_&_KPIs`.
+- **Safe Editing Rules:** Blue shaded cells with blue text capture manual inputs; formula columns calculate transit days, ETA variance, delay days, and SLA status automatically without overwriting with static text.
+- **Configurable Thresholds:** Defaults to `0` days on-time grace buffer, `1` day at-risk warning window, `92.0%` target OTD SLA, `500` row capacity, and `AED` reporting currency.
+        """
+    )
+
+    st.markdown("---")
+    render_cta_buttons("customizing or licensing the Shipment & Delivery SLA Tracker Template")
+
+# ==============================================================================
+# 4. INVENTORY COMMAND CENTER (EXCEL BI)
+# ==============================================================================
+elif section == "Inventory Command Center (Excel BI)":
+    render_section_header(
+        "Excel BI & Stock Control",
+        "Supply Chain & Inventory Command Center",
+        "5-tab Excel workbook (Start_Here, Dashboard, Inventory_Master, Stock_Movements, Suppliers_&_Settings) designed for up to 500 SKUs and 500 movement logs.",
+    )
+
+    ic1, ic2, ic3, ic4 = st.columns(4)
+    ic1.metric("Total Inventory Value", "$12,010.00")
+    ic2.metric("Active SKUs Tracked", "8")
+    ic3.metric("Reorder Alerts", "3 (37.5%)")
+    ic4.metric("Out of Stock SKUs", "1 (12.5%)")
+
+    st.markdown("---")
+    st.subheader("Dashboard KPIs, Charts & Reorder Exposure")
+    col_ic_v1, col_ic_v2 = st.columns(2)
+    with col_ic_v1:
+        render_image_safe(
+            "dashboard1.png",
+            "Dashboard Top View — KPI Summary, Category Valuation & Stock Health Charts",
+        )
+    with col_ic_v2:
+        render_image_safe(
+            "dashboard2.png",
+            "Dashboard Bottom View — Valuation by Category & Reorder Exposure Table",
+        )
+
+    st.markdown("---")
+    st.subheader("Category Valuation & Stock Health Reference Table")
+    cat_summary_df = pd.DataFrame(
+        {
+            "Category": ["Raw Materials", "Packaging", "Safety Gear", "Spare Parts", "Finished Goods", "Total Inventory"],
+            "SKU Count": [1, 3, 2, 2, 0, 8],
+            "Total Value": ["$360.00", "$5,040.00", "$1,900.00", "$4,710.00", "$0.00", "$12,010.00"],
+        }
+    )
+    st.dataframe(cat_summary_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Suppliers & Master Settings Configuration")
+    col_sup_v1, col_sup_v2 = st.columns([1.35, 1])
+    with col_sup_v1:
+        render_image_safe(
+            "supplier.png",
+            "Suppliers_&_Settings Tab — Supplier Directory, Movement Types & Category Lists",
+        )
+    with col_sup_v2:
+        st.markdown(
+            """
+            ### Workbook Architecture & Guardrails
+- **5 Integrated Tabs:** `Start_Here`, `Dashboard`, `Inventory_Master`, `Stock_Movements`, and `Suppliers_&_Settings`.
+- **Safe Editing Rules:** Soft blue cells capture user inputs; formula cells calculate stock balances, `HEALTHY` / `REORDER NOW` / `OUT OF STOCK` status badges, valuation, and recommended order units (`122` total units in sample data).
+- **Dropdown Validation:** Supplier IDs (`SUP-01` to `SUP-05`), categories, and movement types (`Inbound`, `Outbound`, `Adjustment`) stay consistent across sheets.
+            """
+        )
+
+    st.markdown("---")
+    render_cta_buttons("customizing or licensing the Supply Chain & Inventory Command Center template")
+
+# ==============================================================================
+# 5. UAE 55-YEAR ECONOMIC TRAJECTORY
+# ==============================================================================
+elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
+    render_section_header(
+        "Macroeconomic Modeling",
+        "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)",
+        "Eid Al Etihad 55 macroeconomic modeling, CAGR benchmarking & innovation milestones | Python (pandas, numpy, scipy) & NG Advisory Co.",
+    )
+
+    gdp_df = pd.DataFrame(
+        {
+            "Phase": [
+                "Phase 1: Union & Early Infrastructure",
+                "Phase 2: Consolidation & Diversification",
+                "Phase 3: Global Hub & Infrastructure Scaling",
+                "Phase 4: Knowledge, Space & AI Pivot",
+                "Phase 5: AI-Driven Year 55 Trajectory",
+            ],
+            "Start Year": [1971, 1980, 1990, 2008, 2020],
+            "End Year": [1980, 1990, 2008, 2020, 2026],
+            "Start GDP (USD B)": [1.2, 43.6, 50.0, 315.5, 349.5],
+            "End GDP (USD B)":
