@@ -5,11 +5,24 @@ from urllib.parse import quote
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingClassifier, RandomForestRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+try:
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import GradientBoostingClassifier, RandomForestRegressor
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+    SKLEARN_AVAILABLE = True
+except ModuleNotFoundError:
+    ColumnTransformer = None  # type: ignore[assignment]
+    GradientBoostingClassifier = None  # type: ignore[assignment]
+    RandomForestRegressor = None  # type: ignore[assignment]
+    SimpleImputer = None  # type: ignore[assignment]
+    Pipeline = None  # type: ignore[assignment]
+    OneHotEncoder = None  # type: ignore[assignment]
+    StandardScaler = None  # type: ignore[assignment]
+    SKLEARN_AVAILABLE = False
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
@@ -319,7 +332,9 @@ def engineer_freight_pre_transit_features(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def build_freight_preprocessor(num_cols: list[str], cat_cols: list[str]) -> ColumnTransformer:
+def build_freight_preprocessor(num_cols: list[str], cat_cols: list[str]):
+    if not SKLEARN_AVAILABLE:
+        return None
     return ColumnTransformer(
         transformers=[
             (
@@ -344,7 +359,7 @@ def build_freight_preprocessor(num_cols: list[str], cat_cols: list[str]) -> Colu
 
 @st.cache_resource
 def fit_freight_what_if_models():
-    if not FREIGHT_DATA_PATH.exists():
+    if not SKLEARN_AVAILABLE or not FREIGHT_DATA_PATH.exists():
         return None, None, []
 
     raw = pd.read_csv(FREIGHT_DATA_PATH)
@@ -1794,47 +1809,75 @@ elif section == "Foundational BI Suite (Pharmacy & Retail)":
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
-        "Interactive Simulation & ML Engine",
         "Multi-Modal Freight Risk, Lead-Time & Anomaly Engine",
-        "Instant artifact view from freight_risk_engine/artifacts/, self-contained preprocessing pipeline, and interactive what-if scenario scoring.",
+        "NG Advisory Co. — Freight Risk, Lead-Time & Anomaly Engine",
+        "End-to-end modeling on global_supply_chain_risk_2026.csv (5,000 shipments, 2024-01-01 to 2025-12-31): lead-time regression, disruption threshold tuning, IsolationForest P1/P2/P3 escalation, econometric checks, and out-of-time XGBClassifier validation.",
+    )
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(
+        '<div class="metric-card"><div class="metric-label">Shipments & Baseline Rate</div><div class="metric-value">5,000 | 61.26%</div></div>',
+        unsafe_allow_html=True,
+    )
+    k2.markdown(
+        '<div class="metric-card"><div class="metric-label">RF (Depth=18, Leaf=3)</div><div class="metric-value">1.16d MAE | 0.9953 R²</div></div>',
+        unsafe_allow_html=True,
+    )
+    k3.markdown(
+        '<div class="metric-card"><div class="metric-label">IsolationForest (c=0.08)</div><div class="metric-value">400 Anomalies (P1: 1,776)</div></div>',
+        unsafe_allow_html=True,
+    )
+    k4.markdown(
+        '<div class="metric-card"><div class="metric-label">Out-of-Time XGBoost</div><div class="metric-value">0.8041 AUC | 0.8840 PR</div></div>',
+        unsafe_allow_html=True,
     )
 
     scored_df, queue_df, memo_text, bench_data = load_freight_risk_artifacts()
     reg_pipe, clf_pipe, freight_cols = fit_freight_what_if_models()
 
-    sim_tab1, sim_tab2, sim_tab3 = st.tabs([
+    sim_tab1, sim_tab2, sim_tab3, sim_tab4 = st.tabs([
         "Scored Shipments & Tiers",
         "What-If Scenario Simulator",
-        "Benchmarks & Quick Threshold Check",
+        "Model & Econometric Benchmarks",
+        "Quick Threshold Check",
     ])
 
     with sim_tab1:
+        st.subheader("Multi-Signal Escalation Tiers (5,000 Shipments)")
+        tier_summary_df = pd.DataFrame(
+            {
+                "Escalation Tier": ["High-Risk Escalation (P1)", "Watchlist (P2)", "Normal (P3)"],
+                "Shipments": ["1,776 (35.52%)", "949 (18.98%)", "2,275 (45.50%)"],
+                "Mean Actual Lead Time": ["40.2049 d", "11.1697 d", "6.4936 d"],
+                "Mean Pred Lead Time": ["40.1066 d", "11.1708 d", "6.5295 d"],
+                "Mean Pred Disruption Prob": ["0.8991", "0.4865", "0.2837"],
+                "Mean Anomaly Score": ["0.4072", "0.3973", "0.3600"],
+                "Actual Disruption Rate": ["0.9285", "0.5901", "0.3754"],
+            }
+        )
+        st.dataframe(tier_summary_df, use_container_width=True, hide_index=True)
+
+        st.markdown("---")
         if scored_df.empty:
             st.info(
                 "`freight_risk_engine/artifacts/scored_shipments.csv` was not found in the current working directory. "
-                "You can still test live scenarios in the **What-If Scenario Simulator** tab."
+                "Use **What-If Scenario Simulator** to score custom shipments live."
             )
         else:
-            k1, k2, k3, k4 = st.columns(4)
-            k1.metric("Scored Shipments", f"{len(scored_df):,}")
-            if "escalation_tier" in scored_df.columns:
-                p1_n = int(scored_df["escalation_tier"].astype(str).str.contains("P1|High", case=False, na=False).sum())
-                k2.metric("High-Risk Escalation (P1)", f"{p1_n:,}")
-            if "pred_lead_time_days" in scored_df.columns:
-                k3.metric("Mean Predicted Lead Time", f"{scored_df['pred_lead_time_days'].mean():.2f} d")
-            if "pred_disruption_prob" in scored_df.columns:
-                k4.metric("Mean Disruption Prob", f"{scored_df['pred_disruption_prob'].mean():.1%}")
-
-            st.subheader("Scored Shipments Preview")
+            st.subheader("Scored Shipments Artifact (`scored_shipments.csv`)")
             st.dataframe(scored_df.head(200), use_container_width=True, hide_index=True)
 
             if not queue_df.empty:
-                st.subheader("High-Risk Triage Queue")
+                st.subheader("High-Risk Triage Queue (`high_risk_triage_queue.csv`)")
                 st.dataframe(queue_df.head(100), use_container_width=True, hide_index=True)
 
     with sim_tab2:
-        st.subheader("What-If Shipment Scenario Scoring")
-        if reg_pipe is None or clf_pipe is None:
+        st.subheader("Interactive What-If Scenario Simulator")
+        if not SKLEARN_AVAILABLE:
+            st.warning(
+                "`scikit-learn` is not installed in this environment. Add `scikit-learn` to `requirements.txt` and reboot the app to enable live scenario scoring."
+            )
+        elif reg_pipe is None or clf_pipe is None:
             st.warning("`global_supply_chain_risk_2026.csv` was not found in the current working directory.")
         else:
             c1, c2, c3 = st.columns(3)
@@ -1851,7 +1894,7 @@ elif section == "Data Products & Risk Simulation":
                 w_fuel = st.slider("Fuel Price Index", 50.0, 200.0, 115.0, 1.0, key="fr_fuel")
                 w_geo = st.slider("Geopolitical Risk Score", 0.0, 10.0, 6.0, 0.1, key="fr_geo")
                 w_rel = st.slider("Carrier Reliability Score", 0.1, 1.0, 0.75, 0.01, key="fr_rel")
-                w_thresh = st.slider("Disruption Threshold", 0.25, 0.75, 0.40, 0.05, key="fr_thresh")
+                w_thresh = st.slider("Disruption Threshold", 0.35, 0.60, 0.40, 0.05, key="fr_thresh")
 
             row_df = pd.DataFrame([{
                 "Date": "2025-11-15",
@@ -1892,6 +1935,58 @@ elif section == "Data Products & Risk Simulation":
             m3.metric("Escalation Tier", est_tier)
 
     with sim_tab3:
+        st.subheader("Track 1 — Lead_Time_Days Regression Variants (111 Features)")
+        rf_bench_df = pd.DataFrame(
+            {
+                "Model Variant": [
+                    "RF Baseline (unconstrained)",
+                    "RF Leaf=3",
+                    "RF Leaf=5",
+                    "RF Depth=18, Leaf=3",
+                ],
+                "Train MAE": [0.3954, 0.5467, 0.7518, 0.5467],
+                "Test MAE": [1.1584, 1.1604, 1.2325, 1.1600],
+                "Train RMSE": [0.7510, 1.0619, 1.4876, 1.0623],
+                "Test RMSE": [2.1694, 2.1701, 2.3313, 2.1696],
+                "RMSE Gap": [1.4184, 1.1082, 0.8437, 1.1073],
+                "Train R²": [0.9994, 0.9989, 0.9977, 0.9989],
+                "Test R²": [0.9953, 0.9953, 0.9946, 0.9953],
+            }
+        )
+        st.dataframe(rf_bench_df, use_container_width=True, hide_index=True)
+
+        st.subheader("Track 2 — Disruption Threshold Audit (0.50 Benchmark vs. 0.40 Operating Point)")
+        clf_bench_df = pd.DataFrame(
+            {
+                "Model": [
+                    "LogisticRegression (@ 0.50)",
+                    "LogisticRegression (@ 0.40)",
+                    "GradientBoosting (@ 0.50)",
+                    "GradientBoosting (@ 0.40)",
+                    "RandomForestClassifier (@ 0.50)",
+                ],
+                "ROC-AUC": ["0.8291", "0.8291", "0.8243", "0.8243", "0.8121"],
+                "Precision": ["0.8731", "0.7323", "0.7803", "0.7248", "0.8159"],
+                "Recall": ["0.6623", "0.8613", "0.7765", "0.8809", "0.7015"],
+                "F1": ["0.7532", "0.7916", "0.7784", "0.7953", "0.7544"],
+            }
+        )
+        st.dataframe(clf_bench_df, use_container_width=True, hide_index=True)
+
+        st.markdown(
+            """
+- **Econometric & Out-of-Time Checks:** Non-hurricane `Logit` (`n = 4,010`, Pseudo R² = `0.1550`) confirms `Storm` odds ratio `8.0268`, `Fog` `1.6088`, `Geopolitical_Risk_Score` `1.2634`, and `Carrier_Reliability_Score` `0.2267` (all `p < 0.0001`). Out-of-time `XGBClassifier` (`2025-08-12` to `2025-12-31`, `best_iteration = 136`) achieves `0.8041` ROC-AUC, `0.8840` PR-AUC, `71.10%` accuracy, and `0.7664` F1.
+            """
+        )
+
+        if bench_data:
+            st.subheader("Saved Benchmarks (`model_benchmarks.json`)")
+            st.json(bench_data)
+        if memo_text:
+            st.subheader("Executive Briefing (`executive_briefing.md`)")
+            st.markdown(memo_text)
+
+    with sim_tab4:
         risk_slider = st.slider(
             "Select Late Delivery Risk Threshold Factor",
             min_value=0.0,
@@ -1907,13 +2002,6 @@ elif section == "Data Products & Risk Simulation":
             st.success(
                 f"✅ Optimal Risk Threshold ({risk_slider:.2f}): Fulfillment operations running smoothly within target thresholds."
             )
-
-        if bench_data:
-            st.subheader("Model Benchmarks (`model_benchmarks.json`)")
-            st.json(bench_data)
-        if memo_text:
-            st.subheader("Executive Briefing (`executive_briefing.md`)")
-            st.markdown(memo_text)
 
     st.markdown("---")
     render_cta_buttons("building a custom risk simulation or KPI tracker")
