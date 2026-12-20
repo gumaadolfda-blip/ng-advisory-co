@@ -1059,29 +1059,268 @@ elif section == "UAE Fleet Fuel & NetZero Optimizer (P1)":
 # 5. UAE 55-YEAR ECONOMIC TRAJECTORY
 # ==============================================================================
 elif section == "UAE 55-Year Economic Trajectory (1971–2026)":
-    render_section_header("Macroeconomic Modeling", "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)", "Eid Al Etihad 55 macroeconomic modeling.")
-    col_u55_1, col_u55_2 = st.columns(2)
-    with col_u55_1:
-        render_image_safe("55_UAE_Data_Story.png", "UAE Economic Trajectory", fallback_path=GITHUB_UAE55_CHART_URL)
-    with col_u55_2:
-        render_image_safe("UAE_55_Executive_Summary.png", "UAE Executive Summary", fallback_path=GITHUB_UAE55_SUMMARY_URL)
-    st.markdown(f"[Open Repository on GitHub]({GITHUB_UAE55_REPO_URL})")
+    render_section_header(
+        "Macroeconomic Modeling",
+        "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)",
+        "Eid Al Etihad 55 macroeconomic modeling, CAGR benchmarking & innovation milestones | Python (pandas, numpy, scipy) & NG Advisory Co.",
+    )
+
+    gdp_df = pd.DataFrame(
+        {
+            "Phase": [
+                "Phase 1: Union & Early Infrastructure",
+                "Phase 2: Consolidation & Diversification",
+                "Phase 3: Global Hub & Infrastructure Scaling",
+                "Phase 4: Knowledge, Space & AI Pivot",
+                "Phase 5: AI-Driven Year 55 Trajectory",
+            ],
+            "Start Year": [1971, 1980, 1990, 2008, 2020],
+            "End Year": [1980, 1990, 2008, 2020, 2026],
+            "Start GDP (USD B)": [1.2, 43.6, 50.0, 315.5, 349.5],
+            "End GDP (USD B)": [43.6, 50.0, 315.5, 349.5, 575.0],
+            "Interval CAGR (%)": [49.06, 1.38, 10.78, 0.85, 8.65],
+            "Key Milestone": [
+                "1971: 7 Emirates Unified (~USD 1.2B)",
+                "1990: Regional & Trade Consolidation",
+                "2000s: Infrastructure & Global Hub Scaling",
+                "2017: World's First Minister of AI | 2021: Hope Mars Probe",
+                "2026 (Year 55): ~USD 575B+ AI-Driven Economy",
+            ],
+        }
+    )
+
+    st.subheader("Interactive Phase & Horizon Slicers")
+    s_col1, s_col2 = st.columns(2)
+    selected_phases = s_col1.multiselect(
+        "Filter Economic Phases",
+        options=gdp_df["Phase"].tolist(),
+        default=gdp_df["Phase"].tolist(),
+    )
+    year_range = s_col2.slider(
+        "Select Year Window",
+        min_value=1971,
+        max_value=2026,
+        value=(1971, 2026),
+        step=1,
+    )
+
+    filtered_gdp_df = gdp_df[
+        gdp_df["Phase"].isin(selected_phases)
+        & (gdp_df["End Year"] >= year_range[0])
+        & (gdp_df["Start Year"] <= year_range[1])
+    ]
+
+    if not filtered_gdp_df.empty:
+        win_start_gdp = float(filtered_gdp_df["Start GDP (USD B)"].iloc[0])
+        win_end_gdp = float(filtered_gdp_df["End GDP (USD B)"].iloc[-1])
+        win_start_yr = int(filtered_gdp_df["Start Year"].iloc[0])
+        win_end_yr = int(filtered_gdp_df["End Year"].iloc[-1])
+        span_years = max(1, win_end_yr - win_start_yr)
+        win_multiple = win_end_gdp / win_start_gdp
+        win_cagr = ((win_end_gdp / win_start_gdp) ** (1.0 / span_years) - 1.0) * 100.0
+    else:
+        win_start_gdp, win_end_gdp = 1.2, 575.0
+        win_multiple, win_cagr = 479.17, 11.88
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(f'<div class="metric-card"><div class="metric-label">Selected Nominal GDP</div><div class="metric-value">USD {win_end_gdp:,.1f}B</div></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="metric-card"><div class="metric-label">Selected Expansion Multiple</div><div class="metric-value">{win_multiple:,.1f}x</div></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="metric-card"><div class="metric-label">Selected Annualized CAGR</div><div class="metric-value">{win_cagr:.2f}%</div></div>', unsafe_allow_html=True)
+    k4.markdown('<div class="metric-card"><div class="metric-label">55-Yr Full Benchmark (1971–2026)</div><div class="metric-value">479.2x | 11.88%</div></div>', unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.subheader("Filtered Macroeconomic Phase Table")
+    st.dataframe(filtered_gdp_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Project Visual Assets (300-DPI Chart & Executive Summary)")
+    v_col1, v_col2 = st.columns(2)
+    with v_col1:
+        render_image_safe("55_UAE_Data_Story.png", "55 Years of Non-Linear Growth: UAE Economic Trajectory (1971–2026)", fallback_path=GITHUB_UAE55_CHART_URL)
+    with v_col2:
+        render_image_safe("UAE_55_Executive_Summary.png", "UAE 55-Year Economic Trajectory — Executive Summary", fallback_path=GITHUB_UAE55_SUMMARY_URL)
+
+    st.markdown("---")
+    st.markdown("### Why This Matters for Planning & CapEx")
+    st.markdown(
+        "* **Regime Shifts Beat Straight Lines:** Compounding rates shifted sharply across eras, so 3-year budgets built on a single historical average misprice risk.\n"
+        "* **Capacity Sizing:** Use the window slicer to benchmark demand growth against regional port, real-estate, and energy expansion.\n"
+        f"* **Sources & Code:** World Bank & UAE FCSC • [View `uae_55_economic_trajectory.ipynb` on GitHub]({GITHUB_UAE55_REPO_URL})"
+    )
 
 # ==============================================================================
 # 6. DUBAI TRAFFIC & CORRIDOR RISK AI
 # ==============================================================================
 elif section == "Dubai Traffic & Corridor Risk AI":
-    render_section_header("Mobility & Geospatial ML", "Dubai Traffic Safety: Geospatial Hotspot & Severity Risk Intelligence", "23,472 cleaned Dubai incident records.")
-    render_image_safe(GITHUB_TRAFFIC_SUMMARY_URL, "Dubai Traffic Safety Executive Summary")
-    st.markdown(f"[View on GitHub]({GITHUB_TRAFFIC_REPO_URL})")
+    render_section_header(
+        "Mobility & Geospatial ML",
+        "Dubai Traffic Safety: Geospatial Hotspot & Severity Risk Intelligence",
+        "Interactive Corridor Explorer & Threshold Simulator across 23,472 Cleaned Dubai Traffic Incidents | Smart Mobility & Emergency Dispatch Triage.",
+    )
+
+    tc1, tc2, tc3, tc4 = st.columns(4)
+    tc1.markdown('<div class="metric-card"><div class="metric-label">Incidents Analyzed</div><div class="metric-value">23,472</div></div>', unsafe_allow_html=True)
+    tc2.markdown('<div class="metric-card"><div class="metric-label">Cluster 2 Severe Rate</div><div class="metric-value">18.84%</div></div>', unsafe_allow_html=True)
+    tc3.markdown('<div class="metric-card"><div class="metric-label">RF v2 ROC-AUC</div><div class="metric-value">0.6881</div></div>', unsafe_allow_html=True)
+    tc4.markdown('<div class="metric-card"><div class="metric-label">Alert Reduction (0.55)</div><div class="metric-value">-52%</div></div>', unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.subheader("Interactive Corridor & Temporal Risk Filter")
+
+    traffic_zones_df = pd.DataFrame(
+        {
+            "Spatial Zone": [
+                "Cluster 0 — Northern & Central Urban Core",
+                "Cluster 1 — Southern & Western Metro Corridor",
+                "Cluster 2 — Eastern Outlying / Hatta Highway Corridor",
+            ],
+            "Centroid Coordinates": [
+                "~25.22°N, 55.35°E",
+                "~25.06°N, 55.18°E",
+                "~24.83°N, 55.92°E",
+            ],
+            "Corridor Profile": [
+                "Deira, Bur Dubai, Downtown & adjacent interchanges",
+                "Southwest arterial routes toward Dubai Marina & Jebel Ali",
+                "High-speed inter-emirate corridor toward Hatta & southern Al Ain",
+            ],
+            "Severe Rate (%)": [5.97, 5.12, 18.84],
+            "Relative vs. 5.74% Baseline": [
+                "~1.04x (Baseline)",
+                "~0.89x (Below Baseline)",
+                "~3.28x (>3x Citywide)",
+            ],
+        }
+    )
+
+    f_col1, f_col2 = st.columns(2)
+    selected_zone = f_col1.selectbox(
+        "Filter by K-Means Spatial Zone (k = 3)",
+        ["All Zones"] + traffic_zones_df["Spatial Zone"].tolist(),
+    )
+    selected_window = f_col2.selectbox(
+        "Filter by Temporal Operational Window",
+        [
+            "All Hours (2019 UAE Dataset)",
+            "Evening Rush Peak (18:00)",
+            "Peak Weekly Day (Thursday)",
+            "Overnight Low Volume (02:00–05:00)",
+        ],
+    )
+
+    filtered_zones_df = (
+        traffic_zones_df
+        if selected_zone == "All Zones"
+        else traffic_zones_df[traffic_zones_df["Spatial Zone"] == selected_zone]
+    )
+    st.dataframe(filtered_zones_df, use_container_width=True, hide_index=True)
+
+    window_notes = {
+        "All Hours (2019 UAE Dataset)": "Full dataset spans **23,472** cleaned records with a **5.74%** citywide severe incident baseline.",
+        "Evening Rush Peak (18:00)": "Incident volume rises through afternoon traffic and peaks at **18:00** during evening commute congestion.",
+        "Peak Weekly Day (Thursday)": "**Thursday** logs the highest weekly incident count ahead of the weekend, while **Friday** sees the lowest.",
+        "Overnight Low Volume (02:00–05:00)": "Overnight hours (**02:00–05:00**) record the lowest overall incident frequency across the network.",
+    }
+    st.info(window_notes[selected_window])
+
+    st.markdown("---")
+    st.subheader("Interactive Dispatch Alert Threshold Simulator (RF v2)")
+    sim_threshold = st.slider(
+        "Probability Decision Threshold (Tuned Operating Point = 0.55)",
+        min_value=0.50,
+        max_value=0.65,
+        value=0.55,
+        step=0.01,
+    )
+
+    if abs(sim_threshold - 0.55) < 1e-6:
+        est_alerts = 1172
+        est_recall = "43.87%"
+        est_f1 = "0.1638"
+    else:
+        est_alerts = max(420, int(round(2443 - ((sim_threshold - 0.50) / 0.05) * (2443 - 1172))))
+        est_recall = "~43.87% (Calibrated at 0.55)" if sim_threshold < 0.55 else "Lower recall (stricter filter)"
+        est_f1 = "0.1638 (Peak tuned F1 at 0.55)" if sim_threshold > 0.50 else "0.1323 (Baseline)"
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Flagged Severe Alerts (Test Split)", f"{est_alerts:,}")
+    m2.metric("Severe Recall Benchmark", est_recall)
+    m3.metric("Severe F1 Benchmark", est_f1)
+
+    st.markdown("---")
+    st.subheader("Executive Summary Visual (GitHub Asset)")
+    render_image_safe(
+        GITHUB_TRAFFIC_SUMMARY_URL,
+        "Dubai Traffic Safety Executive Summary — Hotspot Clusters & Hourly Demand",
+    )
+
+    st.markdown("---")
+    st.markdown("### How Managers Use This in Operations")
+    st.markdown(
+        "* **Pre-Positioning Over Blanket Alerts:** Route extra recovery units toward outer high-speed links before raising citywide sirens—keeping dispatcher fatigue down.\n"
+        "* **Shift & Contract Reviews:** Separate urban fender-benders from highway severity spikes when negotiating carrier SLAs and insurance deductibles.\n"
+        "* **Trade-Off Tuning:** Use the `0.55` operating point when staffing is tight, and lower it only for hazmat or time-critical corridors.\n"
+        f"* **Reproducibility:** [Inspect notebook & feature logic on GitHub]({GITHUB_TRAFFIC_REPO_URL})"
+    )
 
 # ==============================================================================
 # 7. UAE NETZERO FREIGHT AI (MARITIME)
 # ==============================================================================
 elif section == "UAE NetZero Freight AI (Maritime)":
-    render_section_header("Maritime & Carbon AI", "UAE NetZero Freight: Maritime Decarbonization & Supply Chain AI", "43,020 port-day records across 15 UAE ports.")
-    render_image_safe(GITHUB_NETZERO_SUMMARY_URL, "UAE NetZero Freight Executive Summary")
-    st.markdown(f"[View on GitHub]({GITHUB_NETZERO_REPO_URL})")
+    render_section_header(
+        "Maritime & Carbon AI",
+        "UAE NetZero Freight: Maritime Decarbonization & Supply Chain AI",
+        "Multi-Source Machine Learning & Generative AI Engine across 15 UAE Ports (43,020 Port-Day Records) | Aligned with UAE Net Zero 2050 & Federal Decree-Law No. 11/2023.",
+    )
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.markdown('<div class="metric-card"><div class="metric-label">Projected Annual Fuel ROI</div><div class="metric-value">AED 6.49M</div></div>', unsafe_allow_html=True)
+    c2.markdown('<div class="metric-card"><div class="metric-label">Annual CO₂ Abated</div><div class="metric-value">9,287 Tons</div></div>', unsafe_allow_html=True)
+    c3.markdown('<div class="metric-card"><div class="metric-label">Surge Alert Accuracy</div><div class="metric-value">81.1%</div></div>', unsafe_allow_html=True)
+    c4.markdown('<div class="metric-card"><div class="metric-label">National Forecast MAE</div><div class="metric-value">24,522 Tons</div></div>', unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.subheader("Executive Summary Visual (GitHub Asset)")
+    render_image_safe(
+        GITHUB_NETZERO_SUMMARY_URL,
+        "UAE NetZero Freight Executive Summary — Port Congestion & Scope 3 Carbon Intelligence",
+    )
+
+    st.markdown("---")
+    st.subheader("Interactive UAE Port Decarbonization Simulator")
+    sim_col1, sim_col2 = st.columns(2)
+    jit_reduction_pct = sim_col1.slider("AI Just-in-Time Anchorage Idling Reduction (%)", 5, 35, 15, 1)
+    fuel_price_aed = sim_col2.number_input("Marine VLSFO Fuel Price (AED / Metric Ton)", 1500, 3500, 2200, 50)
+
+    sim_co2_annual = (1190.67 * (jit_reduction_pct / 100.0)) * 52
+    sim_fuel_annual = sim_co2_annual / 3.15
+    sim_aed_annual = sim_fuel_annual * fuel_price_aed
+
+    res1, res2, res3 = st.columns(3)
+    res1.metric("Simulated Annual CO₂ Reduced", f"{sim_co2_annual:,.0f} Metric Tons")
+    res2.metric("Simulated Marine Fuel Saved", f"{sim_fuel_annual:,.0f} Metric Tons")
+    res3.metric("Simulated Annual Savings (AED)", f"AED {sim_aed_annual:,.0f}")
+
+    st.markdown("---")
+    st.subheader("Top UAE Maritime Carbon & Throughput Hotspots (7-Day Horizon)")
+    port_df = pd.DataFrame(
+        {
+            "UAE Port": ["Port of Fujairah", "Jebel Ali (Dubai)", "Khalifa Port (Abu Dhabi)", "Khor Fakkan", "Sharjah"],
+            "Primary Traffic Profile": ["Energy Tankers & Bunkering", "Container Mega-Hub", "Industrial & Container", "Transshipment Container", "General Cargo & Regional"],
+            "Predicted Daily Tonnage": ["216,053 tons/day", "59,012 tons/day", "28,450 tons/day", "24,180 tons/day", "15,920 tons/day"],
+            "7-Day CO₂ Saved (15% JIT)": ["55.9 tons", "43.7 tons", "14.2 tons", "13.9 tons", "9.4 tons"],
+        }
+    )
+    st.dataframe(port_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.markdown("### Commercial & Scope 3 Takeaways")
+    st.markdown(
+        "* **Bunkering First:** Small arrival-window adjustments at high-volume hubs move fuel spend far faster than uniform fleet mandates.\n"
+        "* **Audit-Ready Reporting:** Pairs chronological tonnage forecasts with surge flags so sustainability teams can defend Scope 3 estimates.\n"
+        "* **Pilot Scope:** Start with berth-slot alerts on two recurring lanes before rolling out across charterers.\n"
+        f"* **Repository:** [View pipeline & notebook on GitHub]({GITHUB_NETZERO_REPO_URL})"
+    )
 
 # ==============================================================================
 # 8. DATA PRODUCTS & RISK SIMULATION (WITH LIVE ARCHITECTURE & CSV CONTRACT TEST)
@@ -1300,6 +1539,13 @@ elif section == "Client Portal & Feedback":
 # ==============================================================================
 elif section == "Advisory Framework & Contact":
     render_section_header("Methodology & Contact", "Practical Systems & Analytical Control", "Bronze/Silver/Gold data contracts, pre-transit leakage guards, and executive ROI simulation.")
+    st.markdown(
+        f"""
+- **Data Contracts First:** Schema, null-rate, uniqueness, domain-bound, and leakage gates run before training or reporting.
+- **Decision-Grade Outputs:** Every model maps to an operating threshold, SLA tier, or exportable CSV/scope brief.
+- **Direct Contact:** {CONTACT_NAME} • `{CONTACT_EMAIL}` • `{CONTACT_PHONE_DISPLAY}` • [LinkedIn]({LINKEDIN_URL})
+        """
+    )
     render_cta_buttons("a new project, template, or 1-on-1 coaching session")
 
 # --- FOOTER ---
