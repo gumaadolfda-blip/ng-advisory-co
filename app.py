@@ -1,5 +1,6 @@
 import io
 import json
+import textwrap
 from pathlib import Path
 from urllib.parse import quote
 
@@ -35,167 +36,169 @@ st.set_page_config(
 
 # --- CORPORATE DARK SAAS STYLING (NAVY + SKY + AMBER CREDENTIAL ACCENT) ---
 st.markdown(
-    """
-    <style>
-    .stApp {
-        background-color: #0b0f19;
-        color: #f3f4f6;
-    }
-    .hero-eyebrow {
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: #38bdf8;
-        margin-bottom: 8px;
-    }
-    .hero-title {
-        font-size: 2.5rem;
-        font-weight: 800;
-        color: #ffffff;
-        line-height: 1.16;
-        margin-bottom: 14px;
-    }
-    .hero-subtitle {
-        font-size: 1.05rem;
-        color: #cbd5e1;
-        line-height: 1.62;
-        margin-bottom: 20px;
-        max-width: 960px;
-    }
-    .section-tag {
-        display: inline-block;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #38bdf8;
-        background-color: rgba(56, 189, 248, 0.1);
-        border: 1px solid rgba(56, 189, 248, 0.25);
-        padding: 4px 10px;
-        border-radius: 999px;
-        margin-bottom: 8px;
-    }
-    .metric-card {
-        background-color: #111827;
-        border: 1px solid #1f2937;
-        padding: 18px 20px;
-        border-radius: 12px;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-        height: 100%;
-    }
-    .metric-value {
-        font-size: 1.6rem;
-        font-weight: 700;
-        color: #38bdf8;
-        line-height: 1.25;
-        margin-top: 4px;
-    }
-    .metric-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #9ca3af;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-    }
-    .offer-card {
-        background-color: #111827;
-        border: 1px solid #1f2937;
-        border-top: 3px solid #38bdf8;
-        padding: 20px;
-        border-radius: 12px;
-        margin-bottom: 12px;
-        height: 100%;
-    }
-    .offer-title {
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 6px;
-    }
-    .offer-meta {
-        font-size: 0.85rem;
-        color: #38bdf8;
-        font-weight: 600;
-        margin-bottom: 10px;
-    }
-    .caption-note {
-        font-size: 0.92rem;
-        color: #cbd5e1;
-        margin-top: 6px;
-        line-height: 1.5;
-    }
-    .cred-card {
-        background: linear-gradient(160deg, #111827 0%, #0f172a 100%);
-        border: 1px solid #1f2937;
-        border-left: 4px solid #38bdf8;
-        border-top: 2px solid rgba(245, 158, 11, 0.45);
-        border-radius: 12px;
-        padding: 22px 24px;
-        height: 100%;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-    }
-    .cred-eyebrow {
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #f59e0b;
-        margin-bottom: 6px;
-    }
-    .cred-group-label {
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: #38bdf8;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-bottom: 6px;
-    }
-    .cred-chip {
-        display: inline-block;
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        color: #e0f2fe;
-        padding: 5px 10px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-    }
-    .cred-chip-gold {
-        display: inline-block;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(245, 158, 11, 0.42);
-        color: #fef3c7;
-        padding: 5px 10px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-    }
-    .cta-link {
-        display: inline-block;
-        background-color: #0284c7;
-        color: #ffffff !important;
-        text-decoration: none !important;
-        font-weight: 600;
-        padding: 10px 16px;
-        border-radius: 8px;
-        margin-right: 10px;
-        margin-bottom: 8px;
-        font-size: 0.92rem;
-    }
-    .cta-secondary {
-        display: inline-block;
-        background-color: #111827;
-        color: #e2e8f0 !important;
-        border: 1px solid #334155;
-        text-decoration: none !important;
-        font-weight: 600;
-        padding: 10px 16px;
-        border-radius: 8px;
-        margin-right: 10px;
-        margin-bottom: 8px;
-        font-size: 0.92rem;
-    }
-    </style>
-    """,
+    textwrap.dedent(
+        """
+        <style>
+        .stApp {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .hero-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.16;
+            margin-bottom: 14px;
+        }
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            line-height: 1.62;
+            margin-bottom: 20px;
+            max-width: 960px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .metric-card {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            padding: 18px 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+            height: 100%;
+        }
+        .metric-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #38bdf8;
+            line-height: 1.25;
+            margin-top: 4px;
+        }
+        .metric-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .offer-card {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-top: 3px solid #38bdf8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            height: 100%;
+        }
+        .offer-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .offer-meta {
+            font-size: 0.85rem;
+            color: #38bdf8;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .caption-note {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        .cred-card {
+            background: linear-gradient(160deg, #111827 0%, #0f172a 100%);
+            border: 1px solid #1f2937;
+            border-left: 4px solid #38bdf8;
+            border-top: 2px solid rgba(245, 158, 11, 0.45);
+            border-radius: 12px;
+            padding: 22px 24px;
+            height: 100%;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+        .cred-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #f59e0b;
+            margin-bottom: 6px;
+        }
+        .cred-group-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+        .cred-chip {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+        .cred-chip-gold {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.42);
+            color: #fef3c7;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+        .cta-link {
+            display: inline-block;
+            background-color: #0284c7;
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-right: 10px;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+        }
+        .cta-secondary {
+            display: inline-block;
+            background-color: #111827;
+            color: #e2e8f0 !important;
+            border: 1px solid #334155;
+            text-decoration: none !important;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-right: 10px;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+        }
+        </style>
+        """
+    ).strip(),
     unsafe_allow_html=True,
 )
 
@@ -372,16 +375,16 @@ def render_cta_buttons(default_topic: str = "analytics & dashboard support"):
     mail_body = (
         f"Hi Guma,\n\nI reviewed your portfolio at NG Advisory Co. and would like to connect regarding {default_topic}.\n\nBest regards,"
     )
-    st.markdown(
+    cta_html = textwrap.dedent(
         f"""
         <div>
             <a class="cta-link" href="{make_whatsapp_url(wa_msg)}" target="_blank">Message on WhatsApp</a>
             <a class="cta-secondary" href="{make_mailto_url(f'NG Advisory Co. Inquiry: {default_topic.title()}', mail_body)}">Send Email Inquiry</a>
             <a class="cta-secondary" href="{LINKEDIN_URL}" target="_blank">Connect on LinkedIn</a>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        """
+    ).strip()
+    st.markdown(cta_html, unsafe_allow_html=True)
 
 
 def _is_valid_image_target(target: str | None) -> bool:
@@ -853,28 +856,23 @@ if section == "Home & Overview":
             '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in a diploma and bachelor’s degree, with professional and advanced data analytics and AI credentials applied to practical decision systems.</div>',
             unsafe_allow_html=True,
         )
-     with col_cred:
+    with col_cred:
         cred_html = textwrap.dedent(
             """
             <div class="cred-card">
                 <div class="cred-eyebrow">Verified Credentials &amp; Data Science Profile</div>
-                <h3 style="margin-top:0; margin-bottom:14px; color:#ffffff; font-size:1.35rem;">
-                    Guma Adolf — Founder &amp; Lead Data Architect
-                </h3>
-
+                <h3 style="margin-top:0; margin-bottom:14px; color:#ffffff; font-size:1.35rem;">Guma Adolf — Founder &amp; Lead Data Architect</h3>
                 <div class="cred-group-label">Education</div>
                 <ul style="color:#e2e8f0; font-size:0.93rem; line-height:1.55; margin-top:0; margin-bottom:14px; padding-left:18px;">
                     <li><strong>Bachelor of Science in Data Science &amp; Analytics</strong> — Uganda Christian University (UCU), Jun 2021 – May 2023</li>
                     <li><strong>High School Diploma, Physics</strong> — Kampala International School Uganda (KISU), Feb 2019 – Nov 2020 · <em>Class I (Distinction), CGPA 4.40–5.00</em></li>
                 </ul>
-
                 <div class="cred-group-label">Google Certifications</div>
                 <ul style="color:#e2e8f0; font-size:0.93rem; line-height:1.55; margin-top:0; margin-bottom:16px; padding-left:18px;">
                     <li><strong>Google AI Essentials Specialization</strong> · Issued Nov 2026 · <code>ID: UVAYQHKHSS6E</code></li>
                     <li><strong>Google Advanced Data Analytics Professional Certificate</strong> · Issued Nov 2026 · <code>ID: DS9SU6X0PCRS</code></li>
                     <li><strong>Google Data Analytics Professional Certificate</strong> · Issued May 2026</li>
                 </ul>
-
                 <div class="cred-group-label">Applied Data Science &amp; AI Focus</div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
                     <span class="cred-chip">Python &amp; EDA</span>
@@ -884,15 +882,13 @@ if section == "Home & Overview":
                     <span class="cred-chip">SQL, Excel BI &amp; Power BI</span>
                     <span class="cred-chip-gold">Pre-Transit Leakage Guards</span>
                 </div>
-
                 <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.5; border-top:1px solid #1f2937; padding-top:12px;">
                     <strong>Why Clients &amp; Managers Work With Me:</strong> Every model, dashboard, and Excel workbook is built around a real operational decision—data-contract checks first, honest metrics, and clear ROI or SLA thresholds.
                 </div>
             </div>
             """
         ).strip()
-        st.markdown(cred_html, unsafe_allow_html=True
-        )
+        st.markdown(cred_html, unsafe_allow_html=True)
 
     st.markdown("---")
     render_faq_block()
@@ -961,15 +957,15 @@ elif section == "Offerings & Scope Builder":
     )
 
     st.code(brief_text, language="text")
-    st.markdown(
+    brief_cta = textwrap.dedent(
         f"""
         <div>
             <a class="cta-link" href="{make_whatsapp_url(brief_text)}" target="_blank">Send Scope Brief on WhatsApp</a>
             <a class="cta-secondary" href="{make_mailto_url(f'Scope Inquiry: {track_choice}', brief_text)}">Send Scope Brief via Email</a>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        """
+    ).strip()
+    st.markdown(brief_cta, unsafe_allow_html=True)
 
     st.markdown("---")
     render_faq_block()
