@@ -201,19 +201,19 @@ GITHUB_UAE55_SUMMARY_URL = (
 
 GITHUB_FLEET_NETZERO_REPO_URL = "https://github.com/gumaadolfda-blip/uae-fleet-netzero-optimizer"
 GITHUB_FLEET_NETZERO_RAW_BASE = (
-    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-fleet-netzero-optimizer/main/artifacts/charts"
+    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-fleet-netzero-optimizer"
 )
-GITHUB_P1_BASELINE_CHART_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_corridor_baseline_co2e.png"
-GITHUB_P1_PRIORITY_CHART_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_priority_ranking.png"
-GITHUB_P1_SCENARIO_CO2_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_scenario_emissions_co2e.png"
-GITHUB_P1_SCENARIO_AED_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_scenario_diesel_savings_aed.png"
+GITHUB_P1_BASELINE_CHART_URL = f"{GITHUB_FLEET_NETZERO}/p1_corridor_baseline_co2e.png"
+GITHUB_P1_PRIORITY_CHART_URL = f"{GITHUB_FLEET_NETZERO}/p1_priority_ranking.png"
+GITHUB_P1_SCENARIO_CO2_URL = f"{GITHUB_FLEET_NETZERO}/p1_scenario_emissions_co2e.png"
+GITHUB_P1_SCENARIO_AED_URL = f"{GITHUB_FLEET_NETZERO}/p1_scenario_diesel_savings_aed.png"
 
 GITHUB_APP_REPO_URL = "https://github.com/gumaadolfda-blip/ng-advisory-co"
 FREIGHT_NOTEBOOK_FILENAME = "multi_modal_freight_risk_lead_time_anomaly_engine.ipynb"
 GITHUB_FREIGHT_NOTEBOOK_URL = f"{GITHUB_APP_REPO_URL}/blob/main/{quote(FREIGHT_NOTEBOOK_FILENAME)}"
 
 # --- FREIGHT RISK ENGINE CONSTANTS ---
-FREIGHT_ARTIFACTS_DIR = Path("freight_risk_engine/artifacts")
+FREIGHT_ARTIFACTS_DIR = Path("freight_risk_engine")
 FREIGHT_DATA_PATH = Path("global_supply_chain_risk_2026.csv")
 
 FREIGHT_WEATHER_SEVERITY = {
