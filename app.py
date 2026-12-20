@@ -33,7 +33,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# --- CORPORATE DARK SAAS STYLING ---
+# --- CORPORATE DARK SAAS STYLING (NAVY + SKY + AMBER CREDENTIAL ACCENT) ---
 st.markdown(
     """
     <style>
@@ -124,6 +124,50 @@ st.markdown(
         color: #cbd5e1;
         margin-top: 6px;
         line-height: 1.5;
+    }
+    .cred-card {
+        background: linear-gradient(160deg, #111827 0%, #0f172a 100%);
+        border: 1px solid #1f2937;
+        border-left: 4px solid #38bdf8;
+        border-top: 2px solid rgba(245, 158, 11, 0.45);
+        border-radius: 12px;
+        padding: 22px 24px;
+        height: 100%;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .cred-eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #f59e0b;
+        margin-bottom: 6px;
+    }
+    .cred-group-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #38bdf8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+    }
+    .cred-chip {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #e0f2fe;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+    }
+    .cred-chip-gold {
+        display: inline-block;
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.42);
+        color: #fef3c7;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
     }
     .cta-link {
         display: inline-block;
@@ -791,7 +835,7 @@ if section == "Home & Overview":
     render_section_header(
         "Brand & Workspace Showcase",
         "NG Advisory Co. Identity & Analytical Setup",
-        "Visual highlights from NG Advisory Co., consultation workspaces, and leadership profile.",
+        "Visual highlights from NG Advisory Co., consultation workspaces, and founder credentials.",
     )
 
     col_p1, col_p2 = st.columns(2)
@@ -802,10 +846,52 @@ if section == "Home & Overview":
         render_image_safe("office.jpeg", "NG Advisory Co. Consultation & Analytical Review Setup")
         st.markdown('<div class="caption-note"><strong>Structured Advisory & Coaching:</strong> Focused environment for walkthroughs, dashboard reviews, and practical data problem-solving.</div>', unsafe_allow_html=True)
 
-    col_p3, _ = st.columns(2)
+    col_p3, col_cred = st.columns([1, 1.35])
     with col_p3:
         render_image_safe("Corporate headshot.png", "Guma Adolf — Founder & Lead Data Architect, NG Advisory Co.")
-        st.markdown('<div class="caption-note"><strong>Leadership & Craft:</strong> Google Data Analytics Professional Certificate graduate and ongoing data science & ML learner building practical analytical systems.</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in a diploma and bachelor’s degree, with professional and advanced data analytics and AI credentials applied to practical decision systems.</div>',
+            unsafe_allow_html=True,
+        )
+    with col_cred:
+        st.markdown(
+            """
+            <div class="cred-card">
+                <div class="cred-eyebrow">Verified Credentials &amp; Data Science Profile</div>
+                <h3 style="margin-top:0; margin-bottom:14px; color:#ffffff; font-size:1.35rem;">
+                    Guma Adolf — Founder &amp; Lead Data Architect
+                </h3>
+
+                <div class="cred-group-label">Education</div>
+                <ul style="color:#e2e8f0; font-size:0.93rem; line-height:1.55; margin-top:0; margin-bottom:14px; padding-left:18px;">
+                    <li><strong>Bachelor of Science in Data Science &amp; Analytics</strong> — Uganda Christian University (UCU), Jun 2021 – May 2023</li>
+                    <li><strong>High School Diploma, Physics</strong> — Kampala International School Uganda (KISU), Feb 2019 – Nov 2020 · <em>Class I (Distinction), CGPA 4.40–5.00</em></li>
+                </ul>
+
+                <div class="cred-group-label">Google Certifications</div>
+                <ul style="color:#e2e8f0; font-size:0.93rem; line-height:1.55; margin-top:0; margin-bottom:16px; padding-left:18px;">
+                    <li><strong>Google AI Essentials Specialization</strong> · Issued Nov 2026 · <code>ID: UVAYQHKHSS6E</code></li>
+                    <li><strong>Google Advanced Data Analytics Professional Certificate</strong> · Issued Nov 2026 · <code>ID: DS9SU6X0PCRS</code></li>
+                    <li><strong>Google Data Analytics Professional Certificate</strong> · Issued May 2026</li>
+                </ul>
+
+                <div class="cred-group-label">Applied Data Science &amp; AI Focus</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                    <span class="cred-chip">Python &amp; EDA</span>
+                    <span class="cred-chip">Predictive ML &amp; XGBoost</span>
+                    <span class="cred-chip">Anomaly Detection (IsolationForest)</span>
+                    <span class="cred-chip">Geospatial &amp; K-Means Clustering</span>
+                    <span class="cred-chip">SQL, Excel BI &amp; Power BI</span>
+                    <span class="cred-chip-gold">Pre-Transit Leakage Guards</span>
+                </div>
+
+                <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.5; border-top:1px solid #1f2937; padding-top:12px;">
+                    <strong>Why Clients &amp; Managers Work With Me:</strong> Every model, dashboard, and Excel workbook is built around a real operational decision—data-contract checks first, honest metrics, and clear ROI or SLA thresholds.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.markdown("---")
     render_faq_block()
