@@ -853,8 +853,9 @@ if section == "Home & Overview":
             '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in a diploma and bachelor’s degree, with professional and advanced data analytics and AI credentials applied to practical decision systems.</div>',
             unsafe_allow_html=True,
         )
-    with col_cred:
-        st.markdown(
+    
+               with col_cred:
+        cred_html = textwrap.dedent(
             """
             <div class="cred-card">
                 <div class="cred-eyebrow">Verified Credentials &amp; Data Science Profile</div>
@@ -889,9 +890,9 @@ if section == "Home & Overview":
                     <strong>Why Clients &amp; Managers Work With Me:</strong> Every model, dashboard, and Excel workbook is built around a real operational decision—data-contract checks first, honest metrics, and clear ROI or SLA thresholds.
                 </div>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
+            """
+        ).strip()
+        st.markdown(cred_html, unsafe_allow_html=True)
 
     st.markdown("---")
     render_faq_block()
