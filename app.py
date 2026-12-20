@@ -853,7 +853,7 @@ if section == "Home & Overview":
     with col_p3:
         render_image_safe("Corporate headshot.png", "Guma Adolf — Founder & Lead Data Architect, NG Advisory Co.")
         st.markdown(
-            '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in data scinces, Supply chain & operations analytics, KPI templates & 1-on-1 coaching, turning messey operational data into ready-to-use practical & MLOps tools. Programming & Data (Python, SQL, pandas, Numpy, R, & PostgreSQL) Machine Learning (scikit-learn, TensorFlow, PyTorch, & Jupyter) Deployment & DevOps (Docker, Git, MLflow, & FastAPI) Visualization & BI (Excel, Power BI, Tableau, & Streamlit) data science & decision systems.</div>',
+            '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in data science, Supply chain & operations analytics, KPI templates & 1-on-1 coaching, turning messey operational data into ready-to-use practical & MLOps tools. Programming & Data (Python, SQL, pandas, Numpy, R, & PostgreSQL) Machine Learning (scikit-learn, TensorFlow, PyTorch, & Jupyter) Deployment & DevOps (Docker, Git, MLflow, & FastAPI) Visualization & BI (Excel, Power BI, Tableau, & Streamlit) data science & decision systems.</div>',
             unsafe_allow_html=True,
         )
     with col_cred:
