@@ -199,6 +199,15 @@ GITHUB_UAE55_SUMMARY_URL = (
     "UAE_55_Executive_Summary.png"
 )
 
+GITHUB_FLEET_NETZERO_REPO_URL = "https://github.com/gumaadolfda-blip/uae-fleet-netzero-optimizer"
+GITHUB_FLEET_NETZERO_RAW_BASE = (
+    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-fleet-netzero-optimizer/main/artifacts/charts"
+)
+GITHUB_P1_BASELINE_CHART_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_corridor_baseline_co2e.png"
+GITHUB_P1_PRIORITY_CHART_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_priority_ranking.png"
+GITHUB_P1_SCENARIO_CO2_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_scenario_emissions_co2e.png"
+GITHUB_P1_SCENARIO_AED_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_scenario_diesel_savings_aed.png"
+
 GITHUB_APP_REPO_URL = "https://github.com/gumaadolfda-blip/ng-advisory-co"
 FREIGHT_NOTEBOOK_FILENAME = "multi_modal_freight_risk_lead_time_anomaly_engine.ipynb"
 GITHUB_FREIGHT_NOTEBOOK_URL = f"{GITHUB_APP_REPO_URL}/blob/main/{quote(FREIGHT_NOTEBOOK_FILENAME)}"
@@ -430,21 +439,10 @@ NAV_ITEMS = [
     "Warehouse & Dispatch Productivity (Excel BI)",
     "Shipment & Delivery SLA Tracker (Excel BI)",
     "Inventory Command Center (Excel BI)",
+    "UAE Fleet Fuel & NetZero Optimizer (P1)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
     "UAE NetZero Freight AI (Maritime)",
-    "Commercial & Apparel Supply Chain BI",
-    "Global Freight & Carbon Operations",
-    "UAE Logistics & Operations Capabilities",
-    "Warehouse & Lead-Time Optimization",
-    "Superstore Supply Chain & Profitability",
-    "Global Logistics & Risk Intelligence",
-    "Global CO2 Emissions Analytics",
-    "UAE Energy & Carbon Monoxide Engineering",
-    "Remote Case Study: ROA",
-    "Tableau Public & Wildlife Analytics",
-    "Weather & Lightning Risk Analysis",
-    "Foundational BI Suite (Pharmacy & Retail)",
     "Data Products & Risk Simulation",
     "Client Portal & Feedback",
     "Advisory Framework & Contact",
@@ -573,8 +571,8 @@ if section == "Home & Overview":
     st.markdown("---")
     render_section_header(
         "Featured Flagship Proof",
-        "Highlighted Templates, Macroeconomic & ML Systems",
-        "Direct proof from Warehouse & Dispatch Productivity Tracker, Shipment & Delivery SLA Tracker, Supply Chain & Inventory Command Center, UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+        "Highlighted Templates, Fleet Optimizer, Macroeconomic & ML Systems",
+        "Direct proof from Warehouse & Dispatch Productivity Tracker, Shipment & Delivery SLA Tracker, Supply Chain & Inventory Command Center, UAE Fleet Fuel & NetZero Optimizer (P1), UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
     st.subheader("A0. Warehouse & Dispatch Productivity Command Center (Excel BI)")
@@ -647,6 +645,29 @@ if section == "Home & Overview":
         )
 
     st.markdown("---")
+    st.subheader("A3. UAE Fleet Fuel & NetZero Carbon Cost Optimizer (P1)")
+    p1_m1, p1_m2, p1_m3, p1_m4 = st.columns(4)
+    p1_m1.metric("Baseline Emissions", "8,346.42 t CO2e")
+    p1_m2.metric("Baseline Diesel Spend", "9.37M AED")
+    p1_m3.metric("S3 NetZero Cut", "-15.30% (-1,276.80 t)")
+    p1_m4.metric("S3 Fuel Savings", "1.18M AED (359.38K @ +10%)")
+
+    col_p1_h1, col_p1_h2 = st.columns(2)
+    with col_p1_h1:
+        render_image_safe(
+            "artifacts/charts/p1_scenario_emissions_co2e.png",
+            "UAE Fleet Emissions by Scenario (DEFRA 2026)",
+            fallback_path=GITHUB_P1_SCENARIO_CO2_URL,
+        )
+    with col_p1_h2:
+        render_image_safe(
+            "artifacts/charts/p1_scenario_diesel_savings_aed.png",
+            "Estimated Diesel Cost Savings vs. Baseline (M AED)",
+            fallback_path=GITHUB_P1_SCENARIO_AED_URL,
+        )
+    st.markdown(f"[Open `uae-fleet-netzero-optimizer` on GitHub]({GITHUB_FLEET_NETZERO_REPO_URL})")
+
+    st.markdown("---")
     st.subheader("B. Eid Al Etihad 55: UAE Economic Trajectory (1971–2026)")
     e1, e2, e3, e4 = st.columns(4)
     e1.metric("1971 → 2026 GDP", "USD 1.2B → USD 575.0B+")
@@ -710,71 +731,6 @@ if section == "Home & Overview":
             "UAE NetZero Freight Executive Summary (uae-netzero-freight-ai)",
         )
         st.markdown(f"[Open UAE NetZero Freight Repository on GitHub]({GITHUB_NETZERO_REPO_URL})")
-
-    st.markdown("---")
-    render_section_header(
-        "Featured Dashboard Suite",
-        "Supply Chain, Logistics & UAE Operations Dashboards",
-        "Four core logistics, freight, and operational performance dashboards demonstrating practical KPI design.",
-    )
-
-    col_n1, col_n2 = st.columns(2)
-    with col_n1:
-        render_image_safe(
-            "NG pro1.jpeg",
-            "Project 1: Logistics & Supply Chain Performance Dashboard (Jan–Jun 2024)",
-        )
-        st.markdown(
-            """
-            **Commercial Revenue, Brand Mix & Fulfillment Performance:**
-- Tracks **$77M in total sales** (+2.1% vs. previous period) and **$6.49M in returns** (+1.5% across **4K return records**), led by **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M).
-- Breaks down brand performance across **Pharaoh Denim ($20.8M)**, **Luxor Co. ($19.2M)**, **Nile Wear ($16.0M)**, **Sphinx Kids ($7.1M)**, **Cairo Style ($6.4M)**, **Alex Trend ($4.8M)**, and **Delta Fashion ($2.6M)**, alongside regional sales led by **North America ($28.7M, +8.2%)** and **Middle East ($19.6M, +4.1%)**.
-- Monitors operational execution via **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost ratio**, with transport spend split across **Road ($45.2M / 58.7%)**, **Sea ($18.6M / 24.1%)**, **Air ($8.9M / 11.6%)**, and **Rail ($4.1M / 5.3%)**.
-            """
-        )
-
-    with col_n2:
-        render_image_safe(
-            "NG PRO2.jpeg",
-            "Project 2: Logistics & Supply Chain Dashboard (18.4K Shipments & CO₂ Tracking)",
-        )
-        st.markdown(
-            """
-            **Global Freight Flow, Route SLAs & Carbon Emissions:**
-- Tracks **18.4K total shipments** (+12.5%), **$5.2M total logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%) from Jan–Jun 2024.
-- Maps regional shipment volumes across **Asia (6.1K)**, **North America (4.8K)**, **Europe (3.9K)**, **South America (1.8K)**, **Africa (1.2K)**, and **Oceania (0.6K)**, paired with end-to-end flow metrics across **Suppliers** (98% on-time), **Warehouses** (96% in-stock), **Transportation** (92% on-time), and **Customers** (94% on-time).
-- Evaluates category inventory levels (**Apparel 8.2M**, **Electronics 6.5M**, **Home & Living 5.1M**, **Beauty & Care 3.4M**, **Sports 2.8M**, **Toys 2.1M**), top suppliers such as **Pharaoh Denim** (4,812 orders, 96.4% on-time, 5-day lead time), major shipping corridors (**Shanghai → Los Angeles**, **Hamburg → New York**, **Dubai → London**, **Singapore → Sydney**, **Mumbai → Dubai**), and transport cost share (**Road 40%**, **Sea 28%**, **Air 20%**, **Rail 8%**, **Other 4%**).
-            """
-        )
-
-    col_n3, col_n4 = st.columns(2)
-    with col_n3:
-        render_image_safe(
-            "NG PRO3.jpeg",
-            "Project 3: UAE Logistics & Operations Capabilities Overview (UAE)",
-        )
-        st.markdown(
-            """
-            **UAE Regional Operations, Tooling Impact & Automation Diagnostics:**
-- Highlights **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy** with interactive filters for **Sector**, **Emirate**, and **KPI Type**.
-- Compares 12-month operational transaction growth against process accuracy trends and benchmarks delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
-- Summarizes measurable portfolio outcomes—**Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI)—alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and manual vs. automated workflow bottlenecks.
-            """
-        )
-
-    with col_n4:
-        render_image_safe(
-            "NG PRO4.jpeg",
-            "Project 4: Logistics Supply Chain Optimization Trend (12-Month Trajectory)",
-        )
-        st.markdown(
-            """
-            **12-Month Stock Accuracy vs. Turnaround Time Compression:**
-- Tracks **stock accuracy climbing steadily from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time decreases from 5 days to 1.9 days (optimized)**.
-- Illustrates how tighter inventory controls and faster dispatch/turnaround cycles compound over a 12-month horizon.
-- Anchors four core operational outcomes: **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
-            """
-        )
 
     st.markdown("---")
     render_section_header(
@@ -931,7 +887,7 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Start at Home & Overview:** Review core capabilities, headline metrics, featured case studies, and dashboard visuals to see how NG Advisory Co. connects analytics to daily operations.
-2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Warehouse & Dispatch Productivity (Excel BI)**, **Shipment & Delivery SLA Tracker (Excel BI)**, and **Inventory Command Center (Excel BI)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
+2. **Explore Case Studies & Interactive Simulators:** Open any project section (including **Warehouse & Dispatch Productivity (Excel BI)**, **Shipment & Delivery SLA Tracker (Excel BI)**, **Inventory Command Center (Excel BI)**, and **UAE Fleet Fuel & NetZero Optimizer (P1)**) or **Data Products & Risk Simulation** to inspect metrics, filter scenarios, and test decision thresholds.
 3. **Build Your Scope Brief:** Go to **Offerings & Scope Builder**, choose your track (**KPI Templates**, **Operational Audits & Dashboards**, **Predictive/Geospatial Analytics**, or **1-on-1 Coaching**), and generate a ready-to-send inquiry summary.
 4. **Connect Directly:** Send your scope brief or question via **WhatsApp**, **Email**, or **LinkedIn** using the contact buttons or sidebar details.
             """
@@ -946,6 +902,7 @@ elif section == "User Guide & Terms":
                     "Warehouse UPH, shift output, zones & labor cost (AED)",
                     "Shipment SLA, delay & freight cost tracking (AED)",
                     "Ready-to-use Excel inventory tracking",
+                    "Fleet emissions, DEFRA 2026 baseline & S3 simulator",
                     "ML, traffic risk, maritime or macro case studies",
                     "A project scope brief or coaching inquiry",
                 ],
@@ -954,6 +911,7 @@ elif section == "User Guide & Terms":
                     "Warehouse & Dispatch Productivity (Excel BI)",
                     "Shipment & Delivery SLA Tracker (Excel BI)",
                     "Inventory Command Center (Excel BI)",
+                    "UAE Fleet Fuel & NetZero Optimizer (P1)",
                     "UAE 55-Year Economic Trajectory / Dubai Traffic / UAE NetZero Freight AI",
                     "Offerings & Scope Builder",
                 ],
@@ -967,8 +925,8 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Purpose of Application:** This Streamlit application serves as the portfolio, interactive showcase, and client/coaching inquiry hub for **NG Advisory Co.** Sample datasets, interactive calculators, and demo portal views are provided for demonstration, evaluation, and illustrative purposes.
-2. **Scope of Advisory, Templates & Coaching:** Specific deliverables, timelines, revision boundaries, and commercial terms for custom templates, operational audits, dashboards, or 1-on-1 coaching sprints are governed by the agreed scope or engagement terms confirmed prior to work commencement. Coaching and analytics guidance support practical skill development and decision support; final operational and business decisions remain the responsibility of the client or organization.
-3. **Intellectual Property:** All original layouts, custom dashboards, code structures, documentation, and NG Advisory Co. branding presented in this application belong to **NG Advisory Co.** or their respective rightful owners where third-party public data sources or platforms are referenced. Unauthorized commercial resale or redistribution of proprietary templates or materials outside agreed licensing terms is prohibited.
+2. **Scope of Advisory, Templates & Coaching:** Specific deliverables, timelines, revision boundaries, and commercial terms for custom templates, operational audits, dashboards, or 1-on-1 coaching sprints are governed by the agreed scope or engagement terms confirmed prior to work commencement. Customized regional expansions (such as West Africa, Central Africa, or KSA terminal pilots) are scoped separately under **NG Advisory Co.**
+3. **Intellectual Property:** All original layouts, custom dashboards, code structures, documentation, and NG Advisory Co. branding belong to **NG Advisory Co.** or their respective rightful owners where third-party public data sources or platforms are referenced. Unauthorized commercial resale or redistribution of proprietary templates or materials outside agreed licensing terms is prohibited.
 4. **Confidentiality & Data Responsibility:** NG Advisory Co. respects the confidentiality of information shared during project scoping, advisory work, and 1-on-1 coaching sessions. Users must not submit confidential production credentials, passwords, or sensitive personal/financial records into public demo inputs or unencrypted channels.
 5. **No Warranties / Limitation of Liability:** Interactive simulations and illustrative metrics are provided "as is" for informational and planning support. To the fullest extent permitted by applicable law, NG Advisory Co. is not liable for indirect, incidental, or consequential losses arising from reliance on demo simulations or general informational content prior to formal scope verification.
 6. **Updates & Contact:** NG Advisory Co. may update features, case studies, or these terms periodically. For formal inquiries, licensing, or coaching requests, contact **Guma Adolf** at **`guma.adolf.da@gmail.com`** or **`+971 56 123 3978`**.
@@ -1241,6 +1199,77 @@ elif section == "Inventory Command Center (Excel BI)":
 
     st.markdown("---")
     render_cta_buttons("customizing or licensing the Supply Chain & Inventory Command Center template")
+
+# ==============================================================================
+# 4B. UAE FLEET FUEL & NETZERO OPTIMIZER (P1)
+# ==============================================================================
+elif section == "UAE Fleet Fuel & NetZero Optimizer (P1)":
+    render_section_header(
+        "Corridor Decarbonization & Cost Modeling",
+        "UAE Fleet Fuel & NetZero Carbon Cost Optimizer (Project 1)",
+        "Two-notebook analytics architecture (01_p1_fleet_netzero_plan_analyze.ipynb & 02_p1_fleet_netzero_construct_simulator.ipynb) across 113,097 logistics records and DEFRA 2026 conversion factors.",
+    )
+
+    st.markdown(f"[Open Repository on GitHub (`uae-fleet-netzero-optimizer`)]({GITHUB_FLEET_NETZERO_REPO_URL})")
+
+    p1_k1, p1_k2, p1_k3, p1_k4 = st.columns(4)
+    p1_k1.metric("Baseline Emissions", "8,346.42 t CO2e")
+    p1_k2.metric("Baseline Diesel Spend", "9,374,758.85 AED")
+    p1_k3.metric("S3 CO2e Abatement", "-1,276.80 t (-15.30%)")
+    p1_k4.metric("S3 Net Savings (0% / +10%)", "1.18M / 359.38K AED")
+
+    st.markdown("---")
+    st.subheader("Baseline Corridors & Priority Ranking (Notebook 1)")
+    col_p1_b1, col_p1_b2 = st.columns(2)
+    with col_p1_b1:
+        render_image_safe(
+            "artifacts/charts/p1_corridor_baseline_co2e.png",
+            "Corridor Baseline Emissions (t CO2e)",
+            fallback_path=GITHUB_P1_BASELINE_CHART_URL,
+        )
+    with col_p1_b2:
+        render_image_safe(
+            "artifacts/charts/p1_priority_ranking.png",
+            "Corridor Priority Ranking (Carbon 45% | Fuel 35% | Risk 20%)",
+            fallback_path=GITHUB_P1_PRIORITY_CHART_URL,
+        )
+
+    st.markdown("---")
+    st.subheader("Scenario Simulator Results & Bio-Blend Stress Test (Notebook 2)")
+    p1_scen_df = pd.DataFrame(
+        {
+            "Scenario": [
+                "Baseline (100% HGV Mineral)",
+                "S1: 20% Right-Sizing (HGV→Rigid)",
+                "S2: 35% Rigid + 50% Bio + 5% KM Cut",
+                "S3: NetZero Push (50% Rigid + 100% Bio + 10% KM Cut)",
+            ],
+            "CO2e (t)": [8346.42, 8250.87, 7649.29, 7069.62],
+            "CO2e Saved (t)": [0.00, 95.55, 697.13, 1276.80],
+            "Cut (%)": ["0.00%", "1.14%", "8.35%", "15.30%"],
+            "Diesel Spend (AED)": ["9,374,758.85", "9,267,434.30", "8,727,593.84", "8,195,802.72"],
+            "Savings @ 0% Prem (AED)": ["0.00", "107,324.55", "647,165.01", "1,178,956.13"],
+            "Net Savings @ +10% Prem (AED)": ["0.00", "107,324.55", "210,785.32", "359,375.85"],
+        }
+    )
+    st.dataframe(p1_scen_df, use_container_width=True, hide_index=True)
+
+    col_p1_s1, col_p1_s2 = st.columns(2)
+    with col_p1_s1:
+        render_image_safe(
+            "artifacts/charts/p1_scenario_emissions_co2e.png",
+            "UAE Fleet Emissions by Scenario (DEFRA 2026)",
+            fallback_path=GITHUB_P1_SCENARIO_CO2_URL,
+        )
+    with col_p1_s2:
+        render_image_safe(
+            "artifacts/charts/p1_scenario_diesel_savings_aed.png",
+            "Estimated Diesel Cost Savings vs. Baseline (M AED)",
+            fallback_path=GITHUB_P1_SCENARIO_AED_URL,
+        )
+
+    st.markdown("---")
+    render_cta_buttons("scoping a fleet NetZero corridor pilot under NG Advisory Co.")
 
 # ==============================================================================
 # 5. UAE 55-YEAR ECONOMIC TRAJECTORY
@@ -1519,309 +1548,7 @@ elif section == "UAE NetZero Freight AI (Maritime)":
     st.markdown(f"* **Full Code & Jupyter Notebook:** [View on GitHub (`gumaadolfda-blip/uae-netzero-freight-ai`)]({GITHUB_NETZERO_REPO_URL})")
 
 # ==============================================================================
-# 8–11. FEATURED LOGISTICS & SUPPLY CHAIN DASHBOARDS
-# ==============================================================================
-elif section == "Commercial & Apparel Supply Chain BI":
-    render_section_header(
-        "Commercial BI",
-        "Commercial & Apparel Supply Chain Performance (Jan–Jun 2024)",
-        "Revenue, return rates, brand contribution, fulfillment KPIs, and multi-modal freight spend.",
-    )
-    render_image_safe(
-        "NG pro1.jpeg",
-        "Logistics & Supply Chain Performance Dashboard — Commercial & Fulfillment View",
-    )
-    st.markdown(
-        """
-        ### In-Depth Project Breakdown
-- **Revenue & Returns Scale:** Tracks **$77M in total sales** (+2.1% MoM) and **$6.49M in returns** (+1.5% MoM across **4K returns**), with **Jacket** ($16.6M), **Abaya** ($16.2M), and **Dress** ($10.9M) leading sub-categories.
-- **Brand & Regional Performance:** Highlights top brands including **Pharaoh Denim** ($20.8M), **Luxor Co.** ($19.2M), and **Nile Wear** ($16.0M), with strongest regional revenue in **North America** ($28.7M, +8.2%) and the **Middle East** ($19.6M, +4.1%).
-- **Fulfillment & Transport Mix:** Delivers **6.2x inventory turnover**, **3.6-day average delivery time**, **96.1% order fulfillment rate**, **5.2% return rate**, **4.6/5 supplier performance**, and **8.7% logistics cost share**, across **Road ($45.2M)**, **Sea ($18.6M)**, **Air ($8.9M)**, and **Rail ($4.1M)**.
-        """
-    )
-
-elif section == "Global Freight & Carbon Operations":
-    render_section_header(
-        "Global Freight & Carbon",
-        "Global Freight Volume, Route SLA & CO₂ Emissions Dashboard",
-        "Shipment volumes, end-to-end supply chain reliability, trade corridors, and carbon tracking.",
-    )
-    render_image_safe(
-        "NG PRO2.jpeg",
-        "Logistics & Supply Chain Dashboard — Shipments, Routes & Emissions View",
-    )
-    st.markdown(
-        """
-        ### In-Depth Project Breakdown
-- **Core Metrics:** Covers **18.4K shipments** (+12.5%), **$5.2M logistics cost** (-8.3%), **92.6% on-time delivery** (+4.8%), **1.8% returns** (-0.6%), and **1,245 tons of CO₂ emissions** (-10.2%).
-- **Supply Chain Flow & Status:** Connects **Suppliers** (98% on-time supply), **Warehouses** (96% in-stock rate), **Transportation** (92% on-time transit), and **Customers** (94% on-time delivery), with **72.3% delivered**, **18.1% in transit**, **5.4% pending**, **2.9% delayed**, and **1.3% cancelled**.
-- **Regions, Inventory & Corridors:** Shows shipment volume across **Asia (6.1K)**, **North America (4.8K)**, and **Europe (3.9K)**, inventory levels led by **Apparel (8.2M)** and **Electronics (6.5M)**, major trade lanes such as **Shanghai → Los Angeles** and **Mumbai → Dubai**, and transport cost shares led by **Road (40%)** and **Sea (28%)**.
-        """
-    )
-
-elif section == "UAE Logistics & Operations Capabilities":
-    render_section_header(
-        "UAE Operations Analytics",
-        "UAE Logistics & Operations Capabilities Overview",
-        "Transaction volume, delivery lead times, inventory accuracy, and analytical tooling impact across UAE hubs.",
-    )
-    render_image_safe(
-        "NG PRO3.jpeg",
-        "Guma Adolf — UAE Logistics & Operations Capabilities Dashboard (UAE)",
-    )
-    st.markdown(
-        """
-        ### In-Depth Project Breakdown
-- **Operational KPIs:** Captures **1,388 total transactions**, **11m average delivery lead time**, **96% on-time delivery rate**, and **98.5% inventory accuracy**, with filters for **Sector**, **Emirate**, and **KPI Type**.
-- **Trends & Emirate Comparison:** Tracks 12-month operational transaction growth alongside process accuracy and compares delivery performance across **Fujairah, Dubai, Abu Dhabi, and Sharjah**.
-- **Portfolio Impact & Automation:** Details outcomes across **Fujairah Port Fuel Analytics** (15% lead time reduction via Python), **Logistics Cost Optimization** (12% cost savings via SQL), and **Warehouse Automation** (20% efficiency increase via Power BI), alongside tool adoption (**Python 22%**, **SQL 22%**, **Power BI 15%**, **Excel 12%**) and workflow bottleneck diagnostics.
-        """
-    )
-
-elif section == "Warehouse & Lead-Time Optimization":
-    render_section_header(
-        "Cycle Time & Accuracy",
-        "12-Month Stock Accuracy & Delivery Turnaround Optimization",
-        "Tracking how stock accuracy improvements align with faster delivery turnaround cycles over 12 months.",
-    )
-    render_image_safe(
-        "NG PRO4.jpeg",
-        "Logistics Supply Chain Optimization Trend — 12-Month Performance Trajectory",
-    )
-    st.markdown(
-        """
-        ### In-Depth Project Breakdown
-- **Accuracy vs. Turnaround Curve:** Tracks **stock accuracy rising from 88% in Month 1 to 98.5% by Month 12** (reaching 98% around Month 4 and 99% around Month 11) while **delivery turnaround time compresses from 5 days to 1.9 days (optimized)**.
-- **Operational Takeaways:** Demonstrates how continuous stock accuracy gains and streamlined dispatch/turnaround cycles reinforce one another across a full 12-month cycle.
-- **Key Outcomes:** Highlights **increased stock visibility**, **reduced order cycle time**, **enhanced data-driven decision making**, and **improved customer satisfaction**.
-        """
-    )
-
-# ==============================================================================
-# 12–19. COMMERCIAL BI, LOGISTICS, ENVIRONMENTAL & FOUNDATIONAL CASE STUDIES
-# ==============================================================================
-elif section == "Superstore Supply Chain & Profitability":
-    render_section_header(
-        "Commercial BI",
-        "Superstore Supply Chain & Profitability Optimization",
-        "Enterprise Power BI Commercial & Profit Margin Analysis across product categories, customer segments, regions, and shipping modes.",
-    )
-
-    col_sup1, col_sup2 = st.columns(2)
-    with col_sup1:
-        render_image_safe(
-            "Screenshot 2026-07-01 095504.png",
-            "Superstore Executive View | Sales Revenue & Segment Margins",
-        )
-    with col_sup2:
-        render_image_safe(
-            "Screenshot 2026-07-01 095527.png",
-            "Average Days to Ship by Ship Mode",
-        )
-
-    st.markdown("---")
-    st.subheader("Product Performance Breakdown")
-    render_image_safe(
-        "Screenshot 2026-02-27 071707.png",
-        "Sum of Price, Total Revenue, and Units by Product Category",
-    )
-
-elif section == "Global Logistics & Risk Intelligence":
-    render_section_header(
-        "Fulfillment Risk Analytics",
-        "Global Logistics & Supply Chain Analysis Dashboard (2026)",
-        "Multi-region tracking suite modeling AED 36M+ in sales volume, late delivery risk thresholds, shipping mode distributions, and global order mapping.",
-    )
-
-    col_log1, col_log2 = st.columns(2)
-    with col_log1:
-        render_image_safe(
-            "Screenshot 2026-03-12 221148.png",
-            "Global Supply Chain Dashboard with Risk Slider & Mapping",
-        )
-    with col_log2:
-        render_image_safe(
-            "Screenshot 2026-02-28 091817.png",
-            "Shipment Performance Dashboard | Geospatial Risk & Route Analysis",
-        )
-
-    st.markdown("---")
-    st.subheader("Foundational Logistics Views & Route Mapping")
-    col_lsub1, col_lsub2 = st.columns(2)
-    with col_lsub1:
-        render_image_safe(
-            "logistics .png",
-            "Logistics Performance Overview (Feb 2026)",
-        )
-    with col_lsub2:
-        render_image_safe(
-            "Screenshot 2026-02-28 093719.png",
-            "Detailed Freight Cost & Status Breakdown",
-        )
-
-elif section == "Global CO2 Emissions Analytics":
-    render_section_header(
-        "Environmental BI",
-        "Global CO2 Emissions & Per Capita Intelligence Dashboard",
-        "Cross-country evaluation of historical total CO2 emissions alongside per capita emission rates, featuring dynamic country code filters.",
-    )
-    render_image_safe(
-        "Screenshot 2026-06-05 210806.png",
-        "CO2 Emissions Executive Overview | Top Historical Countries & Per Capita Rankings",
-    )
-
-elif section == "UAE Energy & Carbon Monoxide Engineering":
-    render_section_header(
-        "Energy & Air Quality Engineering",
-        "Energy Commodities & Carbon Monoxide Analytics",
-        "Python Data Engineering & Power BI Executive Dashboard Suite examining energy commodities and historical Carbon Monoxide (CO) concentration trends.",
-    )
-    st.subheader("1. Power BI Executive Dashboards")
-    col_e1, col_e2 = st.columns(2)
-    with col_e1:
-        render_image_safe(
-            "Screenshot proje1.png",
-            "Energy Commodities Dashboard - Executive Overview",
-        )
-    with col_e2:
-        render_image_safe(
-            "Screenshot proje2.png",
-            "Energy Sector Commodity Deep Dive & Geographic Mapping",
-        )
-
-    st.markdown("---")
-    st.subheader("2. Python Jupyter Notebook Analysis (CO Concentrations)")
-    col_c1, col_c2 = st.columns(2)
-    with col_c1:
-        render_image_safe(
-            "chart.png",
-            "Average CO Concentration Trend (2006–2016)",
-        )
-        render_image_safe(
-            "plot.png",
-            "Annual Average Carbon Monoxide Trends",
-        )
-    with col_c2:
-        render_image_safe(
-            "final.png",
-            "Average CO Concentration by Location Type",
-        )
-        render_image_safe(
-            "plot2.png",
-            "Statistical Summary Table: CO by Location Type",
-        )
-
-elif section == "Remote Case Study: ROA":
-    render_section_header(
-        "Statistical Case Study",
-        "Case Study: Repair Our Air (ROA)",
-        "Analytical & statistical evaluation using EPA Air Quality Index (AQI) data to examine regional air quality differences and distributions.",
-    )
-
-    st.subheader("Exploratory Data Analysis: State-Level AQI Distribution")
-    render_image_safe(
-        "California .png",
-        "Seaborn Boxplot Analysis | State-Level AQI Distribution & Outlier Detection",
-    )
-    st.write(
-        "Executed statistical evaluations using Python and SciPy (`scipy.stats.ttest_ind`) with Welch's t-test adjustments (`equal_var = False`) to account for unequal variances across regional populations (alpha = 0.05)."
-    )
-
-elif section == "Tableau Public & Wildlife Analytics":
-    render_section_header(
-        "Tableau Public & Spatial Analytics",
-        "Tableau Public Portfolio & Wildlife Incident Analytics",
-        "Cloud-published interactive vizzes (`GUMA_ADOLF_TABLEAU_PROJECT`, `CO2 VIZ`) alongside multi-year US bird strikes and wildlife incident density mapping.",
-    )
-
-    render_image_safe(
-        "WhatsApp Image 2026-09-12 at 8.55.09 AM.jpeg",
-        "Tableau Public Creator Profile | Published Vizzes Showcase",
-    )
-
-    st.markdown("---")
-    st.subheader("US Wildlife & Bird Strikes Analytics Suite")
-    col_wld1, col_wld2 = st.columns(2)
-    with col_wld1:
-        render_image_safe(
-            "WhatsApp Image 2026-09-07 at 10.58.27 AM.jpeg",
-            "Wildlife Strike Frequency Bins (Tableau)",
-        )
-        render_image_safe(
-            "WhatsApp Image 2026-09-07.jpeg",
-            "Sum of Number of Strikes Trend Line (2016–2018)",
-        )
-    with col_wld2:
-        render_image_safe(
-            "WhatsApp Image 2026-09-07 at 10.58.29AM.jpeg",
-            "US Spatial Density Incident Mapping",
-        )
-        render_image_safe(
-            "09-10 at 10.36.28 AM.jpeg",
-            "Seoul Bike Rentals Time-Series Analysis",
-        )
-
-elif section == "Weather & Lightning Risk Analysis":
-    render_section_header(
-        "Time-Series & Volatility",
-        "Environmental Risk: Weather & Lightning Strike Analytics",
-        "Exploratory time-series & statistical distribution analysis examining weekday distributions and seasonal percentage concentrations of lightning strikes.",
-    )
-
-    col_ltg1, col_ltg2 = st.columns(2)
-    with col_ltg1:
-        render_image_safe(
-            "Screenshot 2026-08-23 081053[1].png",
-            "Lightning Distribution per Weekday (2018)",
-        )
-    with col_ltg2:
-        render_image_safe(
-            "Screenshot 2026-08-23 081139[2].png",
-            "Monthly Percentage Concentration of Lightning Strikes (2016–2018)",
-        )
-
-elif section == "Foundational BI Suite (Pharmacy & Retail)":
-    render_section_header(
-        "Foundational BI Suite",
-        "Foundational Business Intelligence Suite",
-        "Commercial, pharmacy, retail, and logistics reporting built during early BI exploration and project development.",
-    )
-
-    tab_f1, tab_f2, tab_f3 = st.tabs(
-        ["Pharmacy Sales BI", "Retail Sales BI", "Logistics Milestones"]
-    )
-
-    with tab_f1:
-        st.subheader("Pharmacy Sales Analysis")
-        render_image_safe(
-            "feb.png",
-            "Geographic Mapping & Product Profitability",
-        )
-        render_image_safe(
-            "Screenshot 2026-02-27 073605.png",
-            "Pharmacy Sales Dashboard Detailed View",
-        )
-
-    with tab_f2:
-        st.subheader("Retail Sales Dashboard")
-        render_image_safe(
-            "my.png",
-            "AED 456K Total Sales, Category Breakdown & Demographic Slicers",
-        )
-        render_image_safe(
-            "WhatsApp Image 2026-09-07 at 10.58.22AM.jpeg",
-            "Retail Sales Distribution & Date Filtering",
-        )
-
-    with tab_f3:
-        st.subheader("Early Logistics & Transport Reports")
-        render_image_safe(
-            "WhatsApp Image 2026-09-07 at 10.58.10AM.jpeg",
-            "Logistics Performance Overview Map & Weights",
-        )
-
-# ==============================================================================
-# 20–22. DATA PRODUCTS, CLIENT PORTAL & ADVISORY FRAMEWORK / CONTACT
+# 8. DATA PRODUCTS & RISK SIMULATION
 # ==============================================================================
 elif section == "Data Products & Risk Simulation":
     render_section_header(
@@ -2026,6 +1753,9 @@ elif section == "Data Products & Risk Simulation":
     st.markdown("---")
     render_cta_buttons("building a custom risk simulation or KPI tracker")
 
+# ==============================================================================
+# 9. CLIENT PORTAL & FEEDBACK
+# ==============================================================================
 elif section == "Client Portal & Feedback":
     render_section_header(
         "Portal & Resources",
@@ -2095,7 +1825,8 @@ elif section == "Client Portal & Feedback":
 
         st.markdown(
             f"- **Warehouse Productivity Workbook:** `{WH_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_WH_FILE_URL}) ([Repository]({GITHUB_WH_REPO_URL}))\n"
-            f"- **Shipment SLA Workbook:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL}) ([Repository]({GITHUB_SLA_REPO_URL}))"
+            f"- **Shipment SLA Workbook:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL}) ([Repository]({GITHUB_SLA_REPO_URL}))\n"
+            f"- **UAE Fleet NetZero Optimizer (P1):** [Repository]({GITHUB_FLEET_NETZERO_REPO_URL})"
         )
 
         sample_csv = "Metric,Target,Status\nInventory Accuracy,>85%,Optimal\nSOP Compliance,92%,Compliant\nLate Delivery Risk,<5%,Controlled"
@@ -2153,6 +1884,9 @@ elif section == "Client Portal & Feedback":
         render_cta_buttons("1-on-1 analytics coaching or a project walkthrough")
         st.info("Typically responds within 24 hours.")
 
+# ==============================================================================
+# 10. ADVISORY FRAMEWORK & CONTACT
+# ==============================================================================
 elif section == "Advisory Framework & Contact":
     render_section_header(
         "Methodology & Contact",
