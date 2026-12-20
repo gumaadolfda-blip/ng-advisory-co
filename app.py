@@ -201,7 +201,7 @@ GITHUB_UAE55_SUMMARY_URL = (
 
 GITHUB_FLEET_NETZERO_REPO_URL = "https://github.com/gumaadolfda-blip/uae-fleet-netzero-optimizer"
 GITHUB_FLEET_NETZERO_RAW_BASE = (
-    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-fleet-netzero-optimizer/main/artifacts/charts"
+    "https://raw.githubusercontent.com/gumaadolfda-blip/uae-fleet-netzero-optimizer/main"
 )
 GITHUB_P1_BASELINE_CHART_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_corridor_baseline_co2e.png"
 GITHUB_P1_PRIORITY_CHART_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_priority_ranking.png"
@@ -649,19 +649,19 @@ if section == "Home & Overview":
     p1_m1, p1_m2, p1_m3, p1_m4 = st.columns(4)
     p1_m1.metric("Baseline Emissions", "8,346.42 t CO2e")
     p1_m2.metric("Baseline Diesel Spend", "9.37M AED")
-    p1_m3.metric("S3 NetZero Cut", "-15.30% (-1,276.80 t)")
-    p1_m4.metric("S3 Fuel Savings", "1.18M AED (359.38K @ +10%)")
+    p1_m3.metric("S3 CO2e Reduction", "-15.30%", delta="-1,276.80 t")
+    p1_m4.metric("S3 Fuel Savings", "1.18M AED", delta="359.38K @ +10%")
 
     col_p1_h1, col_p1_h2 = st.columns(2)
     with col_p1_h1:
         render_image_safe(
-            "artifacts/charts/p1_scenario_emissions_co2e.png",
+            "p1_scenario_emissions_co2e.png",
             "UAE Fleet Emissions by Scenario (DEFRA 2026)",
             fallback_path=GITHUB_P1_SCENARIO_CO2_URL,
         )
     with col_p1_h2:
         render_image_safe(
-            "artifacts/charts/p1_scenario_diesel_savings_aed.png",
+            "p1_scenario_diesel_savings_aed.png",
             "Estimated Diesel Cost Savings vs. Baseline (M AED)",
             fallback_path=GITHUB_P1_SCENARIO_AED_URL,
         )
@@ -736,7 +736,7 @@ if section == "Home & Overview":
     render_section_header(
         "Brand & Workspace Showcase",
         "NG Advisory Co. Identity & Analytical Setup",
-        "Visual highlights from NG Advisory Co., analytical review workspaces, and leadership profile.",
+        "Visual highlights from NG Advisory Co. and analytical review workspaces.",
     )
 
     col_p1, col_p2 = st.columns(2)
@@ -760,7 +760,7 @@ if section == "Home & Overview":
             unsafe_allow_html=True,
         )
 
-    col_p3, col_p4 = st.columns(2)
+    col_p3, _ = st.columns(2)
     with col_p3:
         render_image_safe(
             "MULT.jpeg",
@@ -768,16 +768,6 @@ if section == "Home & Overview":
         )
         st.markdown(
             '<div class="caption-note"><strong>Cross-Tool Execution:</strong> Combining Python, SQL, Excel, and BI reporting to streamline workflows and reduce manual effort.</div>',
-            unsafe_allow_html=True,
-        )
-
-    with col_p4:
-        render_image_safe(
-            "Corporate headshot.png",
-            "Guma Adolf | Founder & Lead Data Architect, NG Advisory Co.",
-        )
-        st.markdown(
-            '<div class="caption-note"><strong>Leadership & Craft:</strong> Google Data Analytics Professional Certificate graduate and ongoing data science & ML learner building practical analytical systems.</div>',
             unsafe_allow_html=True,
         )
 
@@ -1214,22 +1204,22 @@ elif section == "UAE Fleet Fuel & NetZero Optimizer (P1)":
 
     p1_k1, p1_k2, p1_k3, p1_k4 = st.columns(4)
     p1_k1.metric("Baseline Emissions", "8,346.42 t CO2e")
-    p1_k2.metric("Baseline Diesel Spend", "9,374,758.85 AED")
-    p1_k3.metric("S3 CO2e Abatement", "-1,276.80 t (-15.30%)")
-    p1_k4.metric("S3 Net Savings (0% / +10%)", "1.18M / 359.38K AED")
+    p1_k2.metric("Baseline Diesel Spend", "9.37M AED")
+    p1_k3.metric("S3 CO2e Abatement", "-15.30%", delta="-1,276.80 t")
+    p1_k4.metric("S3 Net Savings (0%)", "1.18M AED", delta="359.38K @ +10%")
 
     st.markdown("---")
     st.subheader("Baseline Corridors & Priority Ranking (Notebook 1)")
     col_p1_b1, col_p1_b2 = st.columns(2)
     with col_p1_b1:
         render_image_safe(
-            "artifacts/charts/p1_corridor_baseline_co2e.png",
+            "p1_corridor_baseline_co2e.png",
             "Corridor Baseline Emissions (t CO2e)",
             fallback_path=GITHUB_P1_BASELINE_CHART_URL,
         )
     with col_p1_b2:
         render_image_safe(
-            "artifacts/charts/p1_priority_ranking.png",
+            "p1_priority_ranking.png",
             "Corridor Priority Ranking (Carbon 45% | Fuel 35% | Risk 20%)",
             fallback_path=GITHUB_P1_PRIORITY_CHART_URL,
         )
@@ -1257,13 +1247,13 @@ elif section == "UAE Fleet Fuel & NetZero Optimizer (P1)":
     col_p1_s1, col_p1_s2 = st.columns(2)
     with col_p1_s1:
         render_image_safe(
-            "artifacts/charts/p1_scenario_emissions_co2e.png",
+            "p1_scenario_emissions_co2e.png",
             "UAE Fleet Emissions by Scenario (DEFRA 2026)",
             fallback_path=GITHUB_P1_SCENARIO_CO2_URL,
         )
     with col_p1_s2:
         render_image_safe(
-            "artifacts/charts/p1_scenario_diesel_savings_aed.png",
+            "p1_scenario_diesel_savings_aed.png",
             "Estimated Diesel Cost Savings vs. Baseline (M AED)",
             fallback_path=GITHUB_P1_SCENARIO_AED_URL,
         )
