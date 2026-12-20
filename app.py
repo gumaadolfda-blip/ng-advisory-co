@@ -864,7 +864,7 @@ if section == "Home & Overview":
                 <h3 style="margin-top:0; margin-bottom:14px; color:#ffffff; font-size:1.35rem;">Guma Adolf — Founder &amp; Lead Data Architect</h3>
                 <div class="cred-group-label">Education</div>
                 <ul style="color:#e2e8f0; font-size:0.93rem; line-height:1.55; margin-top:0; margin-bottom:14px; padding-left:18px;">
-                    <li><strong>Bachelor of Science in Data Science &amp; Analytics</strong> — Uganda Christian University (UCU), Jun 2021 – May 2023</li>
+                    <li><strong>Bachelor of Science in Data Science &amp; Analytics</strong> — Uganda Christian University (UCU), Jun 2021 – July 28, 2023</li>
                     <li><strong>High School Diploma, Physics</strong> — Kampala International School Uganda (KISU), Feb 2019 – Nov 2020 · <em>Class I (Distinction), CGPA 4.40–5.00</em></li>
                 </ul>
                 <div class="cred-group-label">Google Certifications</div>
