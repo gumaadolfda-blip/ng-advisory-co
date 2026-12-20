@@ -853,8 +853,7 @@ if section == "Home & Overview":
             '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in a diploma and bachelor’s degree, with professional and advanced data analytics and AI credentials applied to practical decision systems.</div>',
             unsafe_allow_html=True,
         )
-    
-               with col_cred:
+     with col_cred:
         cred_html = textwrap.dedent(
             """
             <div class="cred-card">
@@ -892,7 +891,8 @@ if section == "Home & Overview":
             </div>
             """
         ).strip()
-        st.markdown(cred_html, unsafe_allow_html=True)
+        st.markdown(cred_html, unsafe_allow_html=True
+        )
 
     st.markdown("---")
     render_faq_block()
