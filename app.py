@@ -26,6 +26,14 @@ except ModuleNotFoundError:
     StandardScaler = None  # type: ignore[assignment]
     SKLEARN_AVAILABLE = False
 
+try:
+    import pydeck as pdk
+
+    PYDECK_AVAILABLE = True
+except ModuleNotFoundError:
+    pdk = None  # type: ignore[assignment]
+    PYDECK_AVAILABLE = False
+
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
     page_title="NG Advisory Co. | Guma Adolf",
@@ -216,8 +224,6 @@ GITHUB_SLA_RAW_BASE = "https://raw.githubusercontent.com/gumaadolfda-blip/shipme
 GITHUB_SLA_FILE_URL = f"{GITHUB_SLA_REPO_URL}/blob/main/{quote(SLA_TEMPLATE_FILENAME)}"
 GITHUB_SLA_DASHBOARD5_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard5.png"
 GITHUB_SLA_DASHBOARD6_URL = f"{GITHUB_SLA_RAW_BASE}/dashboard6.png"
-GITHUB_SLA_STARTHERE7_URL = f"{GITHUB_SLA_RAW_BASE}/starthere7.png"
-GITHUB_SLA_SETTING4_URL = f"{GITHUB_SLA_RAW_BASE}/setting4.png"
 
 WH_TEMPLATE_FILENAME = "Warehouse_Dispatch_Productivity_Tracker_Template.xlsx"
 GITHUB_WH_REPO_URL = "https://github.com/gumaadolfda-blip/warehouse-dispatch-productivity-tracker"
@@ -259,8 +265,9 @@ GITHUB_P1_SCENARIO_AED_URL = f"{GITHUB_FLEET_NETZERO_RAW_BASE}/p1_scenario_diese
 GITHUB_APP_REPO_URL = "https://github.com/gumaadolfda-blip/ng-advisory-co"
 FREIGHT_NOTEBOOK_FILENAME = "multi_modal_freight_risk_lead_time_anomaly_engine.ipynb"
 GITHUB_FREIGHT_NOTEBOOK_URL = f"{GITHUB_APP_REPO_URL}/blob/main/{quote(FREIGHT_NOTEBOOK_FILENAME)}"
+GITHUB_P2_REPO_URL = "https://github.com/gumaadolfda-blip/workforce-welfare-attrition-analysis"
 
-# --- VERIFIED DEFRA 2026 & PROJECT 1 CORRIDOR DATA ---
+# --- VERIFIED DEFRA 2026, PROJECT 1 & PROJECT 2 DATA ---
 DEFRA_2026 = {
     "mineral_diesel_kg_per_t": 3203.91,
     "bio_blend_kg_per_t": 3104.16,
@@ -292,10 +299,111 @@ P1_CORRIDORS_DF = pd.DataFrame(
     }
 )
 
+P2_THRESH_DF = pd.DataFrame(
+    [
+        {"Threshold": 0.10, "Precision": 0.313, "Recall": 0.766, "F1": 0.444, "Flagged": 115, "Caught": 36, "Missed": 11},
+        {"Threshold": 0.15, "Precision": 0.367, "Recall": 0.702, "F1": 0.482, "Flagged": 90, "Caught": 33, "Missed": 14},
+        {"Threshold": 0.20, "Precision": 0.429, "Recall": 0.638, "F1": 0.513, "Flagged": 70, "Caught": 30, "Missed": 17},
+        {"Threshold": 0.25, "Precision": 0.484, "Recall": 0.638, "F1": 0.550, "Flagged": 62, "Caught": 30, "Missed": 17},
+        {"Threshold": 0.30, "Precision": 0.500, "Recall": 0.511, "F1": 0.505, "Flagged": 48, "Caught": 24, "Missed": 23},
+        {"Threshold": 0.35, "Precision": 0.537, "Recall": 0.468, "F1": 0.500, "Flagged": 41, "Caught": 22, "Missed": 25},
+        {"Threshold": 0.40, "Precision": 0.645, "Recall": 0.426, "F1": 0.513, "Flagged": 31, "Caught": 20, "Missed": 27},
+        {"Threshold": 0.45, "Precision": 0.655, "Recall": 0.404, "F1": 0.500, "Flagged": 29, "Caught": 19, "Missed": 28},
+        {"Threshold": 0.50, "Precision": 0.640, "Recall": 0.340, "F1": 0.444, "Flagged": 25, "Caught": 16, "Missed": 31},
+        {"Threshold": 0.55, "Precision": 0.682, "Recall": 0.319, "F1": 0.435, "Flagged": 22, "Caught": 15, "Missed": 32},
+        {"Threshold": 0.60, "Precision": 0.812, "Recall": 0.277, "F1": 0.413, "Flagged": 16, "Caught": 13, "Missed": 34},
+    ]
+)
+
+P2_DRIVERS_DF = pd.DataFrame(
+    [
+        {"Feature": "JobRole_Sales Representative", "Odds_Ratio": "15.26x", "p_value": "0.0283", "Direction": "Risk"},
+        {"Feature": "JobRole_Laboratory Technician", "Odds_Ratio": "8.03x", "p_value": "0.0003", "Direction": "Risk"},
+        {"Feature": "BusinessTravel_Travel_Frequently", "Odds_Ratio": "7.75x", "p_value": "< 0.0001", "Direction": "Risk"},
+        {"Feature": "OverTime_Yes", "Odds_Ratio": "7.08x", "p_value": "< 0.0001", "Direction": "Risk"},
+        {"Feature": "YearsSinceLastPromotion", "Odds_Ratio": "1.73x", "p_value": "0.0004", "Direction": "Risk"},
+        {"Feature": "NumCompaniesWorked", "Odds_Ratio": "1.65x", "p_value": "< 0.0001", "Direction": "Risk"},
+        {"Feature": "DistanceFromHome", "Odds_Ratio": "1.50x", "p_value": "< 0.0001", "Direction": "Risk"},
+        {"Feature": "TotalWorkingYears", "Odds_Ratio": "0.55x", "p_value": "0.0254", "Direction": "Protective"},
+        {"Feature": "EnvironmentSatisfaction", "Odds_Ratio": "0.61x", "p_value": "< 0.0001", "Direction": "Protective"},
+        {"Feature": "JobSatisfaction", "Odds_Ratio": "0.65x", "p_value": "< 0.0001", "Direction": "Protective"},
+        {"Feature": "Age", "Odds_Ratio": "0.66x", "p_value": "0.0059", "Direction": "Protective"},
+        {"Feature": "JobInvolvement", "Odds_Ratio": "0.69x", "p_value": "0.0002", "Direction": "Protective"},
+        {"Feature": "WorkLifeBalance", "Odds_Ratio": "0.73x", "p_value": "0.0019", "Direction": "Protective"},
+        {"Feature": "RelationshipSatisfaction", "Odds_Ratio": "0.74x", "p_value": "0.0034", "Direction": "Protective"},
+    ]
+)
+
+GLOBAL_HUBS_DF = pd.DataFrame(
+    [
+        {
+            "Hub": "NG Advisory Co. HQ — Fujairah (Al Hail Industrial)",
+            "Region": "UAE (Primary Hub)",
+            "Role": "HQ & Port/Industrial Operations Base",
+            "lat": 25.1288,
+            "lon": 56.3265,
+            "radius": 90000,
+            "color": [56, 189, 248, 220],
+            "Focus": "Fleet NetZero, Port/Warehouse Analytics, Welfare & Attrition Advisory",
+        },
+        {
+            "Hub": "Dubai & Jebel Ali (JAFZA)",
+            "Region": "UAE (Commercial Corridor)",
+            "Role": "Freight, Traffic Risk AI & Enterprise Clients",
+            "lat": 25.0086,
+            "lon": 55.0610,
+            "radius": 75000,
+            "color": [245, 158, 11, 200],
+            "Focus": "Corridor Safety, SLA Governance, Executive Dashboards",
+        },
+        {
+            "Hub": "Abu Dhabi & Khalifa Port",
+            "Region": "UAE (Energy & Policy)",
+            "Role": "Decarbonization & Industrial Corridor",
+            "lat": 24.4539,
+            "lon": 54.3773,
+            "radius": 75000,
+            "color": [245, 158, 11, 200],
+            "Focus": "Scope 3 Reporting, Macro Planning, Industrial Freight",
+        },
+        {
+            "Hub": "Riyadh & KSA Terminals",
+            "Region": "GCC Expansion",
+            "Role": "Container Steering & Supply Chain Modeling",
+            "lat": 24.7136,
+            "lon": 46.6753,
+            "radius": 95000,
+            "color": [16, 185, 129, 190],
+            "Focus": "Terminal Modeling, ABC-XYZ Segmentation, Qlik Advisory",
+        },
+        {
+            "Hub": "Kampala & Nansana",
+            "Region": "East Africa",
+            "Role": "Regional Advisory & Venture Planning",
+            "lat": 0.3476,
+            "lon": 32.5825,
+            "radius": 95000,
+            "color": [16, 185, 129, 190],
+            "Focus": "Cross-Border Coaching, Applied Analytics, Local Ventures",
+        },
+        {
+            "Hub": "Rotterdam",
+            "Region": "Europe (Trade Lane)",
+            "Role": "Maritime Corridor Benchmark",
+            "lat": 51.9244,
+            "lon": 4.4777,
+            "radius": 90000,
+            "color": [129, 140, 248, 185],
+            "Focus": "Global Freight Risk Simulation & Lead-Time Benchmarking",
+        },
+    ]
+)
+
 CATALOG_DF = pd.DataFrame(
     {
         "Solution": [
             "UAE Fleet Fuel & NetZero Optimizer (P1)",
+            "Workforce Welfare & Attrition Prediction (P2)",
             "Warehouse & Dispatch Productivity (Excel BI)",
             "Shipment & Delivery SLA Tracker (Excel BI)",
             "Inventory Command Center (Excel BI)",
@@ -306,6 +414,7 @@ CATALOG_DF = pd.DataFrame(
         ],
         "Navigation_Target": [
             "UAE Fleet Fuel & NetZero Optimizer (P1)",
+            "Workforce Welfare & Attrition (P2)",
             "Warehouse & Dispatch Productivity (Excel BI)",
             "Shipment & Delivery SLA Tracker (Excel BI)",
             "Inventory Command Center (Excel BI)",
@@ -316,6 +425,7 @@ CATALOG_DF = pd.DataFrame(
         ],
         "Sectors": [
             "Logistics, Energy, Gas, Environment",
+            "HR, Welfare, Operations, Manufacturing",
             "Logistics, Retail, Manufacturing",
             "Logistics, Healthcare, Retail, Gas",
             "Retail, Healthcare, Manufacturing, Real Estate",
@@ -326,6 +436,7 @@ CATALOG_DF = pd.DataFrame(
         ],
         "Stack": [
             "Python, DEFRA 2026, Simulator",
+            "scikit-learn, statsmodels, Threshold Tuning",
             "Excel BI, UPH, Labor AED",
             "Excel BI, OTD SLA, Cost AED",
             "Excel BI, Reorder, Valuation",
@@ -335,6 +446,7 @@ CATALOG_DF = pd.DataFrame(
             "Python, SciPy, CAGR",
         ],
         "Readiness": [
+            "Client-Ready Pilot",
             "Client-Ready Pilot",
             "Template Ready",
             "Template Ready",
@@ -369,9 +481,7 @@ def make_mailto_url(subject: str, body: str) -> str:
 
 
 def render_cta_buttons(default_topic: str = "analytics & dashboard support"):
-    wa_msg = (
-        f"Hello Guma, I visited NG Advisory Co. and would like to discuss {default_topic}."
-    )
+    wa_msg = f"Hello Guma, I visited NG Advisory Co. and would like to discuss {default_topic}."
     mail_body = (
         f"Hi Guma,\n\nI reviewed your portfolio at NG Advisory Co. and would like to connect regarding {default_topic}.\n\nBest regards,"
     )
@@ -413,6 +523,55 @@ def render_section_header(tag: str, title: str, subtitle: str | None = None):
     st.header(title)
     if subtitle:
         st.markdown(f'<div class="hero-subtitle">{subtitle}</div>', unsafe_allow_html=True)
+
+
+def render_global_commercial_map(key_prefix: str = "global_map"):
+    """Interactive commercial footprint map centered on Al Hail Industrial, Fujairah, UAE."""
+    st.subheader("Global Commercial Footprint & Advisory Hubs")
+    st.caption(
+        "Primary base: **Al Hail Industrial, Fujairah, UAE** — serving UAE corridors, GCC terminals, East Africa, and global trade lanes."
+    )
+
+    regions = st.multiselect(
+        "Filter Advisory Regions",
+        options=GLOBAL_HUBS_DF["Region"].unique().tolist(),
+        default=GLOBAL_HUBS_DF["Region"].unique().tolist(),
+        key=f"{key_prefix}_regions",
+    )
+    hubs_view = GLOBAL_HUBS_DF[GLOBAL_HUBS_DF["Region"].isin(regions)] if regions else GLOBAL_HUBS_DF
+
+    if PYDECK_AVAILABLE:
+        layer = pdk.Layer(
+            "ScatterplotLayer",
+            data=hubs_view,
+            get_position=["lon", "lat"],
+            get_radius="radius",
+            get_fill_color="color",
+            pickable=True,
+            stroked=True,
+            filled=True,
+            line_width_min_pixels=2,
+            get_line_color=[255, 255, 255, 200],
+        )
+        view_state = pdk.ViewState(latitude=24.8, longitude=46.0, zoom=2.1, pitch=25)
+        deck = pdk.Deck(
+            layers=[layer],
+            initial_view_state=view_state,
+            map_style="https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+            tooltip={
+                "html": "<b>{Hub}</b><br/>{Region}<br/><i>{Role}</i><br/>{Focus}",
+                "style": {"backgroundColor": "#0f172a", "color": "#f8fafc", "border": "1px solid #38bdf8"},
+            },
+        )
+        st.pydeck_chart(deck, use_container_width=True)
+    else:
+        st.map(hubs_view[["lat", "lon"]], zoom=2)
+
+    st.dataframe(
+        hubs_view[["Hub", "Region", "Role", "Focus"]],
+        use_container_width=True,
+        hide_index=True,
+    )
 
 
 def render_faq_block():
@@ -565,7 +724,6 @@ def fit_freight_what_if_models():
     raw = pd.read_csv(FREIGHT_DATA_PATH)
     feat = engineer_freight_pre_transit_features(raw)
 
-    # Strictly exclude Lead_Time_Days and post-outcome fields from disruption classification features
     feature_cols = [
         c for c in feat.columns
         if c not in {"Shipment_ID", "Date", "Lead_Time_Days", "Disruption_Occurred"}
@@ -616,7 +774,7 @@ if "user_email" not in st.session_state:
 
 # --- SIDEBAR NAVIGATION & QUICK CONTACT ---
 st.sidebar.markdown("### NG Advisory Co.")
-st.sidebar.caption("Decision Systems, KPI Templates & 1-on-1 Coaching • UAE")
+st.sidebar.caption("Decision Systems, KPI Templates & 1-on-1 Coaching • Fujairah, UAE")
 st.sidebar.markdown("---")
 
 NAV_ITEMS = [
@@ -627,6 +785,7 @@ NAV_ITEMS = [
     "Shipment & Delivery SLA Tracker (Excel BI)",
     "Inventory Command Center (Excel BI)",
     "UAE Fleet Fuel & NetZero Optimizer (P1)",
+    "Workforce Welfare & Attrition (P2)",
     "UAE 55-Year Economic Trajectory (1971–2026)",
     "Dubai Traffic & Corridor Risk AI",
     "UAE NetZero Freight AI (Maritime)",
@@ -682,6 +841,9 @@ if section == "Home & Overview":
         st.markdown('<div class="metric-card"><div class="metric-label">Primary Stack</div><div class="metric-value" style="font-size: 1.2rem;">Excel • SQL • Python • BI</div></div>', unsafe_allow_html=True)
 
     st.markdown("---")
+    render_global_commercial_map(key_prefix="home_map")
+
+    st.markdown("---")
     render_section_header(
         "Interactive Solution Finder",
         "Filter Systems by Sector, Stack & Readiness",
@@ -690,13 +852,13 @@ if section == "Home & Overview":
     f_sec1, f_sec2, f_sec3 = st.columns([1.4, 1.3, 1.3])
     sector_filter = f_sec1.selectbox(
         "Target Sector",
-        ["All Sectors", "Logistics", "Energy", "Gas", "Healthcare", "Retail", "Real Estate", "Environment", "Manufacturing"],
+        ["All Sectors", "Logistics", "HR", "Welfare", "Energy", "Gas", "Healthcare", "Retail", "Real Estate", "Environment", "Manufacturing"],
     )
     readiness_filter = f_sec2.selectbox(
         "Engagement Type",
         ["All", "Client-Ready Pilot", "Template Ready", "ML Sandbox + CSV Test", "ML Simulator Ready", "Executive Brief Ready"],
     )
-    search_q = f_sec3.text_input("Search Keyword", placeholder="e.g., DEFRA, SLA, UPH, XGBoost")
+    search_q = f_sec3.text_input("Search Keyword", placeholder="e.g., DEFRA, SLA, Attrition, XGBoost")
 
     cat_view = CATALOG_DF.copy()
     if sector_filter != "All Sectors":
@@ -736,11 +898,21 @@ if section == "Home & Overview":
     st.markdown("---")
     render_section_header(
         "Featured Flagship Proof",
-        "Highlighted Templates, Fleet Optimizer, Macroeconomic & ML Systems",
-        "Direct proof from Warehouse & Dispatch Productivity Tracker, Shipment & Delivery SLA Tracker, Supply Chain & Inventory Command Center, UAE Fleet Fuel & NetZero Optimizer (P1), UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
+        "Highlighted Templates, Fleet & Welfare Systems, Macroeconomic & ML Models",
+        "Direct proof from Project 2 (Workforce Welfare & Attrition), Excel BI Command Centers, Fleet NetZero (P1), UAE 55-Year Trajectory, Dubai Traffic Risk AI, and UAE NetZero Freight AI.",
     )
 
-    st.subheader("A0. Warehouse & Dispatch Productivity Command Center (Excel BI)")
+    st.subheader("A0. Workforce Welfare & Attrition Prediction (Project 2)")
+    p2_h1, p2_h2, p2_h3, p2_h4 = st.columns(4)
+    p2_h1.metric("Holdout ROC-AUC", "0.8102")
+    p2_h2.metric("Optimal Threshold", "t = 0.25")
+    p2_h3.metric("Recall @ 0.25", "0.638 (30/47)")
+    p2_h4.metric("OverTime Odds", "7.08x (p < 0.0001)")
+    render_image_safe("threshold.png", "Project 2 — Leave (1) Metrics vs. Decision Threshold (Holdout Set)")
+    st.markdown(f"[Open `workforce-welfare-attrition-analysis` on GitHub]({GITHUB_P2_REPO_URL})")
+
+    st.markdown("---")
+    st.subheader("A1. Warehouse & Dispatch Productivity Command Center (Excel BI)")
     wh_m1, wh_m2, wh_m3, wh_m4 = st.columns(4)
     wh_m1.metric("Total Actual Units", "7,930")
     wh_m2.metric("Overall Productivity (UPH)", "50.0")
@@ -755,7 +927,7 @@ if section == "Home & Overview":
     st.markdown(f"**Workbook:** `{WH_TEMPLATE_FILENAME}` • [GitHub Repository]({GITHUB_WH_REPO_URL}) • [Direct Workbook Link]({GITHUB_WH_FILE_URL})")
 
     st.markdown("---")
-    st.subheader("A1. Shipment & Delivery SLA Command Center (Excel BI)")
+    st.subheader("A2. Shipment & Delivery SLA Command Center (Excel BI)")
     sla_m1, sla_m2, sla_m3, sla_m4 = st.columns(4)
     sla_m1.metric("Sample Shipments Logged", "16")
     sla_m2.metric("Overall On-Time Delivery", "62.5%")
@@ -770,7 +942,7 @@ if section == "Home & Overview":
     st.markdown(f"**Workbook:** `{SLA_TEMPLATE_FILENAME}` • [GitHub Repository]({GITHUB_SLA_REPO_URL}) • [Direct Workbook Link]({GITHUB_SLA_FILE_URL})")
 
     st.markdown("---")
-    st.subheader("A2. Supply Chain & Inventory Command Center (Excel BI)")
+    st.subheader("A3. Supply Chain & Inventory Command Center (Excel BI)")
     inv_m1, inv_m2, inv_m3, inv_m4 = st.columns(4)
     inv_m1.metric("Sample Inventory Value", "$12,010.00")
     inv_m2.metric("Active SKUs Tracked", "8 SKUs")
@@ -784,7 +956,7 @@ if section == "Home & Overview":
         render_image_safe("dashboard2.png", "Supply Chain & Inventory Command Center — Valuation & Reorder Exposure Breakdown")
 
     st.markdown("---")
-    st.subheader("A3. UAE Fleet Fuel & NetZero Carbon Cost Optimizer (P1)")
+    st.subheader("A4. UAE Fleet Fuel & NetZero Carbon Cost Optimizer (P1)")
     p1_m1, p1_m2, p1_m3, p1_m4 = st.columns(4)
     p1_m1.metric("Baseline Emissions", "8,346.42 t CO2e")
     p1_m2.metric("Baseline Diesel Spend", "9.37M AED")
@@ -828,10 +1000,10 @@ if section == "Home & Overview":
 
     col_exec1, col_exec2 = st.columns(2)
     with col_exec1:
-        render_image_safe(GITHUB_TRAFFIC_SUMMARY_URL, "Dubai Traffic Safety Executive Summary (dubai-traffic-incidents-analysis)")
+        render_image_safe("Dubai_Traffic_Incident_Executive_Summary.jpeg", "Dubai Traffic Safety Executive Summary (dubai-traffic-incidents-analysis)", fallback_path=GITHUB_TRAFFIC_SUMMARY_URL)
         st.markdown(f"[Open Dubai Traffic Repository on GitHub]({GITHUB_TRAFFIC_REPO_URL})")
     with col_exec2:
-        render_image_safe(GITHUB_NETZERO_SUMMARY_URL, "UAE NetZero Freight Executive Summary (uae-netzero-freight-ai)")
+        render_image_safe("UAE_NetZero_Executive_Summary_Report.jpg", "UAE NetZero Freight Executive Summary (uae-netzero-freight-ai)", fallback_path=GITHUB_NETZERO_SUMMARY_URL)
         st.markdown(f"[Open UAE NetZero Freight Repository on GitHub]({GITHUB_NETZERO_REPO_URL})")
 
     st.markdown("---")
@@ -853,7 +1025,7 @@ if section == "Home & Overview":
     with col_p3:
         render_image_safe("Corporate headshot.png", "Guma Adolf — Founder & Lead Data Architect, NG Advisory Co.")
         st.markdown(
-            '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in data science, Supply chain & operations analytics, KPI templates & 1-on-1 coaching, turning messey operational data into ready-to-use practical & MLOps tools. Programming & Data (Python, SQL, pandas, Numpy, R, & PostgreSQL) Machine Learning (scikit-learn, TensorFlow, PyTorch, & Jupyter) Deployment & DevOps (Docker, Git, MLflow, & FastAPI) Visualization & BI (Excel, Power BI, Tableau, & Streamlit) data science & decision systems.</div>',
+            '<div class="caption-note"><strong>Leadership &amp; Craft:</strong> Grounded in data science, supply chain &amp; operations analytics, KPI templates &amp; 1-on-1 coaching, turning messy operational data into ready-to-use practical &amp; MLOps tools.</div>',
             unsafe_allow_html=True,
         )
     with col_cred:
@@ -917,7 +1089,7 @@ elif section == "Offerings & Scope Builder":
             "Ideal For": [
                 "Small/mid-size ops teams needing fast warehouse, SLA, shipment, stock & reorder tracking",
                 "Teams losing hours to manual spreadsheets, stockouts, or slow reporting",
-                "Logistics, mobility, or sustainability teams needing risk/delay forecasting",
+                "Logistics, mobility, workforce retention, or sustainability teams needing risk forecasting",
                 "Analysts, ops staff & learners building real-world portfolios & SQL/Python/BI skills",
             ],
             "Core Deliverables": [
@@ -984,14 +1156,14 @@ elif section == "User Guide & Terms":
         st.markdown(
             """
 1. **Filter by Sector on Home:** Narrow templates, ML engines, and pilots to your industry before testing.
-2. **Run Live Stress Tests:** Use **UAE Fleet Fuel & NetZero Optimizer (P1)** and **Data Products & Risk Simulation** to simulate scenarios and audit CSV data contracts.
+2. **Run Live Stress Tests:** Use **UAE Fleet Fuel & NetZero Optimizer (P1)**, **Workforce Welfare & Attrition (P2)**, and **Data Products & Risk Simulation** to simulate thresholds and audit CSV data contracts.
 3. **Generate a Scope Brief:** Open **Offerings & Scope Builder** to export a structured brief for WhatsApp or Email.
             """
         )
     with terms_tab:
         st.caption("Effective Year: 2026 • Entity: NG Advisory Co. (Founded & Led by Guma Adolf)")
         st.markdown(
-            f"Scoped engagements, regional expansions (WAF, Central Africa, KSA), and coaching terms are confirmed prior to delivery. Contact **{CONTACT_NAME}** at `{CONTACT_EMAIL}` or `{CONTACT_PHONE_DISPLAY}`."
+            f"Scoped engagements, regional expansions (GCC, East Africa, Global Trade Lanes), and coaching terms are confirmed prior to delivery. Contact **{CONTACT_NAME}** at `{CONTACT_EMAIL}` or `{CONTACT_PHONE_DISPLAY}`."
         )
     render_cta_buttons("reviewing terms or starting a scoped engagement")
 
@@ -1137,6 +1309,63 @@ elif section == "UAE Fleet Fuel & NetZero Optimizer (P1)":
 
     st.markdown("---")
     render_cta_buttons("scoping a fleet NetZero corridor pilot under NG Advisory Co.")
+
+# ==============================================================================
+# 4C. WORKFORCE WELFARE & ATTRITION PREDICTION (P2)
+# ==============================================================================
+elif section == "Workforce Welfare & Attrition (P2)":
+    render_section_header(
+        "People Analytics & Retention Modeling",
+        "Workforce Welfare & Attrition Prediction (Project 2)",
+        "Baseline LogisticRegression pipeline (01_p2_workforce_welfare_plan_analyze.ipynb) with decision-threshold tuning and odds-ratio statistical drivers.",
+    )
+    st.markdown(f"[Open Repository on GitHub (`workforce-welfare-attrition-analysis`)]({GITHUB_P2_REPO_URL})")
+
+    p2_k1, p2_k2, p2_k3, p2_k4 = st.columns(4)
+    p2_k1.metric("Holdout ROC-AUC", "0.8102")
+    p2_k2.metric("Holdout PR-AUC", "0.5927")
+    p2_k3.metric("5-Fold CV ROC-AUC", "0.8311 ± 0.0219")
+    p2_k4.metric("Recommended Cutoff", "t = 0.25")
+
+    st.markdown("---")
+    st.subheader("Interactive Decision Threshold Explorer (Holdout n = 294, 47 Actual Leavers)")
+    selected_t = st.select_slider(
+        "Decision Threshold (Default = 0.50 | Optimal F1 = 0.25)",
+        options=P2_THRESH_DF["Threshold"].tolist(),
+        value=0.25,
+    )
+    t_row = P2_THRESH_DF[P2_THRESH_DF["Threshold"] == selected_t].iloc[0]
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Recall (Leavers Caught)", f"{t_row['Recall']:.3f}", f"{int(t_row['Caught'])} / 47 caught")
+    m2.metric("Precision", f"{t_row['Precision']:.3f}")
+    m3.metric("F1-Score", f"{t_row['F1']:.3f}")
+    m4.metric("Missed Leavers", f"{int(t_row['Missed'])}", f"{int(t_row['Flagged'])} flagged")
+
+    col_p2_v1, col_p2_v2 = st.columns([1.25, 1])
+    with col_p2_v1:
+        render_image_safe("threshold.png", "Leave (1) Metrics vs. Decision Threshold — Holdout Set")
+    with col_p2_v2:
+        st.dataframe(P2_THRESH_DF, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.subheader("Statistically Significant Attrition Drivers (p < 0.05)")
+    dir_filter = st.radio("Filter Drivers", ["All", "Risk", "Protective"], horizontal=True)
+    drv_view = P2_DRIVERS_DF if dir_filter == "All" else P2_DRIVERS_DF[P2_DRIVERS_DF["Direction"] == dir_filter]
+    st.dataframe(drv_view, use_container_width=True, hide_index=True)
+
+    render_image_safe("output3.png", "Supporting Operational Safety Context — Top 8 OSHA Severe Injury Event Types (2015–2025)")
+
+    st.markdown("---")
+    st.markdown(
+        """
+**3-Point Workforce Welfare Action Plan**
+1. **Cap & Monitor Chronic Overtime:** Flag repeated overtime paired with low `WorkLifeBalance` or `EnvironmentSatisfaction` for workload rebalancing and compensatory rest.
+2. **Targeted Check-Ins for High-Risk Roles:** Run quarterly stay-interviews and fatigue reviews for **Sales Representatives**, **Laboratory Technicians**, and frequent travelers flagged above `t = 0.25`.
+3. **Break Promotion Stagnation:** Establish clear progression milestones and internal mobility reviews for employees with rising `YearsSinceLastPromotion`.
+        """
+    )
+    render_cta_buttons("deploying a workforce retention & welfare risk workflow")
 
 # ==============================================================================
 # 5. UAE 55-YEAR ECONOMIC TRAJECTORY
@@ -1333,8 +1562,9 @@ elif section == "Dubai Traffic & Corridor Risk AI":
     st.markdown("---")
     st.subheader("Executive Summary Visual (GitHub Asset)")
     render_image_safe(
-        GITHUB_TRAFFIC_SUMMARY_URL,
+        "Dubai_Traffic_Incident_Executive_Summary.jpeg",
         "Dubai Traffic Safety Executive Summary — Hotspot Clusters & Hourly Demand",
+        fallback_path=GITHUB_TRAFFIC_SUMMARY_URL,
     )
 
     st.markdown("---")
@@ -1365,8 +1595,9 @@ elif section == "UAE NetZero Freight AI (Maritime)":
     st.markdown("---")
     st.subheader("Executive Summary Visual (GitHub Asset)")
     render_image_safe(
-        GITHUB_NETZERO_SUMMARY_URL,
+        "UAE_NetZero_Executive_Summary_Report.jpg",
         "UAE NetZero Freight Executive Summary — Port Congestion & Scope 3 Carbon Intelligence",
+        fallback_path=GITHUB_NETZERO_SUMMARY_URL,
     )
 
     st.markdown("---")
@@ -1598,7 +1829,8 @@ elif section == "Client Portal & Feedback":
         st.markdown(
             f"- **Warehouse Productivity Workbook:** `{WH_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_WH_FILE_URL})\n"
             f"- **Shipment SLA Workbook:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL})\n"
-            f"- **UAE Fleet NetZero Optimizer (P1):** [Repository]({GITHUB_FLEET_NETZERO_REPO_URL})"
+            f"- **UAE Fleet NetZero Optimizer (P1):** [Repository]({GITHUB_FLEET_NETZERO_REPO_URL})\n"
+            f"- **Workforce Welfare & Attrition (P2):** [Repository]({GITHUB_P2_REPO_URL})"
         )
         sample_csv = "Metric,Target,Status\nInventory Accuracy,>85%,Optimal\nSOP Compliance,92%,Compliant\nLate Delivery Risk,<5%,Controlled"
         st.download_button("Download Logistics Audit Checklist (CSV)", sample_csv, file_name="NG_Advisory_Logistics_Audit_Template.csv", mime="text/csv")
@@ -1622,6 +1854,8 @@ elif section == "Client Portal & Feedback":
 # ==============================================================================
 elif section == "Advisory Framework & Contact":
     render_section_header("Methodology & Contact", "Practical Systems & Analytical Control", "Bronze/Silver/Gold data contracts, pre-transit leakage guards, and executive ROI simulation.")
+    render_global_commercial_map(key_prefix="contact_map")
+    st.markdown("---")
     st.markdown(
         f"""
 - **Data Contracts First:** Schema, null-rate, uniqueness, domain-bound, and leakage gates run before training or reporting.
@@ -1634,6 +1868,6 @@ elif section == "Advisory Framework & Contact":
 # --- FOOTER ---
 st.markdown("---")
 st.markdown(
-    f"<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>© 2026 NG Advisory Co. | {CONTACT_NAME} | UAE | {CONTACT_PHONE_DISPLAY} | {CONTACT_EMAIL}</div>",
+    f"<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>© 2026 NG Advisory Co. | {CONTACT_NAME} | Al Hail Industrial, Fujairah, UAE | {CONTACT_PHONE_DISPLAY} | {CONTACT_EMAIL}</div>",
     unsafe_allow_html=True,
 )
