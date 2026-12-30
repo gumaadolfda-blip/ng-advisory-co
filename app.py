@@ -36,7 +36,7 @@ except ModuleNotFoundError:
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
-    page_title="NG Advisory Co. | Guma Adolf",
+    page_title="NG Advisory Co. | Operational Intelligence & AI",
     page_icon="NG2.jpg",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -750,18 +750,8 @@ def fit_freight_what_if_models():
 
 # --- SESSION STATE INITIALIZATION ---
 if "reviews_list" not in st.session_state:
-    st.session_state.reviews_list = [
-        {
-            "name": "Supply Chain Director, Global Logistics",
-            "rating": "⭐⭐⭐⭐⭐",
-            "comment": "Guma and NG Advisory Co. provided incredible clarity on our freight delay bottlenecks. Highly recommend their dashboard frameworks!",
-        },
-        {
-            "name": "Operations Manager, FCL Freight",
-            "rating": "⭐⭐⭐⭐⭐",
-            "comment": "The automated data pipelines and risk models built for our inventory workflows completely transformed our daily execution.",
-        },
-    ]
+    # Start empty: only display feedback that has been genuinely submitted and approved.
+    st.session_state.reviews_list = []
 
 if "client_logged_in" not in st.session_state:
     st.session_state.client_logged_in = False
@@ -774,11 +764,12 @@ if "user_email" not in st.session_state:
 
 # --- SIDEBAR NAVIGATION & QUICK CONTACT ---
 st.sidebar.markdown("### NG Advisory Co.")
-st.sidebar.caption("Decision Systems, KPI Templates & 1-on-1 Coaching • Fujairah, UAE")
+st.sidebar.caption("Operational Intelligence • AI Decision Systems • Analytics Products | UAE & Global")
 st.sidebar.markdown("---")
 
 NAV_ITEMS = [
     "Home & Overview",
+    "Services, Products & Pricing",
     "Offerings & Scope Builder",
     "User Guide & Terms",
     "Warehouse & Dispatch Productivity (Excel BI)",
@@ -815,15 +806,15 @@ if section == "Home & Overview":
         "NG Advisory Co. | Guma Adolf — From Messy Operational Data to Automated Decisions",
     )
     st.markdown(
-        '<div class="hero-eyebrow">NG Advisory Co. • Operational Analytics, KPI Systems & 1-on-1 Coaching</div>',
+        '<div class="hero-eyebrow">NG Advisory Co. • Operational Intelligence & AI Decision Systems</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="hero-title">Turn messy operational data into practical tools teams actually use.</div>',
+        '<div class="hero-title">Make better operational decisions with the data you already have.</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="hero-subtitle">Most analytics projects stall inside a notebook because nobody connects the model to a daily operational decision. Backed by six years of people and welfare supervision alongside frontline logistics operations in the UAE, NG Advisory Co. delivers structured KPI templates, operational dashboards, predictive & geospatial analytics, and hands-on 1-on-1 coaching sprints.</div>',
+        '<div class="hero-subtitle">NG Advisory Co. helps logistics, distribution and operationally intensive businesses replace fragmented spreadsheets and reactive reporting with practical KPI systems, predictive analytics and AI-assisted decision workflows. From inventory visibility and delivery performance to fleet efficiency and workforce risk, every engagement is designed around a clear business decision.</div>',
         unsafe_allow_html=True,
     )
 
@@ -844,6 +835,9 @@ if section == "Home & Overview":
     render_global_commercial_map(key_prefix="home_map")
 
     st.markdown("---")
+    st.markdown("### Built around operational decisions — not dashboards for their own sake")
+    st.markdown("NG Advisory Co. helps operations teams understand performance, identify risk earlier and turn fragmented spreadsheets into repeatable management routines. Engagements can start with a focused diagnostic and expand into dashboards, predictive models or ongoing decision support.")
+
     render_section_header(
         "Interactive Solution Finder",
         "Filter Systems by Sector, Stack & Readiness",
@@ -883,8 +877,8 @@ if section == "Home & Overview":
     st.markdown("---")
     render_section_header(
         "Core Capabilities",
-        "Three Ways NG Advisory Co. Creates Value",
-        "Clear scopes, practical deliverables, and direct execution across operations templates, analytics builds, and 1-on-1 coaching.",
+        "Four Ways NG Advisory Co. Creates Value",
+        "A connected offer: operational analytics, predictive intelligence, decision automation and applied capability building.",
     )
 
     o1, o2, o3 = st.columns(3)
@@ -893,7 +887,8 @@ if section == "Home & Overview":
     with o2:
         st.markdown('<div class="offer-card"><div class="offer-title">2. Operational Audits & Dashboards</div><div class="offer-meta">Custom Diagnostics • SQL, Python & Power BI</div><p style="color:#cbd5e1; font-size:0.93rem;">Audit messy operational logs, pinpoint lead-time and stock bottlenecks, and deliver clean executive dashboards and decision workflows.</p></div>', unsafe_allow_html=True)
     with o3:
-        st.markdown('<div class="offer-card"><div class="offer-title">3. 1-on-1 Applied Analytics Coaching</div><div class="offer-meta">Structured Sprints • Portfolio & Skill Mastery</div><p style="color:#cbd5e1; font-size:0.93rem;">Guided 1-on-1 coaching sprints helping logistics professionals and aspiring analysts turn raw domain data into clean analysis, dashboards, and real portfolio projects.</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="offer-card"><div class="offer-title">3. Predictive & AI Decision Systems</div><div class="offer-meta">Forecasting • Risk Signals • Automation</div><p style="color:#cbd5e1; font-size:0.93rem;">Use predictive models, anomaly detection and AI-assisted workflows to surface operational risk earlier and support consistent decisions.</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="offer-card"><div class="offer-title">4. Applied Analytics Training</div><div class="offer-meta">Corporate Workshops • 1-on-1 Coaching</div><p style="color:#cbd5e1; font-size:0.93rem;">Build practical capability in Excel, SQL, Python, Power BI and operational analytics using real-world business problems.</p></div>', unsafe_allow_html=True)
 
     st.markdown("---")
     render_section_header(
@@ -1067,6 +1062,94 @@ if section == "Home & Overview":
     st.markdown("---")
     st.subheader("Ready to Start a Project or Coaching Sprint?")
     render_cta_buttons("starting a new analytics project or 1-on-1 coaching sprint")
+
+# ==============================================================================
+# 2. SERVICES, PRODUCTS & PRICING
+# ==============================================================================
+elif section == "Services, Products & Pricing":
+    render_section_header(
+        "Work With NG Advisory Co.",
+        "Operational Intelligence, Delivered as Practical Solutions",
+        "Start with a defined business problem. Choose a focused diagnostic, a reusable analytics product, or a custom decision-support engagement.",
+    )
+    st.markdown(
+        """
+        NG Advisory Co. is positioned as a **hybrid consultancy and analytics products business**.
+        The consultancy solves higher-complexity operational problems; reusable products make
+        proven KPI and reporting workflows accessible to smaller teams.
+        """
+    )
+
+    p1, p2, p3 = st.columns(3)
+    with p1:
+        st.markdown('<div class="offer-card"><div class="offer-title">Operations KPI Starter</div><div class="offer-meta">Indicative starting range: AED 750–1,500</div><p style="color:#cbd5e1">A focused Excel KPI workbook, metric definitions, quick-start guide and handover session for one workflow.</p></div>', unsafe_allow_html=True)
+    with p2:
+        st.markdown('<div class="offer-card"><div class="offer-title">Operations Intelligence Build</div><div class="offer-meta">Indicative starting range: AED 2,500–5,000</div><p style="color:#cbd5e1">A scoped data review, operational dashboard, KPI logic and management handover for one business area.</p></div>', unsafe_allow_html=True)
+    with p3:
+        st.markdown('<div class="offer-card"><div class="offer-title">Predictive / AI Pilot</div><div class="offer-meta">Indicative starting range: AED 3,500–8,000</div><p style="color:#cbd5e1">A feasibility review, baseline model or rules-based risk engine, evaluation notes and pilot recommendations.</p></div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="offer-card"><div class="offer-title">Ongoing KPI & Decision Support</div><div class="offer-meta">Indicative monthly range: AED 750–2,000</div><p style="color:#cbd5e1">Monthly dashboard review, KPI commentary, exception analysis and a scheduled management check-in. Final cadence and data access are agreed in the scope.</p></div>', unsafe_allow_html=True)
+
+    st.caption("Pricing is indicative, not a binding quotation. Final fees depend on data readiness, integrations, scope, delivery timeline and support requirements. Software, hosting, licensing and applicable taxes are quoted separately where relevant.")
+    st.markdown("---")
+    render_section_header(
+        "Product Lines",
+        "Start With the Operational Problem",
+        "Existing portfolio assets can be configured into repeatable offers after client requirements and data fit are confirmed.",
+    )
+    product_rows = [
+        ("Inventory & Stock Control", "Inventory Command Center", "Stock visibility, reorder exposure, valuation and supplier control."),
+        ("Warehouse Productivity", "Warehouse & Dispatch Tracker", "Units per hour, labor cost, shift and activity performance."),
+        ("Delivery & SLA Performance", "Shipment & Delivery SLA Tracker", "On-time delivery, delay exposure, freight spend and exception follow-up."),
+        ("Fleet & Sustainability", "Fleet Fuel & NetZero Optimizer", "Fuel-cost scenarios, emissions estimates and corridor-level opportunities."),
+        ("Workforce Intelligence", "Welfare & Attrition Analytics", "Workforce risk exploration and evidence-led retention prioritization."),
+        ("Freight Risk Intelligence", "Lead-Time & Anomaly Engine", "Pre-transit risk indicators, lead-time estimates and anomaly review."),
+    ]
+    for start in range(0, len(product_rows), 2):
+        left, right = st.columns(2)
+        for col, item in zip((left, right), product_rows[start:start + 2]):
+            with col:
+                st.markdown(f"**{item[0]}**")
+                st.markdown(f"{item[1]}")
+                st.caption(item[2])
+
+    st.markdown("---")
+    st.subheader("Request a Project Discussion")
+    st.write("Share enough context for an initial conversation. Do not upload confidential, personal or commercially sensitive data through this form.")
+    with st.form("commercial_enquiry_form"):
+        e1, e2 = st.columns(2)
+        lead_name = e1.text_input("Name", placeholder="Your name")
+        lead_company = e2.text_input("Company", placeholder="Company or organization")
+        lead_email = st.text_input("Business email", placeholder="name@company.com")
+        lead_market = st.selectbox("Market", ["UAE", "GCC", "East Africa", "Europe", "Other / International"])
+        lead_need = st.selectbox("What do you need help with?", [
+            "Inventory / warehouse performance", "Delivery / logistics performance", "Fleet / fuel / sustainability",
+            "Predictive analytics / AI pilot", "Executive KPI reporting", "Analytics training / coaching", "Not sure yet"
+        ])
+        lead_budget = st.selectbox("Indicative budget", ["Under AED 1,500", "AED 1,500–3,500", "AED 3,500–8,000", "AED 8,000+", "Need guidance"])
+        lead_problem = st.text_area("What problem are you trying to solve?", placeholder="Describe the current process, what is difficult, and what a better outcome would look like.")
+        submitted = st.form_submit_button("Prepare Enquiry", type="primary")
+    if submitted:
+        if not lead_name.strip() or not lead_email.strip() or "@" not in lead_email:
+            st.error("Please enter your name and a valid email address.")
+        else:
+            enquiry = (
+                f"NG Advisory Co. project enquiry\nName: {lead_name}\nCompany: {lead_company or 'Not provided'}\n"
+                f"Email: {lead_email}\nMarket: {lead_market}\nNeed: {lead_need}\nBudget: {lead_budget}\n"
+                f"Problem: {lead_problem or 'To be discussed'}"
+            )
+            st.success("Your enquiry summary is ready. Choose a contact route below to send it.")
+            st.code(enquiry, language="text")
+            st.markdown(
+                f'<a class="cta-link" href="{make_whatsapp_url(enquiry)}" target="_blank" rel="noopener noreferrer">Continue via WhatsApp</a>'
+                f'<a class="cta-secondary" href="{make_mailto_url('Project Enquiry — NG Advisory Co.', enquiry)}">Continue via Email</a>',
+                unsafe_allow_html=True,
+            )
+
+    st.markdown("---")
+    st.subheader("How Engagements Work")
+    st.markdown("1. **Discovery:** clarify the business decision, users, data sources and constraints.\n2. **Scope:** agree deliverables, assumptions, timeline, fees and acceptance criteria.\n3. **Build:** profile data, define KPIs, develop the solution and validate outputs.\n4. **Handover:** provide documentation, walkthrough and optional ongoing support.")
+    render_cta_buttons("discussing an operational analytics or AI decision-support project")
 
 # ==============================================================================
 # 2. OFFERINGS & SCOPE BUILDER
@@ -1785,9 +1868,10 @@ elif section == "Data Products & Risk Simulation":
 # 9. CLIENT PORTAL & FEEDBACK
 # ==============================================================================
 elif section == "Client Portal & Feedback":
-    render_section_header("Portal & Resources", "NG Advisory Co. | Client Portal, Resource Center & Feedback", "Demo portal, downloadable assets, and feedback.")
+    render_section_header("Resources & Feedback", "NG Advisory Co. | Resource Center & Feedback", "Portfolio downloads and feedback. Secure client authentication is not yet enabled.")
+    st.warning("This section is a demonstration only. Do not create accounts with real passwords or submit confidential client information. The current session-state login is not production authentication.")
     tab_portal1, tab_portal2, tab_portal3, tab_portal4 = st.tabs([
-        "Demo Portal Access",
+        "Demo Access (Not Secure)",
         "Downloadable Assets",
         "Reviews & Testimonials",
         "Direct Contact",
