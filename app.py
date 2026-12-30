@@ -761,6 +761,7 @@ st.sidebar.markdown("---")
 NAV_ITEMS = [
     "Home & Overview",
     "Services, Products & Pricing",
+    "Products & Marketplace",
     "Offerings & Scope Builder",
     "User Guide & Terms",
     "Warehouse & Dispatch Productivity (Excel BI)",
@@ -1856,7 +1857,154 @@ elif section == "Data Products & Risk Simulation":
     render_cta_buttons("building a custom risk simulation or KPI tracker")
 
 # ==============================================================================
-# 9. CLIENT PORTAL & FEEDBACK
+# 9. PRODUCTS & MARKETPLACE
+# ==============================================================================
+elif section == "Products & Marketplace":
+    render_section_header(
+        "NG Advisory Co. | Digital Products",
+        "Practical tools for better operational decisions",
+        "Browse ready-to-use analytics workbooks and request tailored intelligence systems. Product prices are indicative starting prices; final scope is confirmed before payment."
+    )
+
+    st.markdown(
+        """
+        <div class="cred-card">
+          <div class="cred-eyebrow">Operational Intelligence Marketplace</div>
+          <div class="hero-title" style="font-size:1.9rem;">Start with a clear view of performance. Scale into smarter decisions.</div>
+          <div class="hero-subtitle">Templates for teams that need better visibility today, and tailored analytics for businesses ready to improve their operating model.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.write("")
+    product_catalog = [
+        {
+            "name": "Shipment & Delivery SLA Tracker",
+            "category": "Excel BI Template",
+            "price": "AED 149–299",
+            "problem": "Late deliveries and unclear carrier performance make service levels difficult to manage.",
+            "deliverables": "Shipment register, delivery status tracking, SLA and on-time performance views, and exception review.",
+            "buyer": "Freight forwarders, distributors, retailers and delivery teams.",
+            "repo": GITHUB_SLA_REPO_URL,
+            "cta": "Request the shipment tracker",
+        },
+        {
+            "name": "Warehouse & Dispatch Productivity Tracker",
+            "category": "Excel BI Template",
+            "price": "AED 199–399",
+            "problem": "Warehouse teams lack a consistent view of throughput, labor productivity and dispatch bottlenecks.",
+            "deliverables": "Productivity tracking, shift and zone analysis, dispatch indicators and management views.",
+            "buyer": "Warehouses, 3PL providers and distribution centres.",
+            "repo": GITHUB_WH_REPO_URL,
+            "cta": "Request the warehouse tracker",
+        },
+        {
+            "name": "Inventory Command Center",
+            "category": "Excel BI / Custom Analytics",
+            "price": "AED 199–499",
+            "problem": "Excess stock, stockouts and weak reorder visibility tie up working capital.",
+            "deliverables": "Inventory health indicators, stock movement review, reorder analysis and tailored KPI views.",
+            "buyer": "Wholesalers, retailers, healthcare suppliers and manufacturers.",
+            "repo": "https://github.com/gumaadolfda-blip/supply-chain-inventory-command-center",
+            "cta": "Request an inventory demo",
+        },
+        {
+            "name": "Fleet Fuel & NetZero Optimizer",
+            "category": "Custom Analytics Engagement",
+            "price": "From AED 3,000",
+            "problem": "Fleet operators need a clearer view of fuel cost, corridor performance and emissions scenarios.",
+            "deliverables": "Fleet and corridor baseline, scenario analysis, fuel and emissions indicators, and recommendations.",
+            "buyer": "Fleet operators, logistics providers and industrial transport teams.",
+            "repo": GITHUB_FLEET_NETZERO_REPO_URL,
+            "cta": "Discuss fleet optimization",
+        },
+        {
+            "name": "Workforce Welfare & Attrition Analytics",
+            "category": "Predictive Analytics Engagement",
+            "price": "From AED 2,500",
+            "problem": "People teams need responsible ways to understand workforce patterns and retention risks.",
+            "deliverables": "Aggregated workforce analysis, model assessment, risk-driver review and practical intervention options.",
+            "buyer": "HR, operations and workforce planning teams.",
+            "repo": GITHUB_P2_REPO_URL,
+            "cta": "Discuss workforce analytics",
+        },
+        {
+            "name": "Freight Risk & Lead-Time Intelligence",
+            "category": "Custom Predictive Analytics",
+            "price": "From AED 3,500",
+            "problem": "Supply chain teams struggle to spot disruption signals and anticipate lead-time variability.",
+            "deliverables": "Data quality review, pre-transit feature design, scenario analysis and risk decision views.",
+            "buyer": "Importers, freight forwarders and supply chain teams.",
+            "repo": GITHUB_APP_REPO_URL,
+            "cta": "Request a freight risk demo",
+        },
+    ]
+
+    st.markdown("### Explore products and solutions")
+    category_filter = st.selectbox(
+        "Filter by offer type",
+        ["All offers", "Excel BI Template", "Custom Analytics Engagement", "Predictive Analytics Engagement", "Custom Predictive Analytics"],
+        key="marketplace_category_filter",
+    )
+    visible_products = [
+        item for item in product_catalog
+        if category_filter == "All offers" or item["category"] == category_filter
+    ]
+    for start in range(0, len(visible_products), 2):
+        row = st.columns(2)
+        for col, item in zip(row, visible_products[start:start + 2]):
+            with col:
+                with st.container(border=True):
+                    st.markdown(f"#### {item['name']}")
+                    st.caption(f"{item['category']} • {item['price']}")
+                    st.write(item["problem"])
+                    with st.expander("What is included"):
+                        st.write(item["deliverables"])
+                        st.caption(f"Ideal customers: {item['buyer']}")
+                    st.link_button("View project / product proof", item["repo"], use_container_width=True)
+                    if st.button(item["cta"], key=f"market_{item['name']}", use_container_width=True, type="primary"):
+                        st.session_state["marketplace_selected_product"] = item["name"]
+
+    selected_product = st.session_state.get("marketplace_selected_product", "")
+    st.markdown("---")
+    st.markdown("### Request a product, demo or tailored quotation")
+    st.write("Tell us what you need. This form prepares an enquiry for you to send; it does not collect payment or store your details.")
+    with st.form("marketplace_enquiry_form", clear_on_submit=False):
+        buyer_name = st.text_input("Your name", key="market_buyer_name")
+        buyer_email = st.text_input("Business email", key="market_buyer_email")
+        buyer_company = st.text_input("Company", key="market_buyer_company")
+        product_options = [item["name"] for item in product_catalog]
+        default_index = product_options.index(selected_product) if selected_product in product_options else 0
+        buyer_product = st.selectbox("Product or service", product_options, index=default_index, key="market_buyer_product")
+        buyer_need = st.selectbox("What would you like?", ["Purchase a ready-made template", "Request a live demonstration", "Customize a product for my business", "Discuss a consulting project", "Ask about monthly support"])
+        buyer_message = st.text_area("Business problem or requirements", max_chars=1500, placeholder="Describe the problem you want to solve. Do not include confidential or personal data.")
+        buyer_consent = st.checkbox("I agree that NG Advisory Co. may use these details to respond to my enquiry.")
+        buyer_submit = st.form_submit_button("Prepare product enquiry", type="primary", use_container_width=True)
+
+    if buyer_submit:
+        if not buyer_name.strip() or "@" not in buyer_email or not buyer_message.strip():
+            st.error("Please enter your name, a valid business email and a short description.")
+        elif not buyer_consent:
+            st.error("Please confirm consent before preparing your enquiry.")
+        else:
+            enquiry = (
+                "Hello NG Advisory Co.,\n\nI am interested in: " + buyer_product + "\n"
+                + "Request type: " + buyer_need + "\n"
+                + "Name: " + buyer_name.strip() + "\n"
+                + "Email: " + buyer_email.strip() + "\n"
+                + "Company: " + (buyer_company.strip() or "Not provided") + "\n\n"
+                + "Requirements: " + buyer_message.strip()
+            )
+            st.success("Your enquiry is ready. Choose how to send it below.")
+            st.link_button("Send by email", make_mailto_url("NG Advisory Co. — Product Enquiry", enquiry), use_container_width=True)
+            st.link_button("Continue on WhatsApp", make_whatsapp_url(enquiry), use_container_width=True)
+
+    st.info("Payments and instant downloads are not enabled yet. Do not treat the indicative prices above as checkout prices. Confirm product version, license, deliverables and final quotation directly with NG Advisory Co.")
+    render_cta_buttons("a digital product, tailored analytics solution, or product demonstration")
+
+
+# ==============================================================================
+# 10. CLIENT PORTAL & FEEDBACK
 # ==============================================================================
 elif section == "Client Portal & Feedback":
     render_section_header(
