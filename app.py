@@ -753,15 +753,6 @@ if "reviews_list" not in st.session_state:
     # Start empty: only display feedback that has been genuinely submitted and approved.
     st.session_state.reviews_list = []
 
-if "client_logged_in" not in st.session_state:
-    st.session_state.client_logged_in = False
-
-if "registered_accounts" not in st.session_state:
-    st.session_state.registered_accounts = {"demo.client@ngadvisory.example": "DemoPass123!"}
-
-if "user_email" not in st.session_state:
-    st.session_state.user_email = ""
-
 # --- SIDEBAR NAVIGATION & QUICK CONTACT ---
 st.sidebar.markdown("### NG Advisory Co.")
 st.sidebar.caption("Operational Intelligence • AI Decision Systems • Analytics Products | UAE & Global")
@@ -1868,70 +1859,144 @@ elif section == "Data Products & Risk Simulation":
 # 9. CLIENT PORTAL & FEEDBACK
 # ==============================================================================
 elif section == "Client Portal & Feedback":
-    render_section_header("Resources & Feedback", "NG Advisory Co. | Resource Center & Feedback", "Portfolio downloads and feedback. Secure client authentication is not yet enabled.")
-    st.warning("This section is a demonstration only. Do not create accounts with real passwords or submit confidential client information. The current session-state login is not production authentication.")
-    tab_portal1, tab_portal2, tab_portal3, tab_portal4 = st.tabs([
-        "Demo Access (Not Secure)",
-        "Downloadable Assets",
-        "Reviews & Testimonials",
-        "Direct Contact",
+    render_section_header(
+        "Resources & Feedback",
+        "NG Advisory Co. | Resource Centre",
+        "Explore practical operations resources, request a tailored tool, or share feedback on the portfolio.",
+    )
+
+    # Public resources are available without creating an account. Private client workspaces
+    # should only be enabled after a real authentication and storage provider is configured.
+    st.info(
+        "Public resource library: no account is required. A secure, private client workspace "
+        "is planned for a later release; please do not submit confidential business data here."
+    )
+
+    res_tab1, res_tab2, res_tab3, res_tab4 = st.tabs([
+        "Resource Library",
+        "Request a Custom Resource",
+        "Feedback",
+        "Contact & Client Access",
     ])
-    with tab_portal1:
-        auth_mode = st.radio("Select Action", ["Log In to Demo Account", "Create Demo Account"], horizontal=True)
-        if auth_mode == "Log In to Demo Account":
-            if not st.session_state.client_logged_in:
-                with st.form("login_form"):
-                    login_email = st.text_input("Email Address")
-                    login_pass = st.text_input("Passcode", type="password")
-                    if st.form_submit_button("Log In"):
-                        if login_email in st.session_state.registered_accounts and st.session_state.registered_accounts[login_email] == login_pass:
-                            st.session_state.client_logged_in = True
-                            st.session_state.user_email = login_email
-                            st.rerun()
-                        else:
-                            st.error("Invalid credentials.")
-            else:
-                st.success(f"Logged in as: **{st.session_state.user_email}**")
-                if st.button("Log Out"):
-                    st.session_state.client_logged_in = False
-                    st.session_state.user_email = ""
-                    st.rerun()
-        else:
-            with st.form("signup_form"):
-                new_email = st.text_input("Enter Email Address")
-                new_pass = st.text_input("Create Passcode", type="password")
-                confirm_pass = st.text_input("Confirm Passcode", type="password")
-                if st.form_submit_button("Create Demo Account"):
-                    if new_email and new_pass and new_pass == confirm_pass:
-                        st.session_state.registered_accounts[new_email] = new_pass
-                        st.session_state.client_logged_in = True
-                        st.session_state.user_email = new_email
-                        st.rerun()
-                    else:
-                        st.warning("Check fields and matching passcodes.")
-    with tab_portal2:
-        st.markdown(
-            f"- **Warehouse Productivity Workbook:** `{WH_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_WH_FILE_URL})\n"
-            f"- **Shipment SLA Workbook:** `{SLA_TEMPLATE_FILENAME}` — [Open on GitHub]({GITHUB_SLA_FILE_URL})\n"
-            f"- **UAE Fleet NetZero Optimizer (P1):** [Repository]({GITHUB_FLEET_NETZERO_REPO_URL})\n"
-            f"- **Workforce Welfare & Attrition (P2):** [Repository]({GITHUB_P2_REPO_URL})"
+
+    with res_tab1:
+        st.markdown("### Practical tools for better operational decisions")
+        st.caption("Browse sample resources and portfolio workbooks. Some files open in the public GitHub repositories.")
+
+        resource_cols = st.columns(2)
+        with resource_cols[0]:
+            st.markdown("#### Warehouse & Dispatch Productivity")
+            st.write("Track throughput, labor productivity, dispatch performance and operational bottlenecks.")
+            st.caption(f"Workbook: {WH_TEMPLATE_FILENAME}")
+            st.link_button("View warehouse workbook on GitHub", GITHUB_WH_FILE_URL, use_container_width=True)
+        with resource_cols[1]:
+            st.markdown("#### Shipment & Delivery SLA Tracker")
+            st.write("Monitor on-time delivery, SLA exceptions, late orders and service performance.")
+            st.caption(f"Workbook: {SLA_TEMPLATE_FILENAME}")
+            st.link_button("View shipment SLA workbook on GitHub", GITHUB_SLA_FILE_URL, use_container_width=True)
+
+        resource_cols2 = st.columns(2)
+        with resource_cols2[0]:
+            st.markdown("#### UAE Fleet Fuel & NetZero Optimizer")
+            st.write("Explore fleet fuel performance, emissions indicators and operational scenarios.")
+            st.link_button("Explore fleet & NetZero project", GITHUB_NETZERO_REPO_URL, use_container_width=True)
+        with resource_cols2[1]:
+            st.markdown("#### Workforce Welfare & Attrition Analytics")
+            st.write("See how workforce indicators can support earlier retention and wellbeing interventions.")
+            st.link_button("Explore workforce analytics repository", GITHUB_P2_REPO_URL, use_container_width=True)
+
+        st.markdown("---")
+        st.markdown("#### Free download: Logistics Operations Health Check")
+        st.write("A starter checklist for reviewing inventory, warehouse execution, delivery reliability and reporting discipline.")
+        checklist = pd.DataFrame([
+            {"Area": "Inventory", "Check": "Inventory accuracy is measured", "Suggested KPI": "Inventory accuracy %", "Review cadence": "Weekly"},
+            {"Area": "Inventory", "Check": "Slow-moving and obsolete stock is reviewed", "Suggested KPI": "Aged inventory value", "Review cadence": "Monthly"},
+            {"Area": "Warehouse", "Check": "Orders picked per labor hour are tracked", "Suggested KPI": "Picks per labor hour", "Review cadence": "Daily"},
+            {"Area": "Warehouse", "Check": "Dispatch cut-off adherence is measured", "Suggested KPI": "Dispatch adherence %", "Review cadence": "Daily"},
+            {"Area": "Delivery", "Check": "On-time delivery is reviewed by route or carrier", "Suggested KPI": "On-time delivery %", "Review cadence": "Weekly"},
+            {"Area": "Delivery", "Check": "Late deliveries have a recorded reason", "Suggested KPI": "Late delivery reason coverage %", "Review cadence": "Weekly"},
+            {"Area": "Management", "Check": "Each KPI has an owner and action threshold", "Suggested KPI": "KPI ownership coverage %", "Review cadence": "Monthly"},
+        ])
+        st.download_button(
+            "Download free operations health-check (CSV)",
+            data=checklist.to_csv(index=False).encode("utf-8-sig"),
+            file_name="NG_Advisory_Operations_Health_Check.csv",
+            mime="text/csv",
+            use_container_width=True,
         )
-        sample_csv = "Metric,Target,Status\nInventory Accuracy,>85%,Optimal\nSOP Compliance,92%,Compliant\nLate Delivery Risk,<5%,Controlled"
-        st.download_button("Download Logistics Audit Checklist (CSV)", sample_csv, file_name="NG_Advisory_Logistics_Audit_Template.csv", mime="text/csv")
-    with tab_portal3:
-        for rev in st.session_state.reviews_list:
-            st.markdown(f"> **{rev['name']}**  \n> {rev['rating']}  \n> *\"{rev['comment']}\"*")
-            st.markdown("---")
-        with st.form("review_form"):
-            reviewer_name = st.text_input("Your Name / Role")
-            reviewer_rating = st.selectbox("Rating", ["⭐⭐⭐⭐⭐", "⭐⭐⭐⭐", "⭐⭐⭐", "⭐⭐", "⭐"])
-            reviewer_comment = st.text_area("Your Feedback or Session Takeaway")
-            if st.form_submit_button("Submit Feedback") and reviewer_name and reviewer_comment:
-                st.session_state.reviews_list.append({"name": reviewer_name, "rating": reviewer_rating, "comment": reviewer_comment})
-                st.rerun()
-    with tab_portal4:
-        st.markdown(f"- **Founder:** {CONTACT_NAME}\n- **Email:** {CONTACT_EMAIL}\n- **Phone / WhatsApp:** {CONTACT_PHONE_DISPLAY}\n- **LinkedIn:** [linkedin.com/in/gumadolf]({LINKEDIN_URL})")
-        render_cta_buttons("1-on-1 analytics coaching or a project walkthrough")
+        st.caption("The checklist is an illustrative starting point. Adapt KPI definitions and targets to your operation.")
+
+    with res_tab2:
+        st.markdown("### Request a resource or tailored demonstration")
+        st.write("Tell us what operational decision you are trying to improve. We will use this information to scope a suitable next step.")
+        with st.form("resource_request_form", clear_on_submit=False):
+            req_name = st.text_input("Your name")
+            req_email = st.text_input("Business email")
+            req_company = st.text_input("Company (optional)")
+            req_area = st.selectbox(
+                "Area of interest",
+                ["Inventory & warehouse", "Shipment & delivery SLA", "Fleet & fuel optimization", "Workforce analytics", "Freight risk & forecasting", "Executive KPI dashboard", "Applied analytics training", "Other"],
+            )
+            req_type = st.selectbox("What would help most?", ["A product demonstration", "A ready-made template", "A custom analytics project", "A short discovery call", "Training or coaching"])
+            req_problem = st.text_area("What problem are you trying to solve?", placeholder="Describe the business problem at a high level. Do not include confidential data.", max_chars=1200)
+            req_timing = st.selectbox("Expected timing", ["Exploring options", "Within 30 days", "Within 1–3 months", "More than 3 months"])
+            req_consent = st.checkbox("I agree that NG Advisory Co. may use these details to respond to this enquiry.")
+            request_submitted = st.form_submit_button("Prepare my enquiry", type="primary", use_container_width=True)
+
+        if request_submitted:
+            if not req_name.strip() or not req_email.strip() or "@" not in req_email or not req_problem.strip():
+                st.error("Please provide your name, a valid email address and a short description of the problem.")
+            elif not req_consent:
+                st.error("Please confirm consent before preparing your enquiry.")
+            else:
+                request_body = (
+                    f"Hello NG Advisory Co.,\n\nI would like to discuss a potential engagement.\n\n"
+                    f"Name: {req_name.strip()}\nEmail: {req_email.strip()}\nCompany: {req_company.strip() or 'Not provided'}\n"
+                    f"Area: {req_area}\nRequested next step: {req_type}\nTiming: {req_timing}\n\n"
+                    f"Business problem: {req_problem.strip()}\n\nPlease contact me to discuss the next steps."
+                )
+                st.success("Your enquiry is ready. Choose email or WhatsApp below to send it; this demo does not store or transmit the form automatically.")
+                st.link_button("Open prepared email", make_mailto_url("NG Advisory Co. — Project Enquiry", request_body), use_container_width=True)
+                st.link_button("Continue via WhatsApp", make_whatsapp_url(request_body), use_container_width=True)
+
+    with res_tab3:
+        st.markdown("### Help us improve the resource library")
+        st.write("Share feedback about the website, a demonstration or a resource. Feedback is not published as a testimonial automatically.")
+        with st.form("resource_feedback_form", clear_on_submit=False):
+            feedback_name = st.text_input("Name (optional)")
+            feedback_topic = st.selectbox("What is your feedback about?", ["Website experience", "A dashboard or template", "A project demonstration", "Training or coaching", "Other"])
+            feedback_rating = st.select_slider("How useful was it?", options=["Not useful", "Slightly useful", "Useful", "Very useful", "Excellent"])
+            feedback_text = st.text_area("Your feedback", max_chars=1500, placeholder="What worked well? What should be clearer or improved?")
+            feedback_permission = st.checkbox("I am happy for NG Advisory Co. to contact me about this feedback (optional).")
+            feedback_submitted = st.form_submit_button("Prepare feedback", use_container_width=True)
+        if feedback_submitted:
+            if not feedback_text.strip():
+                st.error("Please add a short comment before preparing feedback.")
+            else:
+                feedback_body = (
+                    f"Feedback for NG Advisory Co.\n\nName: {feedback_name.strip() or 'Not provided'}\n"
+                    f"Topic: {feedback_topic}\nUsefulness: {feedback_rating}\n"
+                    f"Permission to follow up: {'Yes' if feedback_permission else 'No'}\n\n"
+                    f"Comments: {feedback_text.strip()}"
+                )
+                st.success("Thank you. Your feedback is ready to send. It will not appear publicly unless separately approved and authorized.")
+                st.link_button("Send feedback by email", make_mailto_url("NG Advisory Co. — Website Feedback", feedback_body), use_container_width=True)
+
+    with res_tab4:
+        st.markdown("### Direct contact")
+        contact_a, contact_b = st.columns(2)
+        with contact_a:
+            st.markdown(f"**{CONTACT_NAME}**  \n{CONTACT_ROLE}")
+            st.write(f"Email: {CONTACT_EMAIL}")
+            st.write(f"Phone / WhatsApp: {CONTACT_PHONE_DISPLAY}")
+            st.link_button("Connect on LinkedIn", LINKEDIN_URL, use_container_width=True)
+        with contact_b:
+            st.markdown("#### Private client workspace")
+            st.write("A secure client workspace for private deliverables, project updates and shared documents is planned. This public resource centre does not provide account login or private file storage yet.")
+            st.caption("Do not send passwords, personal identity documents, payment details or confidential operational datasets through this page.")
+            st.link_button("Discuss a client workspace", make_mailto_url("NG Advisory Co. — Client Workspace Enquiry", "Hello, I would like to discuss secure access to project deliverables."), use_container_width=True)
+        st.markdown("---")
+        render_cta_buttons("a project discovery call, analytics demonstration, or resource request")
 
 # ==============================================================================
 # 10. ADVISORY FRAMEWORK & CONTACT
