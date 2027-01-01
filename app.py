@@ -2017,6 +2017,8 @@ elif section == "Advisory Framework & Contact":
 # --- FOOTER ---
 st.markdown("---")
 st.markdown(
-    f"<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>© 2026 NG Advisory Co. | {CONTACT_NAME} | Al Hail Industrial, Fujairah, UAE | {CONTACT_PHONE_DISPLAY} | {CONTACT_EMAIL}</div>",
+    "<div style='text-align: center; color: #6b7280; font-size: 0.85rem;'>"
+    "© 2027 NG Advisory Co. All rights reserved. | United Arab Emirates | Privacy Policy | Terms of Service"
+    "</div>",
     unsafe_allow_html=True,
 )
